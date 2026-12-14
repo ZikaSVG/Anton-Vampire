@@ -14,6 +14,7 @@ import {
 } from '../themes.js';
 import { STYLES } from '../styles/style-loader.js';
 import { buildToolsSection } from './settings-tools.js';
+import { renderGlazeYasbTab } from './glazewm-yasb.js';
 
 export async function renderSettings() {
   const tabsNav = document.getElementById('tabs-nav');
@@ -37,7 +38,8 @@ export async function renderSettings() {
   const SUBTABS = [
     { id: 'appearance', label: '🎨 Внешний вид' },
     { id: 'fonts',      label: '🔤 Шрифты' },
-    { id: 'interface',  label: '🖥 Интерфейс' },
+    { id: 'interface', label: '🖥 Интерфейс' },
+    { id: 'glazewm-yasb', label: '🪟 GlazeWM + YASB', render: renderGlazeYasbTab },
     // { id: 'tools',      label: '🛠 Утилиты' },
     { id: 'wallpapers', label: '🖼 Обои' },
     { id: 'about',      label: 'ℹ О программе' }
@@ -74,9 +76,10 @@ export async function renderSettings() {
     if (currentSubtab === 'appearance') host.appendChild(sectionAppearance());
     else if (currentSubtab === 'fonts')     host.appendChild(sectionFonts());
     else if (currentSubtab === 'interface') host.appendChild(sectionInterface());
-    else if (currentSubtab === 'tools')     host.appendChild(sectionTools());
+    else if (currentSubtab === 'tools') host.appendChild(sectionTools());
+    else if (currentSubtab === 'glazewm-yasb')  renderGlazeYasbTab(host);
     else if (currentSubtab === 'wallpapers') sectionWallpapers(host);
-    else if (currentSubtab === 'about')     host.appendChild(sectionAbout());
+    else if (currentSubtab === 'about') host.appendChild(sectionAbout());
   }
 
   /* ================== ВНЕШНИЙ ВИД ================== */
@@ -618,14 +621,14 @@ export async function renderSettings() {
     el.innerHTML = html;
     return el;
   }
-  
+
   /* ---------- выбор CSS-стиля ---------- */
   function styleSelector() {
     const wrap = document.createElement('div');
     wrap.className = 'style-picker';
-  
+
     const current = cfg.General?.ui_style || 'default';
-  
+
     const INFO = {
       default:      { icon: '🎨', title: 'Material 3',         desc: 'Стандарт: скруглённые углы, мягкие тени' },
       pixel:        { icon: '🕹', title: 'Pixel Style',        desc: '8-bit ретро: острые углы, ступенчатые анимации' },
@@ -1114,11 +1117,11 @@ export async function renderSettings() {
       await window.api.config.set(key, nv);
       const [sec, sub] = key.split('.');
       if (state.config[sec]) state.config[sec][sub] = nv;
-  
+
       if (key === 'General.logs_enabled' && window.api?.logger?.setEnabled) {
         try { await window.api.logger.setEnabled(nv); } catch { /* ignore */ }
       }
-  
+
       // ─── Выделение чекбоксов: мгновенно скрыть/показать всё ───
       if (key === 'General.checkbox_selection_enabled') {
         try { state.checkboxes?.clear?.(); } catch { /* ignore */ }

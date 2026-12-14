@@ -816,6 +816,232 @@ function registerIpc() {
     });
   });
 
+  /* ============================================================
+     GLAZEWM + YASB: конфиги, бэкапы, перезагрузка
+     Пути:
+       C:\Users\<user>\.glzr\glazewm\config.yaml
+       C:\Users\<user>\.config\yasb\config.yaml
+       C:\Users\<user>\.config\yasb\styles.css
+     Бэкапы: <PORTABLE_DATA_DIR>\glazewm\  и  <PORTABLE_DATA_DIR>\yasb\
+     ============================================================ */
+
+  const GLAZEWM_DIR    = path.join(os.homedir(), '.glzr', 'glazewm');
+  const GLAZEWM_CONFIG = path.join(GLAZEWM_DIR, 'config.yaml');
+
+  const YASB_DIR       = path.join(os.homedir(), '.config', 'yasb');
+  const YASB_CONFIG    = path.join(YASB_DIR, 'config.yaml');
+  const YASB_STYLES    = path.join(YASB_DIR, 'styles.css');
+
+  const BACKUP_GLAZEWM = path.join(PORTABLE_DATA_DIR, 'glazewm');
+  const BACKUP_YASB    = path.join(PORTABLE_DATA_DIR, 'yasb');
+
+  function ensureBackupDirs() {
+    for (const d of [BACKUP_GLAZEWM, BACKUP_YASB]) {
+      try { fs.mkdirSync(d, { recursive: true }); } catch {}
+    }
+  }
+  ensureBackupDirs();
+
+  function backupTimestamp() {
+    const d = new Date();
+    const p = (n) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`;
+  }
+
+  function backupCopy(srcPath, backupDir, label) {
+    try {
+      if (!fs.existsSync(srcPath)) return null;
+      const ext  = path.extname(srcPath);
+      const base = path.basename(srcPath, ext);
+      const name = `${base}_${label}_${backupTimestamp()}${ext}`;
+      const dest = path.join(backupDir, name);
+      fs.copyFileSync(srcPath, dest);
+      logger.info(`[backup] ${srcPath} -> ${dest}`);
+      return name;
+    } catch (e) {
+      logger.error('[backup] ' + e.message);
+      return null;
+    }
+  }
+
+  /* ---------- GlazeWM ---------- */
+  ipcMain.handle('glazewm:read-config', () => {
+    try {
+      if (!fs.existsSync(GLAZEWM_CONFIG)) return null;
+      return fs.readFileSync(GLAZEWM_CONFIG, 'utf8');
+    } catch (e) {
+      logger.error('[glazewm:read-config] ' + e.message);
+      return null;
+    }
+  });
+
+  ipcMain.handle('glazewm:write-config', (_e, content) => {
+    try {
+      if (typeof content !== 'string') return { ok: false, error: 'content must be string' };
+      if (!fs.existsSync(GLAZEWM_DIR)) fs.mkdirSync(GLAZEWM_DIR, { recursive: true });
+      backupCopy(GLAZEWM_CONFIG, BACKUP_GLAZEWM, 'auto');
+      fs.writeFileSync(GLAZEWM_CONFIG, content, 'utf8');
+      return { ok: true };
+    } catch (e) {
+      return { ok: false, error: e.message };
+    }
+  });
+
+  ipcMain.handle('glazewm:reload', async () => {
+    return new Promise((resolve) => {
+      // Пробуем glazewm в PATH
+      execFile('glazewm', ['command', 'wm-reload-config'], { windowsHide: true, timeout: 4000 }, (err) => {
+        if (!err) return resolve({ ok: true });
+        // Fallback: ищем glazewm.exe рядом с .glzr
+        const candidates = [
+          path.join(os.homedir(), '.glzr', 'glazewm', 'glazewm.exe'),
+          'C:\\Program Files\\glzr.io\\GlazeWM\\glazewm.exe',
+          'C:\\Program Files\\GlazeWM\\glazewm.exe'
+        ];
+        for (const exe of candidates) {
+          if (fs.existsSync(exe)) {
+            return execFile(exe, ['command', 'wm-reload-config'], { windowsHide: true, timeout: 4000 }, (err2) => {
+              if (!err2) return resolve({ ok: true });
+              return resolve({ ok: false, error: err2.message });
+            });
+          }
+        }
+        resolve({ ok: false, error: err.message || 'glazewm.exe not found' });
+      });
+    });
+  });
+
+  ipcMain.handle('glazewm:backup', () => {
+    ensureBackupDirs();
+    return backupCopy(GLAZEWM_CONFIG, BACKUP_GLAZEWM, 'manual');
+  });
+
+  ipcMain.handle('glazewm:list-backups', () => {
+    ensureBackupDirs();
+    try {
+      return fs.readdirSync(BACKUP_GLAZEWM)
+        .filter(f => /^config_.*\.yaml$/i.test(f))
+        .sort()
+        .reverse();
+    } catch { return []; }
+  });
+
+  ipcMain.handle('glazewm:restore', (_e, name) => {
+    try {
+      if (!name) return { ok: false, error: 'empty name' };
+      const src = path.join(BACKUP_GLAZEWM, name);
+      if (!fs.existsSync(src)) return { ok: false, error: 'backup not found: ' + name };
+      backupCopy(GLAZEWM_CONFIG, BACKUP_GLAZEWM, 'pre_restore');
+      fs.copyFileSync(src, GLAZEWM_CONFIG);
+      return { ok: true };
+    } catch (e) {
+      return { ok: false, error: e.message };
+    }
+  });
+
+  /* ---------- YASB ---------- */
+  ipcMain.handle('yasb:read-config', () => {
+    try {
+      if (!fs.existsSync(YASB_CONFIG)) return null;
+      return fs.readFileSync(YASB_CONFIG, 'utf8');
+    } catch (e) {
+      logger.error('[yasb:read-config] ' + e.message);
+      return null;
+    }
+  });
+
+  ipcMain.handle('yasb:read-styles', () => {
+    try {
+      if (!fs.existsSync(YASB_STYLES)) return null;
+      return fs.readFileSync(YASB_STYLES, 'utf8');
+    } catch (e) {
+      logger.error('[yasb:read-styles] ' + e.message);
+      return null;
+    }
+  });
+
+  ipcMain.handle('yasb:write-config', (_e, content) => {
+    try {
+      if (typeof content !== 'string') return { ok: false, error: 'content must be string' };
+      if (!fs.existsSync(YASB_DIR)) fs.mkdirSync(YASB_DIR, { recursive: true });
+      backupCopy(YASB_CONFIG, BACKUP_YASB, 'auto');
+      fs.writeFileSync(YASB_CONFIG, content, 'utf8');
+      return { ok: true };
+    } catch (e) {
+      return { ok: false, error: e.message };
+    }
+  });
+
+  ipcMain.handle('yasb:write-styles', (_e, content) => {
+    try {
+      if (typeof content !== 'string') return { ok: false, error: 'content must be string' };
+      if (!fs.existsSync(YASB_DIR)) fs.mkdirSync(YASB_DIR, { recursive: true });
+      backupCopy(YASB_STYLES, BACKUP_YASB, 'auto');
+      fs.writeFileSync(YASB_STYLES, content, 'utf8');
+      return { ok: true };
+    } catch (e) {
+      return { ok: false, error: e.message };
+    }
+  });
+
+  ipcMain.handle('yasb:backup', () => {
+    ensureBackupDirs();
+    const a = backupCopy(YASB_CONFIG, BACKUP_YASB, 'manual');
+    const b = backupCopy(YASB_STYLES, BACKUP_YASB, 'manual');
+    return [a, b].filter(Boolean);
+  });
+
+  ipcMain.handle('yasb:list-backups', () => {
+    ensureBackupDirs();
+    try {
+      const all = fs.readdirSync(BACKUP_YASB);
+      return {
+        yaml: all.filter(f => /^config_.*\.yaml$/i.test(f)).sort().reverse(),
+        css:  all.filter(f => /^styles_.*\.css$/i.test(f)).sort().reverse()
+      };
+    } catch { return { yaml: [], css: [] }; }
+  });
+
+  ipcMain.handle('yasb:restore', (_e, payload) => {
+    try {
+      // payload: имя файла config_*.yaml  ИЛИ  { yamlName, cssName }
+      let yamlName = null, cssName = null;
+      if (typeof payload === 'string') yamlName = payload;
+      else if (payload && typeof payload === 'object') {
+        yamlName = payload.yamlName || null;
+        cssName  = payload.cssName  || null;
+      }
+      if (!yamlName && !cssName) return { ok: false, error: 'empty name' };
+
+      if (yamlName) {
+        const src = path.join(BACKUP_YASB, yamlName);
+        if (!fs.existsSync(src)) return { ok: false, error: 'backup not found: ' + yamlName };
+        backupCopy(YASB_CONFIG, BACKUP_YASB, 'pre_restore');
+        fs.copyFileSync(src, YASB_CONFIG);
+      }
+      if (cssName) {
+        const src = path.join(BACKUP_YASB, cssName);
+        if (!fs.existsSync(src)) return { ok: false, error: 'backup not found: ' + cssName };
+        backupCopy(YASB_STYLES, BACKUP_YASB, 'pre_restore');
+        fs.copyFileSync(src, YASB_STYLES);
+      }
+      return { ok: true };
+    } catch (e) {
+      return { ok: false, error: e.message };
+    }
+  });
+
+  /* ---------- extreme_data ---------- */
+  ipcMain.handle('extreme-data:open', () => {
+    try {
+      ensureBackupDirs();
+      shell.openPath(PORTABLE_DATA_DIR);
+      return { ok: true, path: PORTABLE_DATA_DIR };
+    } catch (e) {
+      return { ok: false, error: e.message };
+    }
+  });
+
     /* ============================================================
      Универсальный запуск build-скриптов (Python)
      ============================================================ */
@@ -1281,7 +1507,7 @@ $result | ConvertTo-Json -Compress -Depth 4
 
   ipcMain.handle('shell:openExternal', (_e, url) => { try { const u = new URL(url); if (u.protocol !== 'https:' && u.protocol !== 'http:') return false; shell.openExternal(url); return true; } catch { return false; } });
   ipcMain.handle('shell:openPath', (_e, p) => shell.openPath(p));
-  
+
   ipcMain.handle('shell:deleteFile', (_e, p) => {
     try {
       if (fs.existsSync(p)) fs.unlinkSync(p);
