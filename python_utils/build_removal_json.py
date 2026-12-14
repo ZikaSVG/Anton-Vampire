@@ -28,9 +28,10 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).resolve().parent.parent
 REMOVAL_DIR = ROOT / "tweaks" / "Удаление"
-OUTPUT_FILE = ROOT / "tweaks" / "removal_tabs.json"
+OUTPUT_FILE = ROOT / "tweaks" / "jsons" / "removal_tabs.json"
+OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
 
 # Расширения твиков-удалений
 TWEAK_EXTS = {".bat", ".cmd", ".ps1", ".exe"}

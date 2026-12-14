@@ -41,6 +41,144 @@ export function buildToolsSection() {
   `;
   frag.appendChild(intro);
 
+  /* ─── 🛠 Сборка словарей (v1.3.0) ─── */
+  const buildDictSection = document.createElement('section');
+  buildDictSection.className = 'settings-section';
+  buildDictSection.innerHTML = `
+    <h3 class="settings-section-title">🛠 Сборка словарей</h3>
+    <div class="settings-section-body" style="font-size:12px;line-height:1.6">
+      <p style="margin:0 0 10px 0">
+        В <b>v1.3.0</b> все <code>build_*.py</code> скрипты теперь пишут в
+        <code>tweaks/jsons/</code> (раньше — в корень <code>tweaks/</code>).
+        Это разносит генерируемые каталоги и пользовательские твики по разным папкам,
+        что упрощает <code>.gitignore</code> и сборку инсталлера.
+      </p>
+
+      <p style="margin:0 0 6px 0"><b>Запуск</b></p>
+      <pre style="background:var(--md-surface-variant,#1a1a1a);padding:8px 12px;border-radius:6px;overflow-x:auto;margin:0 0 12px 0;font-size:11px"><code>npm run build:tabs
+# эквивалент: python python_utils/build_all_tabs.py</code></pre>
+
+      <p style="margin:0 0 6px 0"><b>Что происходит</b></p>
+      <ul style="margin:0 0 12px 20px;padding:0">
+        <li><code>build_all_tabs.py</code> запускает все <code>build_*.py</code> по очереди.</li>
+        <li>Каждый генератор читает структуру <code>tweaks/&lt;категория&gt;/</code>, строит дерево тегов и пишет JSON в <code>tweaks/jsons/</code>.</li>
+        <li><code>build_tabs.py</code> (главный генератор) перед перезаписью делает backup старых JSON в <code>tweaks/_backups/&lt;timestamp&gt;/</code>.</li>
+        <li>Финальный <code>tweaks/tabs.json</code> — это агрегированный каталог, который грузит <code>src/main/tabs-data.js</code> при старте приложения.</li>
+      </ul>
+
+      <p style="margin:0 0 6px 0"><b>npm-скрипты</b></p>
+      <table style="width:100%;border-collapse:collapse;font-size:11px;margin:0 0 12px 0">
+        <thead>
+          <tr style="background:var(--md-surface-variant,#1a1a1a)">
+            <th style="text-align:left;padding:6px 8px;border:1px solid #333">Команда</th>
+            <th style="text-align:left;padding:6px 8px;border:1px solid #333">Что делает</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="padding:4px 8px;border:1px solid #333"><code>npm run build:tabs</code></td><td style="padding:4px 8px;border:1px solid #333">Собрать все JSON-каталоги</td></tr>
+          <tr><td style="padding:4px 8px;border:1px solid #333"><code>npm run rename:files</code></td><td style="padding:4px 8px;border:1px solid #333">Переименовать файлы твиков по <code>rename_map.py</code></td></tr>
+          <tr><td style="padding:4px 8px;border:1px solid #333"><code>npm run rename:dry</code></td><td style="padding:4px 8px;border:1px solid #333">То же, но без записи на диск (dry-run)</td></tr>
+          <tr><td style="padding:4px 8px;border:1px solid #333"><code>npm run translate:en</code></td><td style="padding:4px 8px;border:1px solid #333">Перевести имена файлов на английский</td></tr>
+          <tr><td style="padding:4px 8px;border:1px solid #333"><code>npm run translate:ru</code></td><td style="padding:4px 8px;border:1px solid #333">Перевести имена файлов на русский</td></tr>
+          <tr><td style="padding:4px 8px;border:1px solid #333"><code>npm run translate:dry</code></td><td style="padding:4px 8px;border:1px solid #333">Dry-run перевода</td></tr>
+          <tr><td style="padding:4px 8px;border:1px solid #333"><code>npm run audit</code></td><td style="padding:4px 8px;border:1px solid #333">Проверить целостность метаданных</td></tr>
+        </tbody>
+      </table>
+    </div>
+  `;
+  frag.appendChild(buildDictSection);
+
+  /* ─── ✏️ Переименование файлов (v1.3.0) ─── */
+  const renameSection = document.createElement('section');
+  renameSection.className = 'settings-section';
+  renameSection.innerHTML = `
+    <h3 class="settings-section-title">✏️ Переименование файлов</h3>
+    <div class="settings-section-body" style="font-size:12px;line-height:1.6">
+      <p style="margin:0 0 10px 0">
+        В <b>v1.3.0</b> <b>293 «плохих» имени файла</b> переименованы на понятный русский
+        с расшифровкой аббревиатур. Это решает две проблемы:
+      </p>
+      <ul style="margin:0 0 12px 20px;padding:0">
+        <li>Имена вида <code>1.reg</code>, <code>+fps.reg</code>, <code>Z1ppy 10 ms -INPUTLAG.bat</code> — не информативны.</li>
+        <li>Имена с техническим жаргоном вроде <code>Disable Multi Plane Overlay.bat</code> — понятны не всем.</li>
+      </ul>
+
+      <p style="margin:0 0 6px 0"><b>Запуск</b></p>
+      <pre style="background:var(--md-surface-variant,#1a1a1a);padding:8px 12px;border-radius:6px;overflow-x:auto;margin:0 0 8px 0;font-size:11px"><code>npm run rename:files
+# эквивалент: python python_utils/rename_tweak_files.py</code></pre>
+      <p style="margin:0 0 12px 0">
+        Перед изменениями — автоматический backup в
+        <code>tweaks/_backups_rename_&lt;timestamp&gt;/</code>
+        (включая все 51 JSON-каталог и <code>descriptions.txt</code>).
+      </p>
+
+      <p style="margin:0 0 6px 0"><b>Примеры до / после</b></p>
+      <table style="width:100%;border-collapse:collapse;font-size:11px;margin:0 0 12px 0">
+        <thead>
+          <tr style="background:var(--md-surface-variant,#1a1a1a)">
+            <th style="text-align:left;padding:6px 8px;border:1px solid #333;width:50%">Было</th>
+            <th style="text-align:left;padding:6px 8px;border:1px solid #333;width:50%">Стало</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="padding:4px 8px;border:1px solid #333"><code>Disable Multi Plane Overlay.bat</code></td><td style="padding:4px 8px;border:1px solid #333"><code>Отключить Multi Plane Overlay (мультиплоскостной оверлей).bat</code></td></tr>
+          <tr><td style="padding:4px 8px;border:1px solid #333"><code>1.reg</code></td><td style="padding:4px 8px;border:1px solid #333"><code>Базовые твики реестра.reg</code></td></tr>
+          <tr><td style="padding:4px 8px;border:1px solid #333"><code>2.reg</code></td><td style="padding:4px 8px;border:1px solid #333"><code>Дополнительные твики реестра.reg</code></td></tr>
+          <tr><td style="padding:4px 8px;border:1px solid #333"><code>+fps.reg</code></td><td style="padding:4px 8px;border:1px solid #333"><code>Повышение FPS.reg</code></td></tr>
+          <tr><td style="padding:4px 8px;border:1px solid #333"><code>-inputlag tweak.reg</code></td><td style="padding:4px 8px;border:1px solid #333"><code>Снижение задержки ввода.reg</code></td></tr>
+          <tr><td style="padding:4px 8px;border:1px solid #333"><code>HPET _ boot tweaks (useplatformclock, disabledynamictick, legacy).bat</code></td><td style="padding:4px 8px;border:1px solid #333"><code>Твики HPET в загрузчике (useplatformclock, disabledynamictick, legacy).bat</code></td></tr>
+          <tr><td style="padding:4px 8px;border:1px solid #333"><code>ИНТУРНУТ.bat</code></td><td style="padding:4px 8px;border:1px solid #333"><code>Внутренние твики.bat</code></td></tr>
+          <tr><td style="padding:4px 8px;border:1px solid #333"><code>Z1ppy 10 ms -INPUTLAG.bat</code></td><td style="padding:4px 8px;border:1px solid #333"><code>Снижение задержки ввода до 10 мс.bat</code></td></tr>
+        </tbody>
+      </table>
+
+      <p style="margin:0 0 6px 0"><b>Как это работает</b></p>
+      <ol style="margin:0 0 12px 20px;padding:0">
+        <li>Карта переименования — <code>python_utils/rename_map.py</code> (340 записей, словарь <i>старое_имя → новое_имя</i>).</li>
+        <li><code>python_utils/rename_tweak_files.py</code> проходит по <code>tweaks/</code> рекурсивно, переименовывает файлы на диске.</li>
+        <li>Затем обновляет все 51 JSON-каталог (<code>tweaks/jsons/*.json</code>) — чтобы пути внутри JSON соответствовали новым именам.</li>
+        <li>И в конце обновляет <code>tweaks/descriptions.txt</code> — описания привязаны к именам файлов.</li>
+      </ol>
+      <p style="margin:0">
+        💡 <b>Dry-run:</b> <code>npm run rename:dry</code> — покажет, что будет переименовано, без записи на диск.
+      </p>
+    </div>
+  `;
+  frag.appendChild(renameSection);
+
+  /* ─── 🌐 Перевод файлов (v1.3.0) ─── */
+  const translateSection = document.createElement('section');
+  translateSection.className = 'settings-section';
+  translateSection.innerHTML = `
+    <h3 class="settings-section-title">🌐 Перевод файлов</h3>
+    <div class="settings-section-body" style="font-size:12px;line-height:1.6">
+      <p style="margin:0 0 10px 0">
+        <code>python_utils/translate_tweak_filenames.py</code> — рекурсивно переводит
+        имена файлов и папок в <code>tweaks/</code> между русским и английским.
+      </p>
+
+      <p style="margin:0 0 6px 0"><b>Возможности</b></p>
+      <ul style="margin:0 0 12px 20px;padding:0">
+        <li>Перевод <b>только имён файлов и папок</b> (содержимое <code>.bat/.reg/.ps1</code> не трогается).</li>
+        <li>Встроенный словарь RU↔EN (без интернета).</li>
+        <li>Можно расширить через API (OpenAI/Anthropic/ZAI) — для нестандартных имён.</li>
+        <li>Backup перед изменениями в <code>tweaks/_backups_translate_&lt;timestamp&gt;/</code>.</li>
+      </ul>
+
+      <p style="margin:0 0 6px 0"><b>Запуск</b></p>
+      <pre style="background:var(--md-surface-variant,#1a1a1a);padding:8px 12px;border-radius:6px;overflow-x:auto;margin:0 0 12px 0;font-size:11px"><code>npm run translate:en    # перевести имена на английский
+npm run translate:ru    # перевести имена на русский
+npm run translate:dry   # dry-run (показать, что будет переведено)</code></pre>
+
+      <p style="margin:0 0 6px 0"><b>Пример</b></p>
+      <p style="margin:0 0 4px 0"><b>До:</b></p>
+      <pre style="background:var(--md-surface-variant,#1a1a1a);padding:6px 10px;border-radius:4px;overflow-x:auto;margin:0 0 8px 0;font-size:11px"><code>tweaks/Драйверы/Оптимизация Nvidia/Nvidia телеметрия отключение.bat</code></pre>
+      <p style="margin:0 0 4px 0"><b>После</b> (<code>translate:en</code>):</p>
+      <pre style="background:var(--md-surface-variant,#1a1a1a);padding:6px 10px;border-radius:4px;overflow-x:auto;margin:0;font-size:11px"><code>tweaks/Drivers/Nvidia Optimization/Nvidia telemetry disable.bat</code></pre>
+    </div>
+  `;
+  frag.appendChild(translateSection);
+
   /* ─── Список скриптов ─── */
   const listSection = document.createElement('section');
   listSection.className = 'settings-section';

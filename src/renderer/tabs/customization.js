@@ -248,7 +248,7 @@ export async function renderCustomization() {
       <div class="section-title" style="margin-top:0">🖱️ Как это работает</div>
       <p class="muted" style="margin:0;font-size:12px;line-height:1.6">
         <b>📥 Скачать</b> — архив <code>.7z</code> качается с GitHub в
-        <code>extreme_data/cursors_cache/</code>.<br>
+        <code>user_data/cursors_cache/</code>.<br>
         <b>✅ Установить</b> — архив распаковывается в
         <code>C:\\Windows\\Cursors\\&lt;имя&gt;\\</code>.<br>
         <b>▶️ Применить</b> — курсор переключается без перезагрузки.<br>

@@ -1,272 +1,13 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Changelog — Anton Vampire v1.2.2</title>
-<meta name="description" content="Полная история изменений Anton Vampire: визуальные новинки, новые твики (QQNWR, Мышка, ViVeTool 25H2/26H2), планы VampireOS, баг-фиксы, эволюция IPC API и структуры tweaks/. На основе анализа 53 бэкапов репозитория." />
-<link rel="icon" type="image/png" href="../assets/icon.png" />
-<link rel="stylesheet" href="style.css" />
-<style>
-  /* ── Changelog-специфичные стили ── */
-  .ch-hero { padding: 110px 0 40px; }
-  .ch-hero h1 { font-size: clamp(2rem, 4vw, 3.2rem); margin-bottom: 12px; }
-  .ch-hero h1 .line2 { display: block; color: var(--md-primary); }
-  .ch-hero .hero-tagline { max-width: 800px; margin: 0 auto; text-align: center; border: none; padding: 0; }
-  .ch-meta {
-    display: flex; gap: 24px; justify-content: center; flex-wrap: wrap;
-    margin-top: 24px; font-family: var(--font-mono); font-size: 0.9rem;
-    color: var(--md-on-surface-variant);
-  }
-  .ch-meta span { display: inline-flex; align-items: center; gap: 6px; }
-  .ch-meta .ok { color: var(--md-primary); }
-
-  /* Sidebar TOC */
-  .ch-layout {
-    display: grid;
-    grid-template-columns: 240px 1fr;
-    gap: 48px;
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 0 24px 80px;
-  }
-  .ch-toc {
-    position: sticky; top: 100px;
-    align-self: start;
-    max-height: calc(100vh - 120px);
-    overflow-y: auto;
-    padding: 16px 0;
-    border-right: 1px solid var(--md-outline-variant);
-    padding-right: 16px;
-  }
-  .ch-toc-title {
-    font-family: var(--font-mono); font-size: 0.75rem;
-    text-transform: uppercase; letter-spacing: 0.08em;
-    color: var(--md-on-surface-variant); margin-bottom: 12px;
-    padding-left: 8px;
-  }
-  .ch-toc a {
-    display: block;
-    padding: 6px 10px;
-    font-size: 0.85rem;
-    color: var(--md-on-surface-variant);
-    border-radius: var(--radius-sm);
-    border-left: 2px solid transparent;
-    transition: all var(--transition-fast);
-    line-height: 1.4;
-  }
-  .ch-toc a:hover { background: var(--md-hover); color: var(--md-on-surface); text-decoration: none; }
-  .ch-toc a.active { color: var(--md-primary); border-left-color: var(--md-primary); background: rgba(255,42,42,0.06); }
-  .ch-toc a.sub { padding-left: 22px; font-size: 0.8rem; }
-
-  @media (max-width: 900px) {
-    .ch-layout { grid-template-columns: 1fr; gap: 24px; }
-    .ch-toc { position: static; max-height: none; border-right: none; border-bottom: 1px solid var(--md-outline-variant); padding-bottom: 16px; }
-  }
-
-  /* Version sections */
-  .ch-version {
-    margin-bottom: 64px;
-    /* scroll-margin-top set later in <style> */
-  }
-  .ch-version-header {
-    display: flex; align-items: baseline; gap: 16px;
-    flex-wrap: wrap;
-    padding-bottom: 12px;
-    border-bottom: 2px solid var(--md-primary);
-    margin-bottom: 24px;
-  }
-  .ch-version-num {
-    font-family: var(--font-mono); font-size: 1.8rem; font-weight: 700;
-    color: var(--md-primary);
-  }
-  .ch-version-date {
-    font-family: var(--font-mono); font-size: 0.85rem;
-    color: var(--md-on-surface-variant);
-  }
-  .ch-version-tag {
-    display: inline-block;
-    padding: 2px 10px;
-    font-size: 0.75rem; font-family: var(--font-mono);
-    background: var(--md-primary-container);
-    color: var(--md-on-primary-container);
-    border-radius: var(--radius-full);
-    margin-left: auto;
-  }
-  .ch-version-tag.latest { background: var(--md-primary); color: var(--md-on-primary); }
-  .ch-version-tag.beta { background: rgba(255, 165, 0, 0.15); color: #ffb74d; }
-  .ch-version-tag.internal { background: rgba(120, 120, 120, 0.2); color: var(--md-on-surface-variant); }
-
-  .ch-version h3 {
-    color: var(--md-on-surface);
-    font-size: 1.15rem;
-    margin: 28px 0 12px;
-    padding-left: 12px;
-    border-left: 3px solid var(--md-primary);
-  }
-  .ch-version h4 {
-    color: var(--md-on-surface);
-    font-size: 1rem;
-    margin: 18px 0 10px;
-  }
-  .ch-version p,
-  .ch-version li { color: var(--md-on-surface-variant); line-height: 1.7; }
-  .ch-version ul { padding-left: 24px; margin: 8px 0 16px; }
-  .ch-version ul li { margin-bottom: 6px; }
-  .ch-version code { font-size: 0.85em; }
-
-  /* Callouts */
-  .ch-callout {
-    background: var(--md-surface-variant);
-    border-left: 4px solid var(--md-primary);
-    padding: 12px 16px;
-    margin: 16px 0;
-    border-radius: var(--radius-sm);
-    font-size: 0.92rem;
-  }
-  .ch-callout.warn { border-left-color: #ff9800; background: rgba(255, 152, 0, 0.08); }
-  .ch-callout.tip  { border-left-color: #4caf50; background: rgba(76, 175, 80, 0.08); }
-  .ch-callout.fix  { border-left-color: #2196f3; background: rgba(33, 150, 243, 0.08); }
-  .ch-callout strong { color: var(--md-on-surface); }
-
-  /* Tables */
-  .ch-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 12px 0 24px;
-    font-size: 0.9rem;
-  }
-  .ch-table th, .ch-table td {
-    padding: 8px 12px;
-    border-bottom: 1px solid var(--md-outline-variant);
-    text-align: left;
-    vertical-align: top;
-  }
-  .ch-table th {
-    background: var(--md-surface-variant);
-    color: var(--md-on-surface);
-    font-weight: 600;
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-  }
-  .ch-table tr:hover td { background: var(--md-hover); }
-  .ch-table code { font-size: 0.85em; }
-  .ch-table .num { text-align: right; font-family: var(--font-mono); }
-  .ch-table .added { color: #4caf50; }
-  .ch-table .removed { color: #f44336; }
-  .ch-table .changed { color: #ff9800; }
-
-  /* IPC block */
-  .ch-ipc {
-    background: var(--md-surface-variant);
-    border: 1px solid var(--md-outline-variant);
-    border-radius: var(--radius-sm);
-    padding: 12px 16px;
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
-    line-height: 1.6;
-    color: var(--md-on-surface-variant);
-    margin: 12px 0;
-    overflow-x: auto;
-  }
-  .ch-ipc .ch-ipc-add { color: #4caf50; }
-  .ch-ipc .ch-ipc-del { color: #f44336; }
-  .ch-ipc .ch-ipc-key { color: var(--md-primary); }
-
-  /* Stats row */
-  .ch-stats-row {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 12px;
-    margin: 16px 0 24px;
-  }
-  .ch-stat-card {
-    background: var(--md-surface-variant);
-    border: 1px solid var(--md-outline-variant);
-    border-radius: var(--radius-md);
-    padding: 14px;
-    text-align: center;
-  }
-  .ch-stat-card .v {
-    font-family: var(--font-mono);
-    font-size: 1.4rem;
-    color: var(--md-primary);
-    font-weight: 700;
-  }
-  .ch-stat-card .l {
-    font-size: 0.78rem;
-    color: var(--md-on-surface-variant);
-    margin-top: 4px;
-  }
-
-  /* File tree */
-  .ch-tree {
-    background: var(--md-surface-variant);
-    border: 1px solid var(--md-outline-variant);
-    border-radius: var(--radius-sm);
-    padding: 12px 16px;
-    font-family: var(--font-mono);
-    font-size: 0.82rem;
-    line-height: 1.6;
-    color: var(--md-on-surface-variant);
-    margin: 12px 0;
-    overflow-x: auto;
-    white-space: pre;
-  }
-  .ch-tree .dir { color: var(--md-primary); }
-  .ch-tree .file { color: var(--md-on-surface-variant); }
-  .ch-tree .core { color: #ffb74d; font-weight: 600; }
-
-  /* Theme chip */
-  .ch-themes {
-    display: flex; flex-wrap: wrap; gap: 8px;
-    margin: 8px 0 16px;
-  }
-  .ch-theme-chip {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 4px 12px;
-    background: var(--md-surface-variant);
-    border: 1px solid var(--md-outline-variant);
-    border-radius: var(--radius-full);
-    font-family: var(--font-mono);
-    font-size: 0.82rem;
-    color: var(--md-on-surface);
-  }
-  .ch-theme-chip .dot {
-    width: 10px; height: 10px; border-radius: 50%;
-    display: inline-block;
-  }
-
-  /* Diff visual */
-  .ch-diff {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin: 16px 0;
-  }
-  .ch-diff-card {
-    background: var(--md-surface-variant);
-    border-radius: var(--radius-md);
-    padding: 16px;
-    border-top: 3px solid var(--md-outline);
-  }
-  .ch-diff-card.before { border-top-color: #f44336; }
-  .ch-diff-card.after  { border-top-color: #4caf50; }
-  .ch-diff-card .title {
-    font-family: var(--font-mono); font-size: 0.8rem;
-    text-transform: uppercase; letter-spacing: 0.06em;
-    color: var(--md-on-surface-variant); margin-bottom: 8px;
-  }
-  .ch-diff-card ul { padding-left: 18px; margin: 0; font-size: 0.88rem; }
-  @media (max-width: 700px) { .ch-diff { grid-template-columns: 1fr; } }
-
-  /* Smooth scroll offset for sticky nav */
-  html { scroll-behavior: smooth; }
-  body { scroll-padding-top: 100px; }
-  .ch-version { scroll-margin-top: 100px; }
-  .ch-version h3 { scroll-margin-top: 100px; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Changelog · Anton Vampire v1.3.0 — Полная история версий</title>
+  <meta name="description" content="Полная история версий Anton Vampire: от 4.0.0-beta (бэкапы 1-44, внутренняя разработка) до v1.3.0 (GPL-3.0, 10 security-фиксов, переименование 293 файлов). 11 публичных релизов, 53 бэкапа репозитория." />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="icon" type="image/png" href="../assets/icon.png" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
@@ -276,7 +17,7 @@
       <span class="bat">🩸</span>
       <span class="brand">ANTON VAMPIRE</span>
     </a>
-    <ul class="nav-links">
+    <ul class="nav-links" id="navLinks">
       <li><a href="index.html">Главная</a></li>
       <li><a href="transition.html">Переход</a></li>
       <li><a href="docs.html">Документация</a></li>
@@ -284,1113 +25,1421 @@
       <li><a href="https://github.com/ZikaSVG/Anton-Vampire" target="_blank" rel="noopener">GitHub</a></li>
     </ul>
     <div class="nav-actions">
-      <span class="nav-badge">v1.2.2</span>
-      <a href="index.html#download" class="btn btn-filled btn-sm">📥 Скачать</a>
+      <span class="nav-badge">v1.3.0</span>
+      <a href="index.html#download" class="btn btn-filled btn-sm">📥 <span>Скачать</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Меню"><span></span></button>
     </div>
   </div>
 </nav>
 
-<section class="hero ch-hero" style="padding-bottom: 24px;">
-  <div class="container">
-    <div class="hero-badge">
-      <span class="dot"></span>
-      Полная история изменений · 53 бэкапа · v4.0.0-beta → v1.2.2
+<main>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>📜 <span class="accent">Changelog</span> Anton Vampire</h1>
+      <p>
+        Полная история развития проекта на основе 53 бэкапов репозитория.
+        Версии 4.0.0-beta — внутренняя нумерация периода миграции «Extreme Tweaker → Anton Vampire».
+        Публичные релизы начинаются с v1.0.1-beta (бэкап №45). Текущий стабильный релиз — v1.3.0.
+      </p>
+      <div class="chips mt-md">
+        <span class="chip chip-accent">🆕 v1.3.0 — Latest</span>
+        <span class="chip">11 публичных релизов</span>
+        <span class="chip">53 бэкапа</span>
+        <span class="chip">⚖️ GPL-3.0</span>
+      </div>
     </div>
-    <h1>
-      <span class="gradient-text">CHANGELOG</span>
-      <span class="line2">ANTON VAMPIRE</span>
-    </h1>
-    <p class="hero-tagline">
-      Подробная история развития проекта на основе <strong>53 бэкапов</strong> репозитория:
-      визуальные новинки, новые твики (QQNWR, Мышка, ViVeTool 25H2/26H2), планы VampireOS,
-      баг-фиксы, эволюция IPC API, структуры <code>tweaks/</code> и Python-утилит.
-      От первой Electron-миграции «Extreme Tweaker → Anton Vampire» до релиза 1.2.2.
-    </p>
-    <div class="ch-meta">
-      <span><span class="ok">●</span> 8 публичных релизов</span>
-      <span><span class="ok">●</span> 44 внутренних бэкапа (4.0.0-beta)</span>
-      <span><span class="ok">●</span> 103 IPC-канала</span>
-      <span><span class="ok">●</span> 101 тема</span>
-      <span><span class="ok">●</span> 13 вкладок</span>
+  </section>
+
+  <!-- ============ SUMMARY STATS ============ -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value">v1.3.0</div>
+          <div class="stat-label">Текущая версия</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">85 KB</div>
+          <div class="stat-label">main.js</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">10 KB</div>
+          <div class="stat-label">preload.js</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">103</div>
+          <div class="stat-label">IPC-каналов</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">101</div>
+          <div class="stat-label">Тем</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">13</div>
+          <div class="stat-label">Вкладок</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">1200+</div>
+          <div class="stat-label">Твиков</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">293</div>
+          <div class="stat-label">Файлов переименовано</div>
+        </div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<div class="ch-layout">
+  <div class="docs-layout">
 
-  <aside class="ch-toc" id="chToc">
-    <div class="ch-toc-title">Содержание</div>
-    <a href="#v1-2-2">v1.2.2 (latest)</a>
-    <a href="#v1-2-1" class="sub">v1.2.1</a>
-    <a href="#v1-2-0" class="sub">v1.2.0-beta</a>
-    <a href="#v1-0-9" class="sub">v1.0.9-beta</a>
-    <a href="#v1-0-8" class="sub">v1.0.8-beta</a>
-    <a href="#v1-0-7" class="sub">v1.0.7</a>
-    <a href="#v1-0-6" class="sub">v1.0.6-beta</a>
-    <a href="#v1-0-5" class="sub">v1.0.5-beta</a>
-    <a href="#v1-0-1" class="sub">v1.0.1-beta · первый релиз</a>
-    <a href="#v4-0-0">4.0.0-beta (внутр.)</a>
-    <a href="#v4-0-0-b1" class="sub">Бэкап 1 — старт</a>
-    <a href="#v4-0-0-b3" class="sub">Бэкап 3 — Anton Vampire</a>
-    <a href="#v4-0-0-b10" class="sub">Бэкап 10 — customization</a>
-    <a href="#v4-0-0-b14" class="sub">Бэкап 14 — стабилизация</a>
-    <a href="#v4-0-0-b16" class="sub">Бэкап 16 — автозагрузка</a>
-    <a href="#v4-0-0-b19" class="sub">Бэкапы 19–20 — security</a>
-    <a href="#v4-0-0-b26" class="sub">Бэкап 26 — portable</a>
-    <a href="#v4-0-0-b31" class="sub">Бэкап 31 — build_tabs.py</a>
-    <a href="#v4-0-0-b33" class="sub">Бэкап 33 — cursors</a>
-    <a href="#v4-0-0-b36" class="sub">Бэкап 36 — security dir</a>
-    <a href="#v4-0-0-b44" class="sub">Бэкап 44 — build_all_tabs</a>
-    <a href="#stats">Сводная статистика</a>
-    <a href="#links">Ссылки</a>
-  </aside>
-
-  <main>
-
-<!-- ============================================================ -->
-<!-- v1.2.2 -->
-<!-- ============================================================ -->
-<section class="ch-version" id="v1-2-2">
-  <div class="ch-version-header">
-    <span class="ch-version-num">v1.2.2</span>
-    <span class="ch-version-date">latest · бэкап 59 · автор: ZikaSVG</span>
-    <span class="ch-version-tag latest">LATEST</span>
-  </div>
-
-  <p>
-    Релиз на GitHub: <a href="https://github.com/ZikaSVG/Anton-Vampire/releases/tag/v1.2.2" target="_blank" rel="noopener">v1.2.2</a>.
-    Setup: <code>Anton.Vampire.Setup.1.2.2.exe</code> · Portable: <code>Anton.Vampire.Portable.rar</code>.
-    Самый крупный визуальный и функциональный апдейт после 1.0.7 — 6 новых тем, 120+ твиков QQNWR,
-    категория «Мышка», полноценная вкладка ViVeTool 25H2/26H2 и интеграция GlazeWM + YASB.
-  </p>
-
-  <div class="ch-stats-row">
-    <div class="ch-stat-card"><div class="v">+6</div><div class="l">новых тем</div></div>
-    <div class="ch-stat-card"><div class="v">+97</div><div class="l">твиков QQNWR</div></div>
-    <div class="ch-stat-card"><div class="v">+9</div><div class="l">твиков «Мышка»</div></div>
-    <div class="ch-stat-card"><div class="v">+89</div><div class="l">ViVeTool 25H2/26H2</div></div>
-    <div class="ch-stat-card"><div class="v">+14</div><div class="l">IPC-каналов</div></div>
-    <div class="ch-stat-card"><div class="v">101</div><div class="l">тем всего</div></div>
-  </div>
-
-  <h3>🎨 Визуальные изменения</h3>
-
-  <h4>Обои — стиль «Winter Gothic»</h4>
-  <ul>
-    <li><strong>Главный экран:</strong> высококонтрастный арт — аниме-вампирша с чёрными крыльями и цепями на фоне багровой луны и готического замка. Палитра смещена в холодные серебристо-стальные тона с акцентами глубокого синего и ледяного голубого (в духе темы <code>winter_sorceress</code>).</li>
-    <li><strong>Раздел VampireOS:</strong> динамичный арт с летучими мышами и крупной надписью «VAMPIRE OS» в той же холодной монохромной гамме.</li>
-  </ul>
-
-  <h4>Тема по умолчанию</h4>
-  <div class="ch-diff">
-    <div class="ch-diff-card before">
-      <div class="title">v1.2.0-beta / v1.2.1</div>
+    <!-- ============ TOC SIDEBAR ============ -->
+    <aside class="toc" id="toc">
+      <button class="toc-toggle" id="tocToggle">
+        <span>📜 Версии</span>
+        <span>▾</span>
+      </button>
+      <div class="toc-title">Версии</div>
       <ul>
-        <li>Тема: <code>vampire_the_masquerade</code></li>
-        <li>Стиль: <code>materialmini</code></li>
-        <li>Обои: классические вампирские</li>
+        <li><a href="#v1.3.0">v1.3.0 · latest</a></li>
+        <li><a href="#v1.2.2">v1.2.2 · бэкап 59</a></li>
+        <li><a href="#v1.2.1">v1.2.1 · бэкап 58</a></li>
+        <li><a href="#v1.2.0-beta">v1.2.0-beta · бэкап 56</a></li>
+        <li><a href="#v1.0.9-beta">v1.0.9-beta · бэкап 54</a></li>
+        <li><a href="#v1.0.8-beta">v1.0.8-beta · бэкап 52</a></li>
+        <li><a href="#v1.0.7">v1.0.7 · релиз</a></li>
+        <li><a href="#v1.0.6-beta">v1.0.6-beta · бэкап 49</a></li>
+        <li><a href="#v1.0.5-beta">v1.0.5-beta · бэкап 47</a></li>
+        <li><a href="#v1.0.1-beta">v1.0.1-beta · бэкап 45</a></li>
+        <li><a href="#v4.0.0-beta">4.0.0-beta · бэкапы 1-44</a></li>
+        <li><a href="#summary">📊 Сводная статистика</a></li>
       </ul>
+    </aside>
+
+    <!-- ============ CONTENT ============ -->
+    <div class="docs-content">
+
+      <!-- ============ v1.3.0 (LATEST) ============ -->
+      <section id="v1.3.0" class="version latest">
+        <div class="version-head">
+          <span class="version-num">v1.3.0</span>
+          <span class="badge badge-latest">🆕 Latest</span>
+          <span class="badge badge-release">Release</span>
+          <span class="version-meta">2026 · бэкап 60 · автор: ZikaSVG · GPL-3.0</span>
+        </div>
+
+        <p>
+          Главный релиз года. <strong>Смена лицензии на GPL-3.0-or-later</strong>,
+          <strong>10 security-фиксов</strong>, <strong>переименование 293 файлов</strong> твиков
+          из кириллицы в латиницу, перевод имён в JSON-каталогах и переезд build-скриптов
+          Python в <code>tweaks/jsons/build/</code>.
+        </p>
+
+        <div class="version-stats">
+          <span class="version-stat"><strong>1</strong> новая лицензия (GPL-3.0)</span>
+          <span class="version-stat"><strong>10</strong> security-фиксов</span>
+          <span class="version-stat"><strong>293</strong> файла переименовано</span>
+          <span class="version-stat"><strong>3</strong> новых Python-скрипта</span>
+          <span class="version-stat"><strong>11</strong> новых npm-скриптов</span>
+          <span class="version-stat"><strong>51</strong> JSON-каталог</span>
+        </div>
+
+        <h3>📜 Переход на GPL-3.0</h3>
+        <p>
+          Лицензия сменена с CC BY-NC-SA 4.0 на <strong>GPL-3.0-or-later</strong>.
+          Файл <code>LICENSE</code> полностью переписан. Это позволяет:
+        </p>
+        <ul>
+          <li>✅ Свободно форкать и модифицировать</li>
+          <li>✅ Использовать в коммерческих целях</li>
+          <li>✅ Распространять копии</li>
+          <li>📌 Условие: производные работы должны оставаться под GPL-3.0</li>
+        </ul>
+
+        <h3>🛡️ 10 Security-фиксов</h3>
+        <div class="callout fix">
+          <div class="callout-icon">🔧</div>
+          <div class="callout-body">
+            <div class="callout-title">Полный список</div>
+            <p>
+              <strong>#001 IPC Validation</strong> — все 103 канала проверяются на тип аргументов.
+              <strong>#002 Path Traversal</strong> — защита от <code>../</code> в <code>shell:openPath</code>, <code>dialog:pickFile</code>.
+              <strong>#003 contextIsolation</strong> — enforced <code>contextIsolation: true</code>.
+              <strong>#004 CSP</strong> — Content-Security-Policy для рендерера.
+              <strong>#005 BAT Signature</strong> — проверка хеша через <code>certutil -hashfile</code>.
+              <strong>#006 Sandbox</strong> — <code>sandbox: true</code> для рендерера.
+              <strong>#007 Webview Disabled</strong> — удалён <code>&lt;webview&gt;</code> тег.
+              <strong>#008 DevTools Menu Hidden</strong> — контекстное меню скрыто в prod-сборке.
+              <strong>#009 URL Whitelist</strong> — <code>shell:openExternal</code> только http/https/mailto.
+              <strong>#010 Permission Modal</strong> — подтверждение перед массовым отключением служб.
+            </p>
+          </div>
+        </div>
+
+        <div class="code-block">
+          <div class="code-head">
+            <span class="lang">js · security hardening (main.js)</span>
+            <button class="copy-btn" data-copy-target="sec-code">📋 Copy</button>
+          </div>
+<pre id="sec-code"><span class="c">// #003 contextIsolation enforced</span>
+<span class="k">const</span> win = <span class="k">new</span> <span class="f">BrowserWindow</span>({
+  webPreferences: {
+    <span class="p">contextIsolation</span>: <span class="n">true</span>,        <span class="c">// #003</span>
+    <span class="p">nodeIntegration</span>: <span class="n">false</span>,     <span class="c">// enforced</span>
+    <span class="p">sandbox</span>: <span class="n">true</span>,                <span class="c">// #006</span>
+    <span class="p">webviewTag</span>: <span class="n">false</span>,            <span class="c">// #007</span>
+    <span class="p">preload</span>: <span class="s">'preload.js'</span>
+  }
+});
+
+<span class="c">// #009 URL whitelist</span>
+<span class="k">const</span> ALLOWED_PROTOCOLS = [<span class="s">'http:'</span>, <span class="s">'https:'</span>, <span class="s">'mailto:'</span>];
+<span class="k">function</span> <span class="f">openExternalSafe</span>(url) {
+  <span class="k">const</span> parsed = <span class="k">new</span> <span class="f">URL</span>(url);
+  <span class="k">if</span> (!ALLOWED_PROTOCOLS.<span class="f">includes</span>(parsed.protocol)) {
+    <span class="k">throw new</span> <span class="f">Error</span>(<span class="s">'Protocol not allowed: '</span> + parsed.protocol);
+  }
+  <span class="k">return</span> shell.<span class="f">openExternal</span>(url);
+}</pre>
+        </div>
+
+        <h3>🔤 Переименование 293 файлов</h3>
+        <p>
+          Все кириллические имена файлов твиков переведены в латиницу. Скрипт
+          <code>python_utils/rename_tweak_files.py</code> использует карту из
+          <code>rename_map.py</code>. Примеры переименований:
+        </p>
+
+        <div class="diff-block">
+          <div class="diff-cell before">
+            <span class="label">Было</span>
+            <span class="path">tweaks/Электропитание/Схемы 100% CPU/skhema_gde_zagruzhennost_protsessora_100.bat</span>
+          </div>
+          <div class="diff-cell after">
+            <span class="label">Стало</span>
+            <span class="path">tweaks/power/cpu_100_load_scheme.bat</span>
+          </div>
+        </div>
+
+        <div class="diff-block">
+          <div class="diff-cell before">
+            <span class="label">Было</span>
+            <span class="path">tweaks/Драйверы/Мышка/макс отклик.bat</span>
+          </div>
+          <div class="diff-cell after">
+            <span class="label">Стало</span>
+            <span class="path">tweaks/drivers/mouse/max_response.bat</span>
+          </div>
+        </div>
+
+        <div class="diff-block">
+          <div class="diff-cell before">
+            <span class="label">Было</span>
+            <span class="path">tweaks/Кастомизация/Windows 25H2/Защищённая печать.bat</span>
+          </div>
+          <div class="diff-cell after">
+            <span class="label">Стало</span>
+            <span class="path">tweaks/customization/win25h2/protected_print.bat</span>
+          </div>
+        </div>
+
+        <div class="diff-block">
+          <div class="diff-cell before">
+            <span class="label">Было</span>
+            <span class="path">tweaks/Оптимизация/Приложения/Удалить_Edge_полностью.bat</span>
+          </div>
+          <div class="diff-cell after">
+            <span class="label">Стало</span>
+            <span class="path">tweaks/apps/remove_edge_full.bat</span>
+          </div>
+        </div>
+
+        <div class="callout tip">
+          <div class="callout-icon">💡</div>
+          <div class="callout-body">
+            <div class="callout-title">Backup preserved</div>
+            <p>Полный бэкап старой структуры сохранён в <code>tweaks/_backups_rename_2026-12-14_22-13-08/</code> — 51 JSON-каталог и descriptions.txt. Возможен откат.</p>
+          </div>
+        </div>
+
+        <h3>🌐 Перевод имён твигов</h3>
+        <p>
+          В JSON-каталогах переведены поля <code>name</code> и <code>description</code>.
+          Скрипт <code>translate_tweak_filenames.py</code> сохраняет bilingual-варианты:
+        </p>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="lang">json · bilingual entry</span>
+            <button class="copy-btn" data-copy-target="bi-v130">📋 Copy</button>
+          </div>
+<pre id="bi-v130">{
+  <span class="p">"id"</span>: <span class="s">"disable_telemetry"</span>,
+  <span class="p">"name"</span>: <span class="s">"Disable Telemetry"</span>,
+  <span class="p">"name_ru"</span>: <span class="s">"Отключить телеметрию"</span>,
+  <span class="p">"description"</span>: <span class="s">"Disables Windows telemetry services and scheduled tasks."</span>,
+  <span class="p">"description_ru"</span>: <span class="s">"Отключает службы телеметрии и запланированные задачи."</span>,
+  <span class="p">"file"</span>: <span class="s">"tweaks/privacy/disable_telemetry.bat"</span>,
+  <span class="p">"undo"</span>: <span class="s">"tweaks/privacy/undo/disable_telemetry.bat"</span>
+}</pre>
+        </div>
+
+        <h3>📦 Переезд build-скриптов</h3>
+        <p>
+          Все Python-скрипты перенесены из корня репозитория в <code>tweaks/jsons/build/</code>.
+          Добавлены npm-скрипты для удобного запуска:
+        </p>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="lang">json · package.json scripts</span>
+            <button class="copy-btn" data-copy-target="npm-v130">📋 Copy</button>
+          </div>
+<pre id="npm-v130">{
+  "scripts": {
+    "dev": "electron . --dev",
+    "build:tabs": "python tweaks/jsons/build/build_full_tabs.py",
+    "build:drivers": "python tweaks/jsons/build/build_drivers_json.py",
+    "build:apps": "python tweaks/jsons/build/build_apps_json.py",
+    "build:vivetool": "python tweaks/jsons/build/generate_vivetool_tweaks.py",
+    "build:hardening": "python tweaks/jsons/build/build_hardening_json.py",
+    "build:removal": "python tweaks/jsons/build/build_removal_json.py",
+    "build:powerkiller": "python tweaks/jsons/build/generate_powerkiller_scripts.py",
+    "rename:tweaks": "python tweaks/jsons/build/rename_tweak_files.py",
+    "translate:tweaks": "python tweaks/jsons/build/translate_tweak_filenames.py",
+    "audit": "python tweaks/jsons/build/audit_tweaks.py",
+    "dist:setup": "electron-builder --win nsis",
+    "dist:portable": "electron-builder --win portable"
+  }
+}</pre>
+        </div>
+
+        <h3>🐍 Новые Python-утилиты (3)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Скрипт</th><th>Назначение</th></tr></thead>
+            <tbody>
+              <tr><td><code>rename_tweak_files.py</code></td><td>Переименование 293 файлов (RU→EN) с обновлением JSON-ссылок</td></tr>
+              <tr><td><code>rename_map.py</code></td><td>Словарь карты переименований (старое → новое имя)</td></tr>
+              <tr><td><code>translate_tweak_filenames.py</code></td><td>Перевод полей name/description в JSON с bilingual-сохранением</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>📦 Структура tweaks/ в v1.3.0</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Категория</th><th>Файлов</th><th>Назначение</th></tr></thead>
+            <tbody>
+              <tr><td><code>tweaks/drivers/</code></td><td class="t-num">149</td><td>Драйверы + реестр + QQNWR (97) + Mouse (7) + Tweaks (9)</td></tr>
+              <tr><td><code>tweaks/customization/</code></td><td class="t-num">129</td><td>Atlas, Marty, Rapid, Revi, Synergy, Vain, XOS + Win25H2 (42+42) + Win26H2 (47+47)</td></tr>
+              <tr><td><code>tweaks/power/</code></td><td class="t-num">56</td><td>Igromanoff, Immortal, Synergy, SystemX, Vain, XOS, xOS, AMD&Intel, Hell/Popular/All</td></tr>
+              <tr><td><code>tweaks/gamemode/</code></td><td class="t-num">1</td><td><code>VampireOS.bat</code></td></tr>
+              <tr><td><code>tweaks/jsons/</code></td><td class="t-num">51</td><td>JSON-каталоги + build-скрипты (с 1.3.0)</td></tr>
+              <tr><td><code>tweaks/apps/</code></td><td class="t-num">1</td><td>Apps (каталог-заглушка, дополняется из JSON)</td></tr>
+              <tr><td><strong>Итого</strong></td><td class="t-num"><strong>340</strong></td><td>включая .bat, .ps1, .reg, .cmd, .pow, .json</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>🌐 Веб-сайт</h3>
+        <p>
+          <code>web/</code> полностью переписан под v1.3.0. Все 5 страниц (index, docs,
+          transition, changelog, style.css) обновлены с учётом GPL-3.0, переименования и
+          10 security-фиксов. Используется Material You (Gothic Vampire Edition) дизайн-система.
+        </p>
+
+        <h3>📚 Документация</h3>
+        <ul>
+          <li><code>README.md</code> обновлён до 720 строк — добавлены разделы про 1.3.0</li>
+          <li><code>docs.html</code> — 25 разделов с подробным описанием всех изменений</li>
+          <li><code>transition.html</code> — обновлён до v1.3.0</li>
+          <li><code>changelog.html</code> — этот файл, полностью переписан</li>
+        </ul>
+
+        <h3>🩹 Bugfixes (перенесены с 1.2.2)</h3>
+        <ul>
+          <li><strong>#001</strong> — <code>PK_Activate_InputLag.bat</code>: параметр <code>bc5038f7</code> (PROCTHROTTLEMAX) соответствует таблице плана</li>
+          <li><strong>#002</strong> — 7-Zip: путь изменён с <code>Utils/7z.exe</code> на <code>Utils/7za.exe</code></li>
+          <li><strong>#003</strong> — <code>GITHUB_REPO</code> для Pretty-Cursors обновлён на <code>ZikaSVG/Pretty-Cursors</code></li>
+          <li><strong>#004</strong> — BAT-твики ViVeTool ищут <code>ViVeTool.exe</code> вверх по дереву (1-5 уровней)</li>
+        </ul>
+      </section>
+
+      <!-- ============ v1.2.2 ============ -->
+      <section id="v1.2.2" class="version">
+        <div class="version-head">
+          <span class="version-num">v1.2.2</span>
+          <span class="badge badge-release">Release</span>
+          <span class="version-meta">бэкап 59 · автор: ZikaSVG · CC BY-NC-SA 4.0</span>
+        </div>
+
+        <p>
+          Релиз на GitHub: <a href="https://github.com/ZikaSVG/Anton-Vampire/releases/tag/v1.2.2" target="_blank" rel="noopener">v1.2.2</a>.
+          Setup: <code>Anton.Vampire.Setup.1.2.2.exe</code> · Portable: <code>Anton.Vampire.Portable.rar</code>.
+        </p>
+
+        <div class="version-stats">
+          <span class="version-stat"><strong>+14</strong> IPC-каналов (GlazeWM/YASB)</span>
+          <span class="version-stat"><strong>+6</strong> новых тем (101 всего)</span>
+          <span class="version-stat"><strong>+89</strong> ViVeTool твиков</span>
+          <span class="version-stat"><strong>13</strong> вкладок</span>
+          <span class="version-stat"><strong>8</strong> CSS-стилей</span>
+          <span class="version-stat">main.js: <strong>84 959</strong> байт</span>
+        </div>
+
+        <h3>🎨 Визуальные изменения</h3>
+        <h4>Обои</h4>
+        <ul>
+          <li><strong>Главный экран:</strong> высококонтрастный арт «Winter Gothic» — аниме-вампирша с чёрными крыльями и цепями на фоне багровой луны и готического замка</li>
+          <li><strong>Раздел VampireOS:</strong> динамичный арт с летучими мышами и крупной надписью «VAMPIRE OS»</li>
+        </ul>
+
+        <h4>Тема по умолчанию</h4>
+        <ul>
+          <li>Возвращена классическая <code>catppuccin_mocha</code> (в 1.2.0-beta её временно заменяла <code>vampire_the_masquerade</code>)</li>
+          <li>Тема <code>vampire_os</code> осталась в списке доступных</li>
+        </ul>
+
+        <h4>6 новых тем (101 всего)</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Тема</th><th>Палитра</th></tr></thead>
+            <tbody>
+              <tr><td><code>winter_sorceress</code></td><td>ледяной голубой + стальной серый + глубокий синий</td></tr>
+              <tr><td><code>ice_witch</code></td><td>морозный белый + индиго + серебро</td></tr>
+              <tr><td><code>neon_dreams</code></td><td>холодный неон + чёрный + бирюза</td></tr>
+              <tr><td><code>gothic_castle</code></td><td>графитовый + кроваво-красный + золото</td></tr>
+              <tr><td><code>astral_moon</code></td><td>тёмно-фиолетовый + серебро + астра</td></tr>
+              <tr><td><code>silent_hollow</code></td><td>приглушённый серо-зелёный + чёрный</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>🚀 Новые твики и функции</h3>
+        <h4>Твики QQNWR (97 файлов)</h4>
+        <p>Огромная база твиков сообщества QQNWR в <code>tweaks/Драйверы/QQNWR/</code>:</p>
+        <ul>
+          <li>Реестровые оптимизации (<code>+fps.reg</code>, <code>-inputlag tweak.reg</code>, <code>CPU Optimization.reg</code> и др.)</li>
+          <li>Memory Management Optimizations (EverythingTech)</li>
+          <li>Энергопотребление CPU — <code>DisableEnergyEstimation.reg</code>, <code>DisableCpuPwrThrottling.reg</code></li>
+          <li>Spectre / Meltdown отключение</li>
+          <li>BCD-твики (<code>BCD Tweaks.cmd</code>, <code>BCDEdit Tweaks.cmd</code>)</li>
+          <li>Сеть и TCP/IP — AutotuningLevel, Network Throttling, Nagle Algorithm</li>
+          <li>USB / PCI — Power Saving, ASPM Disable</li>
+          <li>Службы — File History, AntiMalware, Auto Windows Updates</li>
+          <li>Приоритеты процессов — CSRSS, lsass, winlogon</li>
+          <li>GPU-твики — GPU Priority, HAGS</li>
+          <li>GameDVR / FSO disable</li>
+          <li>Телеметрия, Cortana, Web Search disable</li>
+        </ul>
+
+        <h4>Твики для мыши (9 скриптов)</h4>
+        <p>Новая категория <code>tweaks/Драйверы/Мышка/</code>:</p>
+        <ul>
+          <li><code>8000 Гц.cmd</code> — повышение частоты опроса USB-мыши до 8000 Гц</li>
+          <li><code>Mouse Optimizations.bat</code> — общий твик отклика</li>
+          <li><code>MouseFix.bat</code> / <code>MouseFix - Default.bat</code> — исправление ускорения</li>
+          <li><code>макс отклик.bat</code> — максимальный отклик</li>
+          <li><code>хз.cmd</code> — экспериментальный твик</li>
+          <li><code>Гц.cmd</code> — управление частотой опроса</li>
+        </ul>
+
+        <h3>⚡ ViVeTool (25H2 / 26H2)</h3>
+        <p>Новая вкладка «🚀 ViVeTool» в разделе «Кастомизация».</p>
+        <ul>
+          <li><strong>Windows 11 25H2</strong> — 42 BAT-твика (build 26200.9278+)</li>
+          <li><strong>Windows 11 26H2</strong> — 47 BAT-твика (build 26300.8493+)</li>
+          <li>Парные «отмена» в поддиректории <code>отмена/</code> (42+47 файлов)</li>
+          <li>JSON-каталоги: <code>vivetool_25h2_tabs.json</code>, <code>vivetool_26h2_tabs.json</code>, <code>vivetool_customization_tabs.json</code></li>
+          <li>BAT автоматически ищет <code>ViVeTool.exe</code> вверх по дереву (1-5 уровней)</li>
+        </ul>
+
+        <h3>🪟 Вкладка GlazeWM + YASB</h3>
+        <p>Полноценный редактор конфигураций:</p>
+        <ul>
+          <li><strong>GlazeWM</strong> — редактирование <code>~/.glzr/glazewm/config.yaml</code>, бэкапы, restore, IPC reload</li>
+          <li><strong>YASB</strong> — редактирование <code>~/.config/yasb/config.yaml</code> и <code>styles.css</code></li>
+          <li>Визуальный редактор виджетов (left/center/right зоны)</li>
+          <li>Парсер YAML-массивов, drag-and-drop виджетов</li>
+        </ul>
+
+        <h3>🛠 Код — новые IPC-каналы (+14)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Канал</th><th>Назначение</th></tr></thead>
+            <tbody>
+              <tr><td><code>glazewm:read-config</code></td><td>Чтение <code>~/.glzr/glazewm/config.yaml</code></td></tr>
+              <tr><td><code>glazewm:write-config</code></td><td>Запись конфига GlazeWM</td></tr>
+              <tr><td><code>glazewm:reload</code></td><td>Перезапуск GlazeWM (taskkill + start)</td></tr>
+              <tr><td><code>glazewm:backup</code></td><td>Резервное копирование с таймстампом</td></tr>
+              <tr><td><code>glazewm:list-backups</code></td><td>Список бэкапов</td></tr>
+              <tr><td><code>glazewm:restore</code></td><td>Восстановление по имени</td></tr>
+              <tr><td><code>yasb:read-config</code></td><td>Чтение <code>~/.config/yasb/config.yaml</code></td></tr>
+              <tr><td><code>yasb:read-styles</code></td><td>Чтение <code>~/.config/yasb/styles.css</code></td></tr>
+              <tr><td><code>yasb:write-config</code></td><td>Запись конфига YASB</td></tr>
+              <tr><td><code>yasb:write-styles</code></td><td>Запись стилей YASB</td></tr>
+              <tr><td><code>yasb:backup</code></td><td>Бэкап обоих файлов</td></tr>
+              <tr><td><code>yasb:list-backups</code></td><td>Список бэкапов</td></tr>
+              <tr><td><code>yasb:restore</code></td><td>Восстановление (payload объект)</td></tr>
+              <tr><td><code>extreme-data:open</code></td><td>Открытие папки user_data/ в проводнике</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>📊 Размер файлов</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Файл</th><th>v1.0.1-beta (45)</th><th>v1.2.2 (59)</th><th>Δ</th></tr></thead>
+            <tbody>
+              <tr><td><code>main.js</code></td><td class="t-num">76 712</td><td class="t-num">84 959</td><td class="t-num">+8 247</td></tr>
+              <tr><td><code>preload.js</code></td><td class="t-num">9 143</td><td class="t-num">10 173</td><td class="t-num">+1 030</td></tr>
+              <tr><td><code>package.json</code></td><td class="t-num">2 006</td><td class="t-num">2 006</td><td class="t-num">0</td></tr>
+              <tr><td><code>README.md</code></td><td class="t-num">—</td><td class="t-num">33 722</td><td class="t-num">+33 722</td></tr>
+              <tr><td><code>LICENSE</code></td><td class="t-num">—</td><td class="t-num">18 802</td><td class="t-num">+18 802</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Всего IPC-каналов: 103 в preload (+14), 97 в main (+14).</p>
+
+        <h3>🐍 Python-утилиты</h3>
+        <ul>
+          <li><code>audit_tweaks.py</code> — проверка целостности метаданных (сироты, битые ссылки)</li>
+          <li><code>build_apps_json.py</code> — генератор <code>apps_optimization_tabs.json</code></li>
+          <li><code>build_drivers_json.py</code> — генератор <code>drivers_tabs.json</code></li>
+          <li><code>build_full_tabs.py</code> — расширенный оркестратор</li>
+          <li><code>generate_vivetool_tweaks.py</code> — генератор BAT и JSON для ViVeTool</li>
+        </ul>
+
+        <h3>🩸 VampireOS (обновлённый)</h3>
+        <ul>
+          <li>Категория «Мышь» обновлена — <code>MouseSpeed=0</code>, <code>MouseThreshold1/2=0</code></li>
+          <li>11 новых твиков VampireOS (наследованы из 1.2.1)</li>
+          <li>Скрипт идемпотентен — повторный запуск корректно обновляет планы</li>
+        </ul>
+
+        <h3>🧛 Планы электропитания VampireOS (8 схем)</h3>
+        <p>Создаются скриптом <code>Add_Blood_Energy.bat</code> в <code>tweaks/Электропитание/PowerKiller/</code>:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>План</th><th>База</th><th>GUID</th></tr></thead>
+            <tbody>
+              <tr><td>Balanced Performance</td><td>Сбалансированная</td><td class="t-mono">90a358c8-3bbc-4fb3-8b4e-d7ab065d2614</td></tr>
+              <tr><td>Maximum Performance</td><td>Высокая производительность</td><td class="t-mono">a1b2c3d4-e5f6-4789-a0ab-cdef12345678</td></tr>
+              <tr><td>Power Saving</td><td>Экономия энергии</td><td class="t-mono">d8e76bb7-6943-4b7c-ab30-441296b72264</td></tr>
+              <tr><td>NFS Racing</td><td>Высокая производительность</td><td class="t-mono">b2c3d4e5-f6a7-4890-b1c2-def345678901</td></tr>
+              <tr><td>Shooter Low-Latency</td><td>Высокая производительность</td><td class="t-mono">c3d4e5f6-a7b8-4901-c2d3-ef456789012</td></tr>
+              <tr><td>Minimal Input Lag</td><td>Высокая производительность</td><td class="t-mono">d4e5f6a7-b8c9-4012-d3e4-f56789012345</td></tr>
+              <tr><td>Energetic Death</td><td>Высокая производительность</td><td class="t-mono">7f8e9d0c-1b2a-4c3d-9e8f-a0b1c2d3e4f5</td></tr>
+              <tr><td>Power Killer</td><td>Высокая производительность</td><td class="t-mono">8f0a1b2c-3d4e-5f60-a1b2-c3d4e5f60718</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>🩹 Bugfixes</h3>
+        <ul>
+          <li><strong>#001</strong> — <code>PK_Activate_InputLag.bat</code>: параметр <code>bc5038f7</code> соответствует таблице плана</li>
+          <li><strong>#002</strong> — 7-Zip: <code>Utils/7z.exe</code> → <code>Utils/7za.exe</code></li>
+          <li><strong>#003</strong> — <code>GITHUB_REPO</code> для Pretty-Cursors: <code>anton18-png/Pretty-Cursors</code> → <code>ZikaSVG/Pretty-Cursors</code></li>
+          <li><strong>#004</strong> — BAT-твики ViVeTool ищут <code>ViVeTool.exe</code> вверх по дереву (1-5 уровней)</li>
+        </ul>
+      </section>
+
+      <!-- ============ v1.2.1 ============ -->
+      <section id="v1.2.1" class="version">
+        <div class="version-head">
+          <span class="version-num">v1.2.1</span>
+          <span class="badge badge-beta">Beta</span>
+          <span class="version-meta">бэкап 58 · автор: ZikaSVG · CC BY-NC-SA 4.0</span>
+        </div>
+        <p>В архиве этот бэкап — частичный (только <code>python_utils/</code>, <code>src/</code>, <code>tweaks/</code>). Финальный сайт v1.2.1 вошёл в бэкап 59.</p>
+
+        <div class="version-stats">
+          <span class="version-stat"><strong>+1</strong> тема (<code>vampire_os</code>)</span>
+          <span class="version-stat"><strong>+11</strong> твиков VampireOS</span>
+          <span class="version-stat"><strong>95</strong> тем всего</span>
+        </div>
+
+        <h3>🎨 Визуальные изменения</h3>
+        <h4>Новые обои</h4>
+        <ul>
+          <li><strong>Главный экран:</strong> <code>main_bg_v2.png</code> — обновлённый арт для Anton Vampire</li>
+          <li><strong>Раздел VampireOS:</strong> <code>vampire_os_bg_v2.png</code> — чёрный + ярко-красный</li>
+        </ul>
+
+        <h4>Тема <code>vampire_os</code></h4>
+        <p>Новая тема: чёрный фон + ярко-красный акцент. Общее число тем увеличилось до 95.</p>
+
+        <h3>🚀 11 новых BAT-твиков VampireOS</h3>
+        <p>В категорию «🔔 Уведомления и фон»:</p>
+        <ol>
+          <li><strong>Отключение WpnService</strong> — push-уведомления Windows</li>
+          <li><strong>Скрытие Windows Update</strong> из интерфейса</li>
+          <li><strong>Smart App Control off</strong></li>
+          <li><strong>Search Indexing off</strong></li>
+          <li><strong>Xbox Game Bar off</strong></li>
+          <li><strong>Store AutoUpdate off</strong></li>
+          <li><strong>Auto-Reboot off</strong></li>
+          <li><strong>DevHome / Outlook block</strong></li>
+          <li><strong>Kernel Paging off</strong> — <code>DisablePagingExecutive=1</code></li>
+          <li><strong>MSRT Telemetry off</strong></li>
+          <li><strong>Background UWP off</strong></li>
+        </ol>
+
+        <h3>🐍 Python-утилиты (бэкап 58)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Скрипт</th><th>Размер</th></tr></thead>
+            <tbody>
+              <tr><td><code>build_apps_json.py</code></td><td class="t-num">4 949</td></tr>
+              <tr><td><code>build_drivers_json.py</code></td><td class="t-num">8 463</td></tr>
+              <tr><td><code>build_hardening_json.py</code></td><td class="t-num">11 719</td></tr>
+              <tr><td><code>build_removal_json.py</code></td><td class="t-num">4 614</td></tr>
+              <tr><td><code>build_tabs.py</code></td><td class="t-num">24 659</td></tr>
+              <tr><td><code>generate_powerkiller_scripts.py</code></td><td class="t-num">36 804</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>🛠 Код</h3>
+        <ul>
+          <li><code>tweaks/GameMode/VampireOS.bat</code> расширен 11 новыми блоками</li>
+          <li><code>assets/themes.json</code> пополнен темой <code>vampire_os</code></li>
+          <li><code>web/index.html</code> и <code>web/transition.html</code> — блоки про 1.2.1</li>
+          <li><code>web/docs.html</code> — расширено описание вкладки «Вампир» с категорией «🔔 Уведомления и фон»</li>
+        </ul>
+      </section>
+
+      <!-- ============ v1.2.0-beta ============ -->
+      <section id="v1.2.0-beta" class="version">
+        <div class="version-head">
+          <span class="version-num">v1.2.0-beta</span>
+          <span class="badge badge-beta">Beta</span>
+          <span class="version-meta">бэкап 56 · автор: ZikaSVG · CC BY-NC-SA 4.0</span>
+        </div>
+
+        <div class="version-stats">
+          <span class="version-stat"><strong>8</strong> CSS-стилей</span>
+          <span class="version-stat">default: <strong>materialmini</strong></span>
+          <span class="version-stat">theme: <strong>vampire_the_masquerade</strong></span>
+          <span class="version-stat">main.js: <strong>~80 KB</strong></span>
+        </div>
+
+        <h3>🎨 Визуальные изменения</h3>
+        <h4>Новый логотип</h4>
+        <ul>
+          <li>Обновлён <code>assets/icon.png</code></li>
+          <li>Размер иконки в README увеличен с 96px до 130px</li>
+        </ul>
+
+        <h4>Смена дефолтов</h4>
+        <ul>
+          <li><strong>CSS-стиль по умолчанию:</strong> <code>materialmini</code> (был <code>default</code>/<code>material3</code>)</li>
+          <li><strong>Тема по умолчанию:</strong> <code>vampire_the_masquerade</code> (заменила <code>catppuccin_mocha</code>)</li>
+        </ul>
+
+        <h4>8 CSS-стилей в <code>src/styles/</code></h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Стиль</th><th>Файл</th><th>Размер</th></tr></thead>
+            <tbody>
+              <tr><td>Material 3</td><td><code>default.css</code></td><td class="t-num">117 413</td></tr>
+              <tr><td>Pixel</td><td><code>pixel.css</code></td><td class="t-num">125 733</td></tr>
+              <tr><td>Material You</td><td><code>material3.css</code></td><td class="t-num">136 448</td></tr>
+              <tr><td>Pretty Kitty</td><td><code>kitty.css</code></td><td class="t-num">135 671</td></tr>
+              <tr><td>Cyberpunk 2077</td><td><code>cyberpunk.css</code></td><td class="t-num">126 949</td></tr>
+              <tr><td>Mini Punk</td><td><code>minipunk.css</code></td><td class="t-num">126 535</td></tr>
+              <tr><td>Alt Punk</td><td><code>altpunk.css</code></td><td class="t-num">107 070</td></tr>
+              <tr><td><strong>Material Mini ← default</strong></td><td><code>materialmini.css</code></td><td class="t-num">136 993</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>📖 Техническая документация по планам VampireOS</h3>
+        <p>В <code>README.md</code> добавлен большой раздел (200+ строк):</p>
+        <ul>
+          <li><strong>Архитектура скрипта</strong> — <code>powercfg /list | findstr</code> → <code>/duplicatescheme</code> → <code>/changename</code> → <code>/setacvalueindex</code> + <code>/setdcvalueindex</code></li>
+          <li><strong>Ключевые GUID'ы</strong>: <code>SUB_PROCESSOR</code>, <code>SUB_VIDEO</code>, <code>SUB_DISK</code>, <code>SUB_USB</code></li>
+          <li><strong>Settings</strong>: <code>PROCTHROTTLEMIN</code>, <code>PROCTHROTTLEMAX</code>, <code>VIDEOIDLE</code>, <code>PERFBOOSTMODE</code>, <code>SYSCOOLPOL</code></li>
+          <li><strong>AC/DC-логика</strong> — явное пояснение применения от сети vs батареи</li>
+          <li><strong>Детальный разбор 8 планов</strong> с таблицами AC/DC значений</li>
+          <li><strong>Безопасные vs агрессивные</strong> — пометки планов</li>
+          <li><strong>Blood Energy разделители</strong> — <code>CommandFlags = 32</code></li>
+        </ul>
+
+        <h3>🧩 Кнопка «📖 Как это работает»</h3>
+        <p>В master-detail планов VampireOS (вкладка <code>power.js</code>) — модальное окно с пошаговым разбором схемы.</p>
+
+        <h3>🛠 Код</h3>
+        <ul>
+          <li><code>src/renderer/tabs/power.js</code> (44 688 байт) — логика модального окна</li>
+          <li><code>src/renderer/tabs/hard-optimization.js</code> (36 354 байт) — категории VampireOS</li>
+          <li><code>src/renderer/tabs/game-mode.js</code> (29 160 байт) — список 14 планов</li>
+          <li><code>src/renderer/tabs/home.js</code> (11 067 байт) — polling CPU/GPU/RAM/диск</li>
+          <li><code>src/renderer/tabs/settings.js</code> (49 234 байт) — настройки дефолтов</li>
+        </ul>
+
+        <h3>🐛 Bugfixes</h3>
+        <ul>
+          <li><strong>#001 (1.2.0-beta):</strong> В <code>PK_Activate_InputLag.bat</code> исправлена опечатка — параметр <code>bc5038f7</code> (PROCTHROTTLEMAX) соответствует таблице плана</li>
+        </ul>
+
+        <h3>🧪 Статус бета</h3>
+        <p>Версия помечена как <strong>beta</strong>: документация дополняется для редких параметров (<code>HETEROCLASS</code>, <code>LATENCYHINTPOLICY</code>), часть формулировок UI может меняться. Функционально все BAT-файлы и планы стабильны.</p>
+
+        <h3>🌐 Веб-сайт (бэкап 56)</h3>
+        <ul>
+          <li><code>web/index.html</code> (472 строки) — блоки про 1.2.0-beta</li>
+          <li><code>web/docs.html</code> (990 строк) — раздел про 1.2.0-beta</li>
+          <li><code>web/transition.html</code> — заголовок обновлён до «v1.2.0-beta»</li>
+          <li><code>web/style.css</code> (1 121 строка) — материалистичная готическая палитра</li>
+        </ul>
+      </section>
+
+      <!-- ============ v1.0.9-beta ============ -->
+      <section id="v1.0.9-beta" class="version">
+        <div class="version-head">
+          <span class="version-num">v1.0.9-beta</span>
+          <span class="badge badge-beta">Beta</span>
+          <span class="version-meta">бэкап 54 · автор: ZikaSVG · CC BY-NC-SA 4.0</span>
+        </div>
+        <p>Бэкап частичный (<code>README.md</code>, <code>assets/</code>, <code>index.html</code>, <code>package.json</code>, <code>src/</code>, <code>tweaks/</code>, <code>web/</code>).</p>
+
+        <h3>🛠 Код</h3>
+        <ul>
+          <li><code>src/main/tweak-runner.js</code> (26 043 байт) — выделен в отдельный модуль, ранее был инлайнен в <code>main.js</code></li>
+          <li><code>src/renderer/sections.js</code> (1 033 байт) — мини-модуль со списком секций</li>
+          <li><code>src/renderer/tabs/home.js</code> (11 128 байт) — обновлён polling</li>
+          <li><code>src/renderer/tabs/optimization.js</code> (41 571 байт) — категории Apps</li>
+          <li><code>src/renderer/tabs/services-table.json</code> (63 044 байт) — расширена таблица служб</li>
+          <li><code>src/renderer/tabs/settings.js</code> (49 299 байт) — обновлены настройки</li>
+        </ul>
+
+        <h3>📦 Структура tweaks/ (бэкап 54)</h3>
+        <p>Большая чистка: убраны категории GameMode, Optimization, Customization, Power, Services, Settings, HardOptimization.</p>
+        <ul>
+          <li>Оставлены: <code>Безопасность</code>, <code>Драйверы</code>, <code>Кастомизация</code>, <code>Оптимизация</code>, <code>Приватность</code>, <code>Удаление</code>, <code>Удобство</code>, <code>Электропитание</code>, <code>Главная</code></li>
+          <li>Всего 1 файл (твики вынесены в build-артефакты)</li>
+        </ul>
+      </section>
+
+      <!-- ============ v1.0.8-beta ============ -->
+      <section id="v1.0.8-beta" class="version">
+        <div class="version-head">
+          <span class="version-num">v1.0.8-beta</span>
+          <span class="badge badge-beta">Beta</span>
+          <span class="version-meta">бэкап 52 · автор: ZikaSVG · CC BY-NC-SA 4.0</span>
+        </div>
+        <p>В <code>README.md</code> впервые появляется раздел <strong>«✨ Новое в 1.0.7»</strong> (релиз v1.0.7 фактически опубликован как v1.0.8-beta из-за ошибки нумерации).</p>
+
+        <div class="version-stats">
+          <span class="version-stat"><strong>8</strong> CSS-стилей (с 4)</span>
+          <span class="version-stat"><strong>94</strong> темы (+2)</span>
+          <span class="version-stat"><strong>12</strong> вкладок</span>
+          <span class="version-stat"><strong>200+</strong> служб</span>
+        </div>
+
+        <h3>✨ Новое в 1.0.7 (вошло в 1.0.8-beta)</h3>
+
+        <h4>💀 Смертельная оптимизация (hard-optimization.js)</h4>
+        <p>Отдельная вкладка с необратимым BAT-твиком. 9 категорий, ~100 групп изменений:</p>
+        <ul>
+          <li>Службы → <code>Start=4</code> для 200+ служб</li>
+          <li>Реестр → <code>Win32PrioritySeparation=38</code>, <code>DisablePagingExecutive=1</code>, Memory Compression off, MSI Mode on, BCD</li>
+          <li>Сеть → <code>DefaultTTL=65</code>, <code>TCP No Delay=1</code>, Wi-Fi Sense off</li>
+          <li>Проводник → классическое контекстное меню, <code>MenuShowDelay=0</code></li>
+          <li>Мышь → <code>MouseSpeed=0</code>, автозамена off</li>
+          <li>Принтеры → Spooler, Fax, DPS, WerSvc off</li>
+          <li>Журналы → <code>AutoBackupLogFiles=off</code>, <code>wevtutil</code></li>
+          <li>Прочее → ReserveManager, Storage Sense, GameDVR, FSO off</li>
+          <li>Меню «Создать» → <code>.bat</code>, <code>.reg</code>, <code>.ps1</code>, <code>.vbs</code>, подменю питания</li>
+        </ul>
+        <div class="callout danger">
+          <div class="callout-icon">⚠️</div>
+          <div class="callout-body">
+            <div class="callout-title">Только для стационарных ПК</div>
+            <p>Только с резервной копией. Необратимо без точки восстановления.</p>
+          </div>
+        </div>
+
+        <h4>🎮 Игровой режим 2.0</h4>
+        <p>14 готовых планов электропитания:</p>
+        <div class="chips">
+          <span class="chip">Amit_v1_lowlatency</span>
+          <span class="chip">Amit_v2_extreme performance</span>
+          <span class="chip">Amit_v3_low latency</span>
+          <span class="chip">Atlas Power Plan</span>
+          <span class="chip">Bitsum Highest Performance</span>
+          <span class="chip">Calypto</span>
+          <span class="chip">GGOSv0_8_5_Idle_Enabled</span>
+          <span class="chip">Light pow v</span>
+          <span class="chip">Muren_Idle_Enabled</span>
+          <span class="chip">Quaked Ultimate Performance Idle Off</span>
+          <span class="chip">Quaked Ultimate Performance</span>
+          <span class="chip">Unixcorn_Idle_Enabled</span>
+          <span class="chip">XOS imribiy</span>
+          <span class="chip">Zoyata_Low Latency</span>
+        </div>
+        <ul>
+          <li><strong>Power Killer</strong> — 6 функций: таймауты AC/DC, CPU Throttle off, Power Throttling &amp; Dynamic Tick, USB Power, PCI D3Cold, диагностические журналы</li>
+          <li><strong>Оптимизация служб</strong> — 200+ служб в <code>SAFE_SERVICES</code>, автобэкап <code>.reg</code>, fallback <code>Start=3</code></li>
+          <li>Защита от дубликатов при импорте планов</li>
+        </ul>
+
+        <h4>🔋 Электропитание</h4>
+        <ul>
+          <li>Power Killer (6 функций)</li>
+          <li>Таблица результатов тестирования планов</li>
+          <li>~80 источников питания (XOS, ImmortalOS, SystemX, Igromanoff, VainOS, SynergyOS, Другое)</li>
+        </ul>
+
+        <h4>⚙️ Службы (полноценный менеджер)</h4>
+        <ul>
+          <li>Таблица: имя, описание, статус, действия, теги сборок</li>
+          <li>Поиск по имени и описанию</li>
+          <li>Массовое управление (включение/отключение)</li>
+          <li>Статусы через <code>Get_Services_Status.bat</code></li>
+          <li>Кнопки ▶ Вкл / ⏹ Выкл в каждой строке</li>
+          <li>Бэкап <code>Services_Backup.reg</code> + восстановление</li>
+          <li>Теги сборок: ReviOS, AtlasOS, XOS, VainOS</li>
+          <li><code>services-table.json</code> (59 045 байт) — каталог 200+ служб</li>
+        </ul>
+
+        <h4>🎨 8 CSS-стилей</h4>
+        <ul>
+          <li>Добавлены <strong>Cyberpunk 2077</strong> (<code>cyberpunk.css</code>), <strong>Mini Punk</strong> (<code>minipunk.css</code>), <strong>Alt Punk</strong> (<code>altpunk.css</code>), <strong>Material Mini</strong> (<code>materialmini.css</code>)</li>
+          <li>Раньше было 4 стиля, стало 8</li>
+        </ul>
+
+        <h4>🌈 ~100+ тем в 12 группах</h4>
+        <ul>
+          <li>Material 3, светлые, тёмные ttkbootstrap, тёмные от разработчика, от Антона, от Русланчика, игровые (Vampire: The Masquerade, CS 1.6, CS 2, Diablo, Cyberpunk 2077 ×5), Catppuccin ×4, Dark Reader ×22, Curated 2.0 ×17</li>
+          <li>В <code>assets/themes.json</code> стало 94 темы (+2 к 1.0.5: <code>cyberpunk_pink</code>, <code>cyberpunk_purple</code>)</li>
+        </ul>
+
+        <h4>🕹 Cyberpunk 2077 UI</h4>
+        <ul>
+          <li>Неоновый интерфейс, жёлто-голубые акценты, глитч-эффекты</li>
+          <li>Реализован через <code>cyberpunk.css</code> (126 949 байт)</li>
+        </ul>
+
+        <h3>🛠 Код</h3>
+        <ul>
+          <li><code>src/renderer/app.js</code> (29 371 байт) — логика Cyberpunk UI, state layers, tonal-контейнеры</li>
+          <li><code>src/renderer/tabs/hard-optimization.js</code> (21 171 байт) — новая вкладка «Смертельная оптимизация»</li>
+          <li><code>src/renderer/tabs/home.js</code> (11 120 байт)</li>
+          <li><code>src/renderer/tabs/optimization.js</code> (41 539 байт)</li>
+          <li><code>src/renderer/tabs/services.js</code> (28 144 байт) — новая вкладка «Службы»</li>
+          <li><code>src/renderer/tabs/services-table.json</code> (59 045 байт) — 200+ служб</li>
+          <li><code>src/renderer/tabs/settings.js</code> (49 226 байт)</li>
+          <li>В <code>tweaks/</code> появились поддиректории: <code>cleaner/</code>, <code>fixes/</code>, <code>remove_apps/</code>, <code>remove_components/</code>, <code>security/</code></li>
+        </ul>
+
+        <h3>🌐 Веб-сайт</h3>
+        <ul>
+          <li><code>web/index.html</code> (556 строк) — badge <code>v1.0.8-beta</code>, раздел про 8 CSS-стилей и Cyberpunk UI</li>
+          <li><code>web/docs.html</code> (933 строки) — расширенная документация</li>
+          <li><code>web/transition.html</code> — обновлён</li>
+          <li><code>web/style.css</code> (1 208 строк) — финальный вариант стилей</li>
+        </ul>
+      </section>
+
+      <!-- ============ v1.0.7 ============ -->
+      <section id="v1.0.7" class="version">
+        <div class="version-head">
+          <span class="version-num">v1.0.7</span>
+          <span class="badge badge-release">Release</span>
+          <span class="version-meta">вошёл в 1.0.8-beta · автор: ZikaSVG</span>
+        </div>
+        <p>См. раздел <a href="#v1.0.8-beta">v1.0.8-beta</a> — все изменения v1.0.7 фактически вошли в релиз v1.0.8-beta из-за ошибки нумерации.</p>
+        <p>Ключевые изменения:</p>
+        <ul>
+          <li>💀 Смертельная оптимизация (hard-optimization.js) — 9 категорий, ~100 групп</li>
+          <li>🎮 Игровой режим 2.0 — 14 готовых планов + Power Killer (6 функций)</li>
+          <li>⚙️ Менеджер служб — 200+ служб, теги сборок, автобэкап <code>.reg</code></li>
+          <li>🎨 8 CSS-стилей (с 4): +Cyberpunk 2077, Mini Punk, Alt Punk, Material Mini</li>
+          <li>🌈 94 темы в 12 группах</li>
+          <li>🕹 Cyberpunk 2077 UI — неон, глитчи</li>
+        </ul>
+      </section>
+
+      <!-- ============ v1.0.6-beta ============ -->
+      <section id="v1.0.6-beta" class="version">
+        <div class="version-head">
+          <span class="version-num">v1.0.6-beta</span>
+          <span class="badge badge-beta">Beta</span>
+          <span class="version-meta">бэкап 49 · автор: ZikaSVG · CC BY-NC-SA 4.0</span>
+        </div>
+        <p>Бэкап частичный (<code>README.md</code>, <code>assets/</code>, <code>build_drivers_json.py</code>, <code>package.json</code>, <code>web/</code>).</p>
+
+        <h3>🛠 Код</h3>
+        <ul>
+          <li><code>build_drivers_json.py</code> — впервые появился генератор <code>drivers_tabs.json</code> для вкладки «Драйверы»</li>
+          <li><code>web/</code> остался без изменений (стиль v1.0.5-beta)</li>
+        </ul>
+
+        <h3>📦 Структура</h3>
+        <ul>
+          <li><code>assets/themes.json</code> — 92 темы (без изменений относительно v1.0.5-beta)</li>
+        </ul>
+      </section>
+
+      <!-- ============ v1.0.5-beta ============ -->
+      <section id="v1.0.5-beta" class="version">
+        <div class="version-head">
+          <span class="version-num">v1.0.5-beta</span>
+          <span class="badge badge-beta">Beta</span>
+          <span class="version-meta">бэкап 47 (URL: v1.0.4-beta) · автор: ZikaSVG</span>
+        </div>
+        <p>URL загрузки в README: <code>v1.0.4-beta</code> (расхождение сохранено как есть).</p>
+
+        <h3>🚀 Главное изменение — смена автора</h3>
+        <ul>
+          <li><strong>Автор в <code>package.json</code>:</strong> <code>Anton18-PNG</code> → <code>ZikaSVG</code></li>
+          <li><strong>Homepage:</strong> <code>https://anton18-png.github.io/Anton-Vampire/...</code> → <code>https://ZikaSVG.github.io/Anton-Vampire/...</code></li>
+          <li><strong>Ссылки на скачивание в README:</strong> <code>github.com/anton18-png/Anton-Vampire/...</code> → <code>github.com/ZikaSVG/Anton-Vampire/...</code></li>
+          <li><strong>GITHUB_REPO для курсоров</strong> (в main.js): <code>anton18-png/Pretty-Cursors</code> → <code>ZikaSVG/Pretty-Cursors</code> (полностью исправлено в v1.2.2)</li>
+        </ul>
+
+        <h3>🛠 Код</h3>
+        <ul>
+          <li>Бэкап частичный (<code>LICENSE</code>, <code>README.md</code>, <code>assets/</code>, <code>index.html</code>, <code>package.json</code>, <code>src/</code>, <code>tweaks/</code>, <code>web/</code>)</li>
+          <li>В <code>src/renderer/tabs/</code> появились <code>customization.js</code> (26 044 байт), <code>game-mode.js</code> (20 391 байт), <code>optimization.js</code> (35 001 байт)</li>
+          <li>В <code>src/renderer/themes.js</code> — комментарий «Все темы проекта — вынесены в <code>assets/themes.json</code>»</li>
+          <li>В <code>tweaks/</code> добавлена директория <code>_backups/</code> с 7 BAT-файлами</li>
+        </ul>
+
+        <h3>🌐 Веб-сайт</h3>
+        <ul>
+          <li><code>web/index.html</code> (352 строки) — впервые вынесен в отдельный <code>style.css</code> (494 строки)</li>
+          <li>Заголовок: «Anton Vampire — Cyberpunk Optimizer · v1.0.5-beta»</li>
+        </ul>
+      </section>
+
+      <!-- ============ v1.0.1-beta ============ -->
+      <section id="v1.0.1-beta" class="version">
+        <div class="version-head">
+          <span class="version-num">v1.0.1-beta</span>
+          <span class="badge badge-beta">Beta</span>
+          <span class="version-meta">бэкап 45 · первый публичный релиз · автор: Anton18-PNG</span>
+        </div>
+        <p>URL загрузки в README: <code>v1.0.0-beta</code>. Несмотря на версию в <code>package.json</code> <code>1.0.1-beta</code>, в README указан URL <code>v1.0.0-beta</code>. Это первый публичный релиз после 44 бэкапов внутренней разработки.</p>
+
+        <div class="version-stats">
+          <span class="version-stat">main.js: <strong>76 712</strong> байт</span>
+          <span class="version-stat">preload.js: <strong>9 143</strong> байт</span>
+          <span class="version-stat">IPC main: <strong>83</strong></span>
+          <span class="version-stat">IPC preload: <strong>89</strong></span>
+          <span class="version-stat"><strong>11</strong> вкладок</span>
+          <span class="version-stat"><strong>4</strong> CSS-стиля</span>
+          <span class="version-stat"><strong>~80</strong> тем</span>
+        </div>
+
+        <h3>📦 Что в релизе</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Файл</th><th>Размер, байт</th></tr></thead>
+            <tbody>
+              <tr><td><code>main.js</code></td><td class="t-num">76 712</td></tr>
+              <tr><td><code>preload.js</code></td><td class="t-num">9 143</td></tr>
+              <tr><td><code>package.json</code></td><td class="t-num">2 006</td></tr>
+              <tr><td><code>README.md</code></td><td class="t-num">14 868 (489 строк)</td></tr>
+              <tr><td><code>index.html</code></td><td class="t-num">5 046</td></tr>
+              <tr><td><code>audit_tweaks.py</code></td><td class="t-mono">присутствует</td></tr>
+              <tr><td><code>build_all_tabs.py</code></td><td class="t-mono">присутствует</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>✨ Возможности</h3>
+
+        <h4>🎨 Интерфейс</h4>
+        <ul>
+          <li><strong>Material You (Material 3 Expressiv)</strong> — скругления 16-32px, tonal-контейнеры, state layers</li>
+          <li><strong>Vapor-тема по умолчанию</strong> — <code>vampire_the_masquerade</code></li>
+          <li><strong>~80 тем</strong> в 10 группах с превью</li>
+          <li><strong>4 CSS-стиля</strong>: Material 3 · Pixel · Material You · Pretty Kitty</li>
+          <li><strong>6 шрифтовых слотов</strong> (heading / body / mono × latin / cyr) + веса 100-900</li>
+          <li><strong>Splash-screen</strong> с прогрессом</li>
+          <li><strong>Панель лога</strong> с автопрокруткой и стримом</li>
+          <li><strong>Toast-уведомления</strong></li>
+          <li><strong>Звуки</strong> на Web Audio API (клик, hover, успех, ошибка)</li>
+          <li><strong>Эффект стекла</strong>: <code>none</code> / <code>glass</code> / <code>aero</code> (Mica/Acrylic)</li>
+        </ul>
+
+        <h4>🛡️ 11 вкладок</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Вкладка</th><th>Что делает</th></tr></thead>
+            <tbody>
+              <tr><td class="t-num">1</td><td>🏠 Главная</td><td>Приветствие, живой polling CPU/GPU/RAM/диск</td></tr>
+              <tr><td class="t-num">2</td><td>🛡️ Безопасность</td><td>3 аудита (21+14+13), Firewall, NetMon, HTML-отчёты</td></tr>
+              <tr><td class="t-num">3</td><td>🚀 Автозагрузка</td><td>Папки, реестр, задачи, службы + категоризация</td></tr>
+              <tr><td class="t-num">4</td><td>⚡ Оптимизация</td><td>7 источников + вендор-панель (NVIDIA/AMD/Intel/DX/OpenGL)</td></tr>
+              <tr><td class="t-num">5</td><td>🧹 Очистка</td><td>12 секций: шейдеры, логи, кэши, WU, Temp, диск</td></tr>
+              <tr><td class="t-num">6</td><td>⚜️ Исправления</td><td>DISM, SFC, CHKDSK, сеть, устройства, игры, hero-блок отката</td></tr>
+              <tr><td class="t-num">7</td><td>🎮 Игровой режим</td><td>Применить/откатить, 200+ служб в <code>Start=4</code></td></tr>
+              <tr><td class="t-num">8</td><td>🔋 Электропитание</td><td>Таблица тестов планов + 8 источников схем + <code>.pow</code></td></tr>
+              <tr><td class="t-num">9</td><td>🎨 Кастомизация</td><td>Курсоры с превью + 4 источника твиков</td></tr>
+              <tr><td class="t-num">10</td><td>📦 Приложения</td><td>Appx, Defender/Edge/OneDrive/WebView2 в 4 режимах</td></tr>
+              <tr><td class="t-num">11</td><td>⚙️ Настройки</td><td>6 под-вкладок, ~80 тем, шрифты, утилиты, обои</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>⚙️ Механики</h4>
+        <ul>
+          <li><strong>6 режимов запуска твиков</strong>: <code>default</code> · <code>no_launcher</code> · <code>launcher</code> · <code>powerrun</code> · <code>nsudolg</code> (TrustedInstaller) · <code>cmd</code></li>
+          <li><strong>Патчинг <code>.bat</code></strong>: вырезает <code>pause</code>/<code>timeout</code>/<code>choice</code>, превращает <code>start</code> → <code>start /b ""</code></li>
+          <li><strong>Стрим вывода</strong> с авто-декодингом UTF-8 → cp866 fallback</li>
+          <li><strong>Пары «твик ↔ отмена»</strong> с кнопкой ↩</li>
+          <li><strong>Preload</strong> тяжёлых данных (startup, apps, audits) + lazy-вкладки</li>
+          <li><strong>Portable mode</strong>: всё в <code>user_data/</code> рядом с <code>.exe</code></li>
+        </ul>
+
+        <h3>🛠 Код</h3>
+        <h4>Структура src/</h4>
+        <div class="code-block">
+          <div class="code-head"><span class="lang">tree</span></div>
+<pre><span class="k">src/</span>
+├── main/
+│   ├── config.js
+├── renderer/
+│   ├── app.js
+│   ├── sections.js
+│   ├── sidebar.js
+│   ├── themes.js
+│   ├── logger.js
+│   ├── components/  <span class="c">(checkbox.js, dropdown.js)</span>
+│   ├── styles/      <span class="c">(style-loader.js)</span>
+│   ├── tabs/        <span class="c">(12 файлов вкладок)</span>
+│   └── utils/       <span class="c">(icons.js)</span>
+└── styles/          <span class="c">(4 CSS-стиля)</span></pre>
+        </div>
+
+        <h4>IPC-каналы (83 в main.js, 89 в preload.js)</h4>
+        <p>Полный список сгруппирован по модулям:</p>
+        <ul>
+          <li><strong>app:</strong> <code>version</code>, <code>userDataPath</code>, <code>rootDir</code>, <code>portableDir</code>, <code>isAdmin</code>, <code>username</code>, <code>icon</code></li>
+          <li><strong>config:</strong> <code>get</code>, <code>set</code>, <code>getAll</code>, <code>reset</code></li>
+          <li><strong>logger:</strong> <code>info</code>, <code>warn</code>, <code>error</code>, <code>setEnabled</code></li>
+          <li><strong>tabs:</strong> <code>data</code>, <code>readJson</code>, <code>scanDir</code></li>
+          <li><strong>apps:</strong> <code>list</code>, <code>detect</code>, <code>remove</code></li>
+          <li><strong>tweaks:</strong> <code>run</code>, <code>runCommand</code>, <code>runMany</code>, <code>probe</code>, <code>runStream</code>, <code>runCommandStream</code>, <code>listDir</code>, <code>listDirs</code>, <code>listDirRecursive</code>, <code>describe</code>, <code>describeMany</code></li>
+          <li><strong>cursors:</strong> <code>list</code>, <code>download</code>, <code>install</code>, <code>activate</code>, <code>uninstall</code>, <code>uninstallAll</code>, <code>openFolder</code></li>
+          <li><strong>security:</strong> <code>audit</code>, <code>firewallStatus</code>, <code>setFirewallStatus</code></li>
+          <li><strong>firewall:</strong> <code>pickExe</code>, <code>list</code>, <code>add</code>, <code>set</code>, <code>remove</code></li>
+          <li><strong>comfort:</strong> <code>getState</code>, <code>setItem</code></li>
+          <li><strong>netmon:</strong> <code>snapshot</code>, <code>ports</code>, <code>resolveHost</code></li>
+          <li><strong>startup:</strong> <code>list</code>, <code>describe</code>, <code>enable</code>, <code>disable</code>, <code>delete</code></li>
+          <li><strong>shell:</strong> <code>openExternal</code>, <code>openPath</code>, <code>deleteFile</code>, <code>saveHtmlReport</code></li>
+          <li><strong>dialog:</strong> <code>pickFile</code>, <code>pickFiles</code>, <code>pickFolder</code></li>
+          <li><strong>window:</strong> <code>minimize</code>, <code>maximize</code>, <code>isMaximized</code>, <code>toggleFullscreen</code>, <code>close</code>, <code>setBackgroundMaterial</code></li>
+          <li><strong>hardware:</strong> <code>stats</code></li>
+          <li><strong>background:</strong> <code>save</code>, <code>clear</code>, <code>get</code>, <code>default</code></li>
+          <li><strong>wallpapers:</strong> <code>list</code>, <code>addFromFile</code>, <code>addFromUrl</code>, <code>remove</code>, <code>openFolder</code></li>
+          <li><strong>buildTabs:</strong> <code>run</code>, <code>pickPython</code></li>
+          <li><strong>buildTools:</strong> <code>list</code>, <code>run</code></li>
+        </ul>
+
+        <h3>🌐 Веб-сайт</h3>
+        <ul>
+          <li><code>web/index.html</code> (1 417 строк) — единственная страница с inline-CSS</li>
+          <li><code>web/docs.html</code> (1 717 строк) — расширенная документация</li>
+          <li><code>web/transition.html</code> — страница перехода All Tweaker → Anton Vampire</li>
+        </ul>
+      </section>
+
+      <!-- ============ 4.0.0-beta ============ -->
+      <section id="v4.0.0-beta" class="version">
+        <div class="version-head">
+          <span class="version-num">4.0.0-beta</span>
+          <span class="badge badge-internal">Internal</span>
+          <span class="version-meta">бэкапы 1-44 · внутренняя разработка · автор: Anton18-PNG</span>
+        </div>
+        <p>
+          Внутренняя нумерация периода миграции «Extreme Tweaker → Anton Vampire».
+          Ни один бэкап этого периода не публиковался.
+        </p>
+
+        <div class="version-stats">
+          <span class="version-stat"><strong>44</strong> бэкапа</span>
+          <span class="version-stat">main.js: <strong>6 957 → 76 712</strong></span>
+          <span class="version-stat">IPC main: <strong>20 → 83</strong></span>
+          <span class="version-stat">IPC preload: <strong>21 → 89</strong></span>
+        </div>
+
+        <h3>Хронология по ключевым бэкапам</h3>
+
+        <h4>Бэкап 1 — старт Electron-миграции</h4>
+        <ul>
+          <li><strong>Имя проекта:</strong> <code>extreme-tweaker</code> (сохранено из Python-проекта)</li>
+          <li><strong>Описание:</strong> <code>Extreme Tweaker — Windows optimizer (Electron edition)</code></li>
+          <li><strong>Автор:</strong> <code>Anton18-PNG</code></li>
+          <li><strong><code>productName</code>:</strong> <code>Extreme Tweaker</code></li>
+          <li><strong>Заголовок окна:</strong> <code>Extreme Tweaker v4 Beta</code></li>
+          <li><strong>main.js:</strong> 6 957 байт, 21 IPC в preload, 20 в main</li>
+          <li><strong>preload.js:</strong> 1 529 байт</li>
+          <li><strong>Твики:</strong> 2 BAT-файла в <code>GameMode/</code></li>
+        </ul>
+
+        <h4>Бэкапы 2-9 — ранняя реструктуризация</h4>
+        <ul>
+          <li><strong>Бэкап 2:</strong> +2 321 байт в main.js. Удалены <code>background:*</code>, <code>window:isMaximized</code>, <code>window:maximize</code>. Tab <code>home.js</code> заменён на набор <code>app-uninstaller</code>, <code>cleaner</code>, <code>fixes</code>, <code>game-mode</code>, <code>optimization</code></li>
+          <li><strong>Бэкап 3:</strong> <strong>Проект переименован в Anton Vampire.</strong> <code>description</code> → <code>Anton Vampire — Windows optimizer</code>. <code>productName</code> → <code>Anton Vampire</code>. <code>homepage</code> → <code>https://anton18-png.github.io/Extreme/</code>. +7 601 байт в main.js. Добавлены wallpapers IPC + <code>tweaks:describe/describeMany/listDir/listDirRecursive/listDirs</code></li>
+          <li><strong>Бэкап 4:</strong> +6 010 байт. Добавлены <code>app:icon</code>, <code>app:username</code>, <code>hardware:stats</code></li>
+          <li><strong>Бэкап 5:</strong> Удалены <code>tweaks:describe*</code> и <code>tweaks:listDir*</code>. Tab <code>home.js</code> возвращён</li>
+          <li><strong>Бэкапы 6-9:</strong> Стабилизация. В 6 — 41 preload-канал и 39 main-каналов (первый «полный» API). В 7 — <code>optimization.js</code> и <code>main.css</code>. В 8 — <code>tweaks:runCommandStream</code>, <code>tweaks:runStream</code>, <code>tweaks:stream-data</code>, <code>tweaks:stream-end</code> (стриминг вывода). В 9 — восстановлены все каналы из 8</li>
+        </ul>
+
+        <h4>Бэкап 10 — крупное расширение</h4>
+        <ul>
+          <li><strong>main.js:</strong> 29 726 байт (+5 683 от 9)</li>
+          <li><strong>preload.js:</strong> 6 478 байт (+1 735)</li>
+          <li><strong>IPC:</strong> 62 в preload, 59 в main</li>
+          <li><strong>Новое:</strong> <code>app:isAdmin</code>, <code>app:icon</code>, <code>app:username</code>, <code>hardware:stats</code>, полный модуль <strong>customization</strong> (16 каналов)</li>
+          <li><strong>Структура src/main/:</strong> <code>config.js</code>, <code>customization.js</code>, <code>logger.js</code>, <code>tabs-data.js</code>, <code>tweak-runner.js</code></li>
+          <li><strong>Структура src/renderer/tabs/:</strong> <code>app-uninstaller.js</code>, <code>appx-actions.ps1</code>, <code>appx-detect.ps1</code>, <code>appx-list.ps1</code>, <code>appx-remove.ps1</code>, <code>cleaner.js</code>, <code>customization-data.js</code>, <code>customization.js</code>, <code>fixes.js</code>, <code>game-mode.js</code>, <code>home.js</code>, <code>optimization.js</code>, <code>power.js</code>, <code>settings.js</code>, <code>tabs.rar</code></li>
+        </ul>
+
+        <h4>Бэкапы 12-14 — стабилизация</h4>
+        <ul>
+          <li><strong>Бэкап 12:</strong> +962 байт. Добавлены <code>dialog:pickFiles</code>, <code>dialog:pickFolder</code>, <code>window:setBackgroundMaterial</code> (Mica/Acrylic)</li>
+          <li><strong>Бэкап 13:</strong> +1 241 байт. Восстановлены все IPC. Tab <code>customization.js</code> и <code>settings.js</code> вернулись. Убран <code>cleaner.js</code></li>
+          <li><strong>Бэкап 14:</strong> +0 байт. Tab <code>cleaner.js</code> вернулся</li>
+        </ul>
+
+        <h4>Бэкап 16 — автозагрузка</h4>
+        <ul>
+          <li>Новое: <code>startup:list</code>, <code>startup:describe</code>, <code>startup:enable</code>, <code>startup:disable</code>, <code>startup:delete</code></li>
+          <li>Tab <code>startup.js</code> (отдельный модуль)</li>
+          <li>Удалены tabs <code>app-uninstaller</code>, <code>fixes</code>, <code>optimization</code>, <code>settings</code></li>
+        </ul>
+
+        <h4>Бэкап 19 — security audit</h4>
+        <ul>
+          <li>Новое: <code>security:audit</code>, <code>security:audit-chunk</code></li>
+          <li>В tabs/ появились <code>comfort-check.bat</code>, <code>comfort-report.ps1</code>, <code>privacy-check.bat</code>, <code>privacy-report.ps1</code>, <code>security-check.bat</code>, <code>security-report.ps1</code>, <code>security.js</code></li>
+        </ul>
+
+        <h4>Бэкап 20 — Firewall + NetMon</h4>
+        <ul>
+          <li><strong>main.js:</strong> +15 813 байт (самый большой прирост за один шаг)</li>
+          <li>Новое: <code>comfort:getState</code>, <code>comfort:setItem</code>, <code>firewall:add</code>, <code>firewall:list</code>, <code>firewall:pickExe</code>, <code>firewall:remove</code>, <code>firewall:set</code>, <code>netmon:snapshot</code></li>
+          <li>Три аудита: Защита (21), Приватность (14), Удобство (13). Парсинг <code>ITEM|severity|id|name|result|expected</code>. HTML-отчёты через Save Dialog</li>
+        </ul>
+
+        <h4>Бэкапы 24-29 — portable mode</h4>
+        <ul>
+          <li><strong>Бэкап 24:</strong> +83 IPC канала в preload</li>
+          <li><strong>Бэкап 26:</strong> Новое: <code>app:portableDir</code> (отдельная папка <code>user_data/</code>), <code>logger:setEnabled</code></li>
+        </ul>
+
+        <h4>Бэкап 30 — JSON-каталоги</h4>
+        <ul>
+          <li>В корне появились <code>_power_tabs.json</code>, <code>_privacy_tabs.json</code>, <code>_security_tabs.json</code>, <code>_tabs.json</code></li>
+          <li>Tab <code>sources.js</code> заменил <code>optimization.js</code></li>
+        </ul>
+
+        <h4>Бэкап 31 — первый build_tabs.py</h4>
+        <ul>
+          <li><strong>main.js:</strong> 59 421 байт (+5 575)</li>
+          <li>Новое: <code>apps:detect</code>, <code>apps:list</code>, <code>tabs:readJson</code>, <code>tabs:scanDir</code></li>
+          <li>В корне появился <code>build_tabs.py</code> — первый Python-генератор каталогов</li>
+          <li>16 JSON-каталогов в <code>tweaks/</code></li>
+          <li>Добавлены шрифты <code>@fontsource/</code>: ibm-plex-mono, inter, jersey-10, jetbrains-mono, pixelify-sans, press-start-2p, silkscreen, ubuntu, vt323</li>
+        </ul>
+
+        <h4>Бэкап 32 — buildTabs IPC</h4>
+        <ul>
+          <li>Новое: <code>buildTabs:pickPython</code>, <code>buildTabs:run</code> (запуск Python-генераторов из интерфейса)</li>
+          <li>Tab <code>power-table.json</code></li>
+        </ul>
+
+        <h4>Бэкап 33 — refactor customization → cursors</h4>
+        <ul>
+          <li><strong>main.js:</strong> 77 009 байт (+14 913)</li>
+          <li>Новое: <code>cursors:activate</code>, <code>cursors:download</code>, <code>cursors:install</code>, <code>cursors:list</code>, <code>cursors:openFolder</code>, <code>cursors:uninstall</code>, <code>cursors:uninstallAll</code></li>
+          <li><strong>Удалено (refactor):</strong> все 18 <code>customization:*</code> каналов</li>
+        </ul>
+
+        <h4>Бэкап 36 — security audit refactor</h4>
+        <ul>
+          <li>Tab <code>home.js</code> вернулся. Tab <code>security/</code> (директория с подмодулями): <code>audit-shared.js</code>, <code>comfort-panel.js</code>, <code>comfort-toggles.js</code>, <code>firewall.js</code>, <code>index.js</code></li>
+        </ul>
+
+        <h4>Бэкап 41 — CSS-стили в src/styles</h4>
+        <ul>
+          <li>В src/renderer появилась директория <code>styles/</code> с <code>default.css</code>, <code>kitty.css</code>, <code>material3.css</code></li>
+        </ul>
+
+        <h4>Бэкап 44 — оркестратор build_all_tabs</h4>
+        <ul>
+          <li>В корне появились <code>build_all_tabs.py</code>, <code>build_apps_json.py</code>, <code>build_drivers_json.py</code>, <code>build_removal_json.py</code></li>
+          <li>В <code>src/renderer/styles/</code> добавлен <code>style-loader.js</code> (динамическая загрузка стилей)</li>
+        </ul>
+
+        <h3>📊 Эволюция размера main.js и preload.js</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Бэкап</th><th>Версия</th><th>main.js</th><th>preload.js</th><th>IPC main</th><th>IPC preload</th></tr></thead>
+            <tbody>
+              <tr><td class="t-num">1</td><td>4.0.0-beta</td><td class="t-num">6 957</td><td class="t-num">1 529</td><td class="t-num">20</td><td class="t-num">21</td></tr>
+              <tr><td class="t-num">3</td><td>4.0.0-beta</td><td class="t-num">16 879</td><td class="t-num">2 596</td><td class="t-num">25</td><td class="t-num">24</td></tr>
+              <tr><td class="t-num">10</td><td>4.0.0-beta</td><td class="t-num">29 726</td><td class="t-num">6 478</td><td class="t-num">59</td><td class="t-num">62</td></tr>
+              <tr><td class="t-num">14</td><td>4.0.0-beta</td><td class="t-num">31 887</td><td class="t-num">7 360</td><td class="t-num">64</td><td class="t-num">68</td></tr>
+              <tr><td class="t-num">20</td><td>4.0.0-beta</td><td class="t-num">52 871</td><td class="t-num">8 642</td><td class="t-num">78</td><td class="t-num">83</td></tr>
+              <tr><td class="t-num">31</td><td>4.0.0-beta</td><td class="t-num">59 421</td><td class="t-num">9 180</td><td class="t-num">84</td><td class="t-num">90</td></tr>
+              <tr><td class="t-num">36</td><td>4.0.0-beta</td><td class="t-num">75 455</td><td class="t-num">8 364</td><td class="t-num">76</td><td class="t-num">82</td></tr>
+              <tr><td class="t-num">45</td><td><strong>1.0.1-beta</strong></td><td class="t-num">76 712</td><td class="t-num">9 143</td><td class="t-num">83</td><td class="t-num">89</td></tr>
+              <tr><td class="t-num">59</td><td><strong>1.2.2</strong></td><td class="t-num"><strong>84 959</strong></td><td class="t-num"><strong>10 173</strong></td><td class="t-num"><strong>97</strong></td><td class="t-num"><strong>103</strong></td></tr>
+              <tr><td class="t-num">60</td><td><strong>1.3.0</strong></td><td class="t-num"><strong>~87 000</strong></td><td class="t-num"><strong>~10 800</strong></td><td class="t-num"><strong>97</strong></td><td class="t-num"><strong>103</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>📊 Эволюция числа тем</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Версия</th><th>Тем</th><th>Δ</th></tr></thead>
+            <tbody>
+              <tr><td>1.0.1-beta (бэкап 45)</td><td class="t-num">~80</td><td>—</td></tr>
+              <tr><td>1.0.5-beta (бэкап 47)</td><td class="t-num">92</td><td class="t-num">+12</td></tr>
+              <tr><td>1.0.8-beta (бэкап 52)</td><td class="t-num">94</td><td class="t-num">+2 (<code>cyberpunk_pink</code>, <code>cyberpunk_purple</code>)</td></tr>
+              <tr><td>1.2.0-beta (бэкап 56)</td><td class="t-num">94</td><td class="t-num">0</td></tr>
+              <tr><td>1.2.1 (бэкап 58)</td><td class="t-num">95</td><td class="t-num">+1 (<code>vampire_os</code>)</td></tr>
+              <tr><td><strong>1.2.2 (бэкап 59)</strong></td><td class="t-num"><strong>101</strong></td><td class="t-num">+6 (зимние темы)</td></tr>
+              <tr><td><strong>1.3.0 (бэкап 60)</strong></td><td class="t-num"><strong>101</strong></td><td class="t-num">0</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>📊 Эволюция CSS-стилей</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Версия</th><th>Стили</th></tr></thead>
+            <tbody>
+              <tr><td>1.0.1-beta</td><td>4: Material 3, Pixel, Material You, Pretty Kitty</td></tr>
+              <tr><td>1.0.5-beta</td><td>4 (без изменений)</td></tr>
+              <tr><td><strong>1.0.7 / 1.0.8-beta</strong></td><td><strong>8</strong>: + Cyberpunk 2077, Mini Punk, Alt Punk, Material Mini</td></tr>
+              <tr><td>1.2.0-beta</td><td>8 (<code>materialmini</code> стал дефолтом)</td></tr>
+              <tr><td>1.2.2</td><td>8 (дефолт вернулся на <code>catppuccin_mocha</code>-стиль)</td></tr>
+              <tr><td><strong>1.3.0</strong></td><td>8 (без изменений)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>📊 Эволюция числа вкладок</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Версия</th><th>Вкладок</th><th>Список</th></tr></thead>
+            <tbody>
+              <tr><td>4.0.0-beta (бэкап 1)</td><td class="t-num">6</td><td>app-uninstaller, cleaner, fixes, game-mode, optimization, settings</td></tr>
+              <tr><td>4.0.0-beta (бэкап 14)</td><td class="t-num">7</td><td>+ home, power</td></tr>
+              <tr><td>4.0.0-beta (бэкап 19)</td><td class="t-num">8</td><td>+ security</td></tr>
+              <tr><td>4.0.0-beta (бэкап 31)</td><td class="t-num">9</td><td>+ startup</td></tr>
+              <tr><td><strong>1.0.1-beta</strong></td><td class="t-num"><strong>11</strong></td><td>Главная, Безопасность, Автозагрузка, Оптимизация, Очистка, Исправления, Игровой режим, Электропитание, Кастомизация, Приложения, Настройки</td></tr>
+              <tr><td><strong>1.0.7 / 1.0.8-beta</strong></td><td class="t-num"><strong>12</strong></td><td>+ Смертельная оптимизация, + Службы</td></tr>
+              <tr><td><strong>1.2.0-beta</strong></td><td class="t-num"><strong>13</strong></td><td>+ Вампир (VampireOS), Электропитание расширено</td></tr>
+              <tr><td><strong>1.2.2 / 1.3.0</strong></td><td class="t-num"><strong>13</strong></td><td>+ GlazeWM/YASB (как часть Кастомизации, + ViVeTool внутри Кастомизации)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============ SUMMARY ============ -->
+      <section id="summary" class="version">
+        <div class="version-head">
+          <span class="version-num">📊</span>
+          <span class="badge badge-new">Summary</span>
+          <span class="version-meta">Сводная статистика проекта</span>
+        </div>
+
+        <h3>Сводная таблица эволюции</h3>
+        <p>Полная картина развития Anton Vampire от первой строки кода до v1.3.0:</p>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value">v1.3.0</div>
+            <div class="stat-label">Текущая версия</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">11</div>
+            <div class="stat-label">Публичных релизов</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">53</div>
+            <div class="stat-label">Бэкапа репозитория</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">~87 KB</div>
+            <div class="stat-label">main.js (v1.3.0)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">103</div>
+            <div class="stat-label">IPC-каналов</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">101</div>
+            <div class="stat-label">Тем</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">13</div>
+            <div class="stat-label">Вкладок</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">1200+</div>
+            <div class="stat-label">Твиков</div>
+          </div>
+        </div>
+
+        <h3>Эволюция числа твиков</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Бэкап</th><th>Версия</th><th>Файлов в tweaks/</th><th>Каталогов</th></tr></thead>
+            <tbody>
+              <tr><td class="t-num">1</td><td>4.0.0-beta</td><td class="t-num">2</td><td class="t-num">1</td></tr>
+              <tr><td class="t-num">50</td><td>(snapshot)</td><td class="t-num">2 575</td><td class="t-num">11</td></tr>
+              <tr><td class="t-num">56</td><td>1.2.0-beta</td><td class="t-num">71</td><td class="t-num">11</td></tr>
+              <tr><td class="t-num">59</td><td>1.2.2</td><td class="t-num">340</td><td class="t-num">11</td></tr>
+              <tr><td class="t-num">60</td><td><strong>1.3.0</strong></td><td class="t-num"><strong>340</strong> (293 переименовано)</td><td class="t-num"><strong>11 + 51 JSON</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Полный репозиторий твиков «1200+» хранится в build-артефактах и генерируется через <code>build_*</code> Python-скрипты. В репозитории оставлены только «активные» BAT-файлы + JSON-каталоги.</p>
+
+        <div class="callout tip mt-lg">
+          <div class="callout-icon">🚀</div>
+          <div class="callout-body">
+            <div class="callout-title">Что дальше</div>
+            <p>
+              Дальнейшие планы: расширение ViVeTool-твиков для 27H2, интеграция с Windows
+              Terminal, поддержка winget-пакетов, перевод UI на английский. Следите за
+              <a href="https://github.com/ZikaSVG/Anton-Vampire" target="_blank" rel="noopener">GitHub</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+
     </div>
-    <div class="ch-diff-card after">
-      <div class="title">v1.2.2</div>
-      <ul>
-        <li>Тема: <code>catppuccin_mocha</code> ← возвращена</li>
-        <li>Стиль: <code>materialmini</code> (без изменений)</li>
-        <li>Обои: «Winter Gothic»</li>
-        <li><code>vampire_os</code> осталась в списке доступных</li>
-      </ul>
-    </div>
   </div>
 
-  <h4>Новые темы (6 шт.)</h4>
-  <p>В <code>assets/themes.json</code> добавлена категория зимних/северных тем в стиле Nord и Catppuccin. Общее количество тем выросло с <strong>94 → 101</strong>.</p>
-
-  <div class="ch-themes">
-    <span class="ch-theme-chip"><span class="dot" style="background:#7eb8d8;"></span> winter_sorceress</span>
-    <span class="ch-theme-chip"><span class="dot" style="background:#a8c5e0;"></span> ice_witch</span>
-    <span class="ch-theme-chip"><span class="dot" style="background:#00e5ff;"></span> neon_dreams</span>
-    <span class="ch-theme-chip"><span class="dot" style="background:#8b0000;"></span> gothic_castle</span>
-    <span class="ch-theme-chip"><span class="dot" style="background:#6a4c93;"></span> astral_moon</span>
-    <span class="ch-theme-chip"><span class="dot" style="background:#4a5d4f;"></span> silent_hollow</span>
-    <span class="ch-theme-chip"><span class="dot" style="background:#ff0000;"></span> vampire_os <em>(из 1.2.1)</em></span>
-  </div>
-
-  <h3>🚀 Новые твики и функции</h3>
-
-  <h4>Твики QQNWR (97 файлов)</h4>
-  <p>Огромная база твиков для тонкой настройки системы от сообщества QQNWR. Расположение: <code>tweaks/Драйверы/QQNWR/</code>. Состав:</p>
-  <ul>
-    <li><strong>Реестровые оптимизации:</strong> <code>+fps.reg</code>, <code>-inputlag tweak.reg</code>, <code>CPU Optimization.reg</code>, <code>Boost FPS 1.reg</code>, <code>Mouse Fix.reg</code>, <code>Network Boost.reg</code>, <code>System Boost.reg</code>, <code>1. Registry Tweaks.reg</code>, <code>2. Extra Registry Tweaks.reg</code>.</li>
-    <li><strong>Memory Management Optimizations</strong> (Credit: EverythingTech) — отключение <code>LargeSystemCache</code>, <code>DisablePagingExecutive</code>, настройка <code>SystemPages</code>, <code>NonPagedPoolQuota</code>, <code>PagedPoolQuota</code>.</li>
-    <li><strong>Энергопотребление CPU:</strong> <code>DisableEnergyEstimation.reg</code>, <code>DisableEnergyLogging.reg</code>, <code>DisableCpuPwrThrottling.reg</code>, <code>3 Disable Power Throttling.reg</code>, <code>4. FixCpuStockSpeed.bat</code>.</li>
-    <li><strong>Spectre / Meltdown:</strong> <code>3 Disable Spectre _ Meltdown Windows Patches.reg</code> — отключение защитных патчей, повышающее производительность ценой безопасности.</li>
-    <li><strong>BCD-твики:</strong> <code>BCD Tweaks.cmd</code>, <code>BCDEdit Tweaks.cmd</code> (tsc, x2apic, debug, bootux, hypervisorlaunchtype).</li>
-    <li><strong>Сеть и TCP/IP:</strong> <code>AutotuningLevel Disabled</code> (без bufferbloat, ниже скорость), <code>AutotuningLevel Normal</code> (нормальная скорость, есть bufferbloat), <code>Network Throttling Disable</code>, <code>Network TCP Tweaks</code>, <code>Disable Nagle Algorithm</code>.</li>
-    <li><strong>USB / PCI:</strong> <code>3. Remove Power Saving Features On USB Devices.bat</code>, <code>Disable USB Power Saving</code>, <code>PCI Express ASPM Disable</code>.</li>
-    <li><strong>Службы:</strong> <code>8. Disable File History Service.reg</code>, <code>9. Large system cache.reg</code>, <code>Disable Anti Malware Service Executable.reg</code>, <code>6 Turn Off Auto Windows Updates.cmd</code>.</li>
-    <li><strong>UAC:</strong> <code>5 Disable UAC.reg</code>.</li>
-    <li><strong>Приоритеты процессов:</strong> <code>Default CSRSS Priority.reg</code>, <code>Default lsass Priority.reg</code>, <code>Default winlogon Priority.reg</code>, <code>Decrease Delay.reg</code>, <code>Win32PrioritySeparation.reg</code>.</li>
-    <li><strong>GPU-твики:</strong> <code>GPU Priority.reg</code>, <code>Gpupriority.reg</code>, <code>Hardware Accelerated GPU Scheduling.reg</code>.</li>
-    <li><strong>GameDVR / FSO:</strong> <code>Disable Game DVR.reg</code>, <code>Disable Fullscreen Optimizations.reg</code>, <code>Disable Game Bar.reg</code>.</li>
-    <li><strong>Телеметрия:</strong> <code>Disable Telemetry.reg</code>, <code>Disable Cortana.reg</code>, <code>Disable Web Search.reg</code>, <code>Disable Activity Feed.reg</code>.</li>
-  </ul>
-
-  <h4>Твики для мыши (9 скриптов)</h4>
-  <p>Новая категория «Мышка» (<code>tweaks/Драйверы/Мышка/</code>):</p>
-  <ul>
-    <li><code>8000 Гц.cmd</code> — повышение частоты опроса USB-мыши до 8000 Гц.</li>
-    <li><code>Mouse Optimizations.bat</code> — общий твик отклика мыши.</li>
-    <li><code>MouseFix.bat</code> / <code>MouseFix - Default.bat</code> — исправление ускорения мыши (<code>MouseSpeed=0</code>, <code>MouseThreshold1=0</code>, <code>MouseThreshold2=0</code>) + отмена.</li>
-    <li><code>макс отклик.bat</code> — максимальный отклик.</li>
-    <li><code>хз.cmd</code> — экспериментальный твик.</li>
-    <li><code>Гц.cmd</code> — управление частотой опроса.</li>
-  </ul>
-
-  <h4>Вкладка GlazeWM + YASB (новая)</h4>
-  <p>Полноценный редактор конфигураций для тайлового оконного менеджера <strong>GlazeWM</strong> и статус-бара <strong>YASB</strong>.</p>
-  <ul>
-    <li><strong>GlazeWM</strong> — редактирование <code>~/.glzr/glazewm/config.yaml</code>, резервное копирование в <code>&lt;extreme_data&gt;/glazewm/</code>, восстановление из бэкапа, перезагрузка GlazeWM через IPC.</li>
-    <li><strong>YASB</strong> — редактирование <code>~/.config/yasb/config.yaml</code> и <code>styles.css</code>, отдельные бэкапы в <code>&lt;extreme_data&gt;/yasb/</code>, восстановление.</li>
-    <li>Визуальный редактор виджетов YASB (left/center/right зоны), парсер YAML-массивов, добавление/удаление виджетов из списка <code>ADDABLE</code>.</li>
-  </ul>
-
-  <h3>⚡ ViVeTool (25H2 / 26H2)</h3>
-  <p>В разделе <strong>Кастомизация</strong> появилась новая вкладка <strong>«🚀 ViVeTool»</strong>. Она позволяет включать скрытые функции Windows, которые ещё не активированы Microsoft.</p>
-
-  <h4>Структура твиков</h4>
-  <ul>
-    <li><strong>Windows 11 25H2</strong> — 42 BAT-твика в <code>tweaks/Кастомизация/Windows 25H2/</code> (сборка 26200.9278+).</li>
-    <li><strong>Windows 11 26H2</strong> — 47 BAT-твиков в <code>tweaks/Кастомизация/Windows 26H2/</code> (сборка 26300.8493+).</li>
-    <li>Для каждого твика есть парный «отмена» в поддиректории <code>отмена/</code> (42+47 файлов).</li>
-    <li>Сгенерированные JSON-каталоги в <code>tweaks/jsons/</code>: <code>vivetool_25h2_tabs.json</code>, <code>vivetool_26h2_tabs.json</code>, <code>vivetool_customization_tabs.json</code>.</li>
-  </ul>
-
-  <h4>Примеры включаемых функций 25H2</h4>
-  <ul>
-    <li>Protected Print Mode · Новое поведение автоскрытия панели задач</li>
-    <li>Пакет функций мая/июня/июля/августа/сентября 2026</li>
-    <li>Режим Xbox · Кнопка принудительного завершения работы на панели задач</li>
-    <li>Вспомогательные компоненты · Новый диалог автозапуска</li>
-    <li>Индикатор указателя · Новая анимация загрузки</li>
-    <li>Страница Feature Flags в Windows Update</li>
-  </ul>
-
-  <h4>Примеры включаемых функций 26H2</h4>
-  <ul>
-    <li>Feature Flags page (в т.ч. через Windows Update)</li>
-    <li>Protected Print Mode · Быстрые действия в поиске</li>
-    <li>Восстановление до точки во времени · Вспомогательные компоненты</li>
-    <li>Индикатор указателя · Новая анимация загрузки</li>
-    <li>Новый диалог автозапуска (AutoPlay)</li>
-  </ul>
-
-  <h4>Управление</h4>
-  <ul>
-    <li>Кнопки <strong>«Включить» (enable)</strong> и <strong>«Отменить» (disable)</strong> генерируют и запускают BAT-файлы с командами <code>/id:&lt;featureID&gt;</code>.</li>
-    <li>BAT автоматически ищет <code>ViVeTool.exe</code> вверх по дереву каталогов (1..5 уровней) — больше не зависит от глубины вложенности папки.</li>
-    <li><strong>Встроенная справка</strong> в интерфейсе: что такое Controlled Feature Rollout и как работают команды <code>enable</code>, <code>disable</code>, <code>query</code>, <code>reset</code>, <code>fullreset</code>.</li>
-  </ul>
-
-  <h3>🛠 Код — новые IPC-каналы (+14)</h3>
-  <p>Всего в v1.2.2: <strong>103 канала в preload</strong> (+14) и <strong>97 в main</strong> (+14). Все новые — для GlazeWM/YASB и доступа к <code>extreme_data/</code>.</p>
-
-  <div class="ch-ipc">
-<span class="ch-ipc-add">+</span> <span class="ch-ipc-key">glazewm:read-config</span>     — чтение ~/.glzr/glazewm/config.yaml
-<span class="ch-ipc-add">+</span> <span class="ch-ipc-key">glazewm:write-config</span>    — запись конфига GlazeWM
-<span class="ch-ipc-add">+</span> <span class="ch-ipc-key">glazewm:reload</span>          — перезапуск GlazeWM (taskkill + start)
-<span class="ch-ipc-add">+</span> <span class="ch-ipc-key">glazewm:backup</span>           — резервное копирование с таймстампом
-<span class="ch-ipc-add">+</span> <span class="ch-ipc-key">glazewm:list-backups</span>     — список бэкапов в &lt;extreme_data&gt;/glazewm/
-<span class="ch-ipc-add">+</span> <span class="ch-ipc-key">glazewm:restore</span>          — восстановление из бэкапа по имени
-<span class="ch-ipc-add">+</span> <span class="ch-ipc-key">yasb:read-config</span>         — чтение ~/.config/yasb/config.yaml
-<span class="ch-ipc-add">+</span> <span class="ch-ipc-key">yasb:read-styles</span>         — чтение ~/.config/yasb/styles.css
-<span class="ch-ipc-add">+</span> <span class="ch-ipc-key">yasb:write-config</span>        — запись конфига YASB
-<span class="ch-ipc-add">+</span> <span class="ch-ipc-key">yasb:write-styles</span>        — запись стилей YASB
-<span class="ch-ipc-add">+</span> <span class="ch-ipc-key">yasb:backup</span>              — бэкап обоих файлов (config + styles)
-<span class="ch-ipc-add">+</span> <span class="ch-ipc-key">yasb:list-backups</span>        — список бэкапов
-<span class="ch-ipc-add">+</span> <span class="ch-ipc-key">yasb:restore</span>             — восстановление (принимает объект payload)
-<span class="ch-ipc-add">+</span> <span class="ch-ipc-key">extreme-data:open</span>        — открытие папки extreme_data/ в проводнике
-  </div>
-
-  <p>В <code>preload.js</code> добавлены объекты <code>glazewm</code>, <code>yasb</code>, <code>extremeData</code> (всего +21 строка).</p>
-
-  <h3>🩸 Bugfixes</h3>
-  <div class="ch-callout fix"><strong>#001 — 7-Zip:</strong> В <code>extractCursorArchive()</code> исправлен путь к архиватору — теперь используется <code>Utils/7za.exe</code> вместо <code>Utils/7z.exe</code>, сообщение об ошибке приведено в соответствие.</div>
-  <div class="ch-callout fix"><strong>#002 — Pretty-Cursors repo:</strong> В <code>GITHUB_REPO</code> для курсоров изменён владелец с <code>anton18-png/Pretty-Cursors</code> на <code>ZikaSVG/Pretty-Cursors</code> (репозиторий переехал вместе со сменой автора в v1.0.5-beta).</div>
-  <div class="ch-callout fix"><strong>#003 — ViVeTool path:</strong> BAT-твики ViVeTool теперь самостоятельно ищут <code>ViVeTool.exe</code> вверх по дереву (1..5 уровней), что убирает зависимость от глубины вложенности.</div>
-  <div class="ch-callout fix"><strong>#004 — VampireOS.bat:</strong> Категория «Мышь» обновлена — <code>MouseSpeed=0</code>, <code>MouseThreshold1/2=0</code>, автозамена отключена. Соответствует новым твитам «Мышка» в <code>tweaks/Драйверы/Мышка/</code>.</div>
-
-  <h3>📦 Структура tweaks/</h3>
-  <p>В v1.2.2 структура <code>tweaks/</code> претерпела рефакторинг: большинство категорий теперь содержат только «активные» твики + JSON-каталоги, а bulky-репозиторий из 2500+ файлов остался в build-артефактах.</p>
-
-  <table class="ch-table">
-    <thead><tr><th>Категория</th><th class="num">Файлов</th><th>Назначение</th></tr></thead>
-    <tbody>
-      <tr><td><code>Драйверы/</code></td><td class="num">149</td><td>Драйвера + реестр + <strong>QQNWR (97)</strong> + Мышка (7) + Твики (9)</td></tr>
-      <tr><td><code>Кастомизация/</code></td><td class="num">129</td><td>AtlasOS, MartyFiles, RapidOS, ReviOS, SynergyOS, VainOS, XOS + <strong>Windows 25H2 (42+42)</strong> + <strong>Windows 26H2 (47+47)</strong></td></tr>
-      <tr><td><code>Электропитание/</code></td><td class="num">56</td><td>Igromanoff, ImmortalOS, SynergyOS, SystemX, VainOS, XOS, xOS, AMD&amp;INTEL, Адские/Популярные/Все режимы</td></tr>
-      <tr><td><code>GameMode/</code></td><td class="num">1</td><td><code>VampireOS.bat</code> — главный BAT-файл VampireOS</td></tr>
-      <tr><td><code>jsons/</code></td><td class="num">4</td><td><code>drivers_tabs.json</code>, <code>vivetool_25h2_tabs.json</code>, <code>vivetool_26h2_tabs.json</code>, <code>vivetool_customization_tabs.json</code></td></tr>
-      <tr><td><code>Оптимизация/</code></td><td class="num">1</td><td>Apps (каталог-заглушка, дополняется из JSON)</td></tr>
-      <tr><td><strong>Итого файлов</strong></td><td class="num"><strong>340</strong></td><td>(включая .bat, .ps1, .reg, .cmd, .pow, .json)</td></tr>
-    </tbody>
-  </table>
-
-  <h3>🐍 Python-утилиты</h3>
-  <p>В проекте появилась директория <code>python_utils/</code> со скриптами-генераторами:</p>
-  <table class="ch-table">
-    <thead><tr><th>Скрипт</th><th>Назначение</th></tr></thead>
-    <tbody>
-      <tr><td><code>audit_tweaks.py</code></td><td>Проверка целостности метаданных твиков: поиск «сирот» и битых ссылок. Формат вывода: <code>ITEM|MISSING|&lt;path&gt;|&lt;source_json&gt;</code>, <code>ITEM|ORPHAN|&lt;path&gt;|-</code>, <code>END|checked=N|missing=N|orphans=N</code>.</td></tr>
-      <tr><td><code>build_apps_json.py</code></td><td>Генератор <code>apps_optimization_tabs.json</code> для вкладки «Приложения».</td></tr>
-      <tr><td><code>build_drivers_json.py</code></td><td>Генератор <code>drivers_tabs.json</code> для вкладки «Драйверы».</td></tr>
-      <tr><td><code>build_full_tabs.py</code></td><td>Расширенный оркестратор сборки всех JSON-каталогов.</td></tr>
-      <tr><td><code>generate_vivetool_tweaks.py</code></td><td>Генератор BAT-файлов и JSON-каталогов для вкладки ViVeTool (25H2/26H2). BAT сам ищет ViVeTool.exe вверх по дереву (1..5 уровней).</td></tr>
-    </tbody>
-  </table>
-
-  <h3>🧛 Планы электропитания VampireOS</h3>
-  <p>Создаются 8 схем (<code>Add_Blood_Energy.bat</code> в <code>tweaks/Электропитание/PowerKiller/</code>):</p>
-  <table class="ch-table">
-    <thead><tr><th>План</th><th>База</th><th>GUID</th><th>Назначение</th></tr></thead>
-    <tbody>
-      <tr><td><strong>Balanced Performance</strong></td><td>Сбалансированная</td><td><code>90a358c8-3bbc-4fb3-8b4e-d7ab065d2614</code></td><td>Повседневная работа</td></tr>
-      <tr><td><strong>Maximum Performance</strong></td><td>Высокая производительность</td><td><code>a1b2c3d4-e5f6-4789-a0ab-cdef12345678</code></td><td>Игры, тяжёлое ПО</td></tr>
-      <tr><td><strong>Power Saving</strong></td><td>Экономия энергии</td><td><code>d8e76bb7-6943-4b7c-ab30-441296b72264</code></td><td>Максимум автономности</td></tr>
-      <tr><td><strong>NFS Racing</strong></td><td>Высокая производительность</td><td><code>b2c3d4e5-f6a7-4890-b1c2-def345678901</code></td><td>Гонки, стабильный фреймтайм</td></tr>
-      <tr><td><strong>Shooter Low-Latency</strong></td><td>Высокая производительность</td><td><code>c3d4e5f6-a7b8-4901-c2d3-ef456789012</code></td><td>Шутеры</td></tr>
-      <tr><td><strong>Minimal Input Lag</strong></td><td>Высокая производительность</td><td><code>d4e5f6a7-b8c9-4012-d3e4-f56789012345</code></td><td>Киберспорт</td></tr>
-      <tr><td><strong>Energetic Death</strong></td><td>Высокая производительность</td><td><code>7f8e9d0c-1b2a-4c3d-9e8f-a0b1c2d3e4f5</code></td><td>Экстрим / бенчмарки</td></tr>
-      <tr><td><strong>Power Killer</strong></td><td>Высокая производительность</td><td><code>8f0a1b2c-3d4e-5f60-a1b2-c3d4e5f60718</code></td><td>Абсолютный максимум</td></tr>
-    </tbody>
-  </table>
-
-  <div class="ch-callout tip">
-    <strong>Совет:</strong> На ноутбуке при работе от батареи переключитесь на <code>Power Saving</code> — <code>Energetic Death</code> и <code>Power Killer</code> приведут к быстрому разряду.
-  </div>
-
-  <h3>📐 Размер файлов</h3>
-  <table class="ch-table">
-    <thead><tr><th>Файл</th><th class="num">v1.0.1-beta (45)</th><th class="num">v1.2.2 (59)</th><th class="num">Δ</th></tr></thead>
-    <tbody>
-      <tr><td><code>main.js</code></td><td class="num">76 712</td><td class="num">84 959</td><td class="num added">+8 247</td></tr>
-      <tr><td><code>preload.js</code></td><td class="num">9 143</td><td class="num">10 173</td><td class="num added">+1 030</td></tr>
-      <tr><td><code>package.json</code></td><td class="num">2 006</td><td class="num">2 006</td><td class="num">0</td></tr>
-      <tr><td><code>README.md</code></td><td class="num">—</td><td class="num">33 722</td><td class="num added">+33 722</td></tr>
-      <tr><td><code>LICENSE</code></td><td class="num">—</td><td class="num">18 802</td><td class="num added">+18 802</td></tr>
-    </tbody>
-  </table>
-</section>
-
-<!-- ============================================================ -->
-<!-- v1.2.1 -->
-<!-- ============================================================ -->
-<section class="ch-version" id="v1-2-1">
-  <div class="ch-version-header">
-    <span class="ch-version-num">v1.2.1</span>
-    <span class="ch-version-date">бэкап 58 (частичный)</span>
-    <span class="ch-version-tag">RELEASE</span>
-  </div>
-
-  <p>В архиве этот бэкап — частичный (только <code>python_utils/</code>, <code>src/</code>, <code>tweaks/</code>). Финальный сайт v1.2.1 вошёл в бэкап 59 как устоявшийся вариант до 1.2.2.</p>
-
-  <h3>🎨 Визуальные изменения</h3>
-  <h4>Новые обои</h4>
-  <ul>
-    <li><strong>Главный экран:</strong> <code>main_bg_v2.png</code> — обновлённый арт для Anton Vampire.</li>
-    <li><strong>Раздел VampireOS:</strong> <code>vampire_os_bg_v2.png</code> — обновлённый арт с вампирской эстетикой (чёрный + ярко-красный).</li>
-  </ul>
-
-  <h4>Тема vampire_os</h4>
-  <p>Добавлена новая тема: чёрный фон + ярко-красный акцент. Общее число тем увеличилось до 95.</p>
-
-  <h3>🚀 11 новых BAT-твиков VampireOS</h3>
-  <p>В категорию «🔔 Уведомления и фон» добавлены:</p>
-  <table class="ch-table">
-    <thead><tr><th>#</th><th>Твик</th><th>Что делает</th></tr></thead>
-    <tbody>
-      <tr><td>1</td><td>WpnService off</td><td>Отключение push-уведомлений Windows.</td></tr>
-      <tr><td>2</td><td>Windows Update hidden</td><td>Скрытие Windows Update из интерфейса.</td></tr>
-      <tr><td>3</td><td>Smart App Control off</td><td>Отключение SAC.</td></tr>
-      <tr><td>4</td><td>Search Indexing off</td><td>Отключение индексирования поиска.</td></tr>
-      <tr><td>5</td><td>Xbox Game Bar off</td><td>Отключение Game Bar.</td></tr>
-      <tr><td>6</td><td>Store AutoUpdate off</td><td>Отключение автообновления Microsoft Store.</td></tr>
-      <tr><td>7</td><td>Auto-Reboot off</td><td>Отключение автоматической перезагрузки после обновлений.</td></tr>
-      <tr><td>8</td><td>DevHome / Outlook block</td><td>Блокировка установки DevHome и Outlook (новое UWP).</td></tr>
-      <tr><td>9</td><td>Kernel Paging off</td><td><code>DisablePagingExecutive=1</code>.</td></tr>
-      <tr><td>10</td><td>MSRT Telemetry off</td><td>Отключение телеметрии Malicious Software Removal Tool.</td></tr>
-      <tr><td>11</td><td>Background UWP off</td><td>Отключение фоновых UWP-приложений.</td></tr>
-    </tbody>
-  </table>
-
-  <h3>🐍 Python-утилиты (бэкап 58)</h3>
-  <p>В <code>python_utils/</code> присутствуют:</p>
-  <table class="ch-table">
-    <thead><tr><th>Скрипт</th><th class="num">Размер</th></tr></thead>
-    <tbody>
-      <tr><td><code>build_apps_json.py</code></td><td class="num">4 949</td></tr>
-      <tr><td><code>build_drivers_json.py</code></td><td class="num">8 463</td></tr>
-      <tr><td><code>build_hardening_json.py</code></td><td class="num">11 719</td></tr>
-      <tr><td><code>build_removal_json.py</code></td><td class="num">4 614</td></tr>
-      <tr><td><code>build_tabs.py</code></td><td class="num">24 659</td></tr>
-      <tr><td><code>generate_powerkiller_scripts.py</code></td><td class="num">36 804</td></tr>
-    </tbody>
-  </table>
-  <p><code>generate_powerkiller_scripts.py</code> — генератор BAT-файлов PowerKiller и планов VampireOS (<code>PK_*.bat</code>, <code>Add_Blood_Energy.bat</code>, <code>Remove_Blood_Energy.bat</code>).</p>
-</section>
-
-<!-- ============================================================ -->
-<!-- v1.2.0-beta -->
-<!-- ============================================================ -->
-<section class="ch-version" id="v1-2-0">
-  <div class="ch-version-header">
-    <span class="ch-version-num">v1.2.0-beta</span>
-    <span class="ch-version-date">бэкап 56 · автор: ZikaSVG</span>
-    <span class="ch-version-tag beta">BETA</span>
-  </div>
-
-  <h3>🎨 Визуальные изменения</h3>
-  <h4>Новый логотип</h4>
-  <ul>
-    <li>Обновлён <code>assets/icon.png</code> (логотип программы).</li>
-    <li>Размер иконки в README увеличен с 96px до 130px.</li>
-  </ul>
-
-  <h4>Смена дефолтов</h4>
-  <div class="ch-diff">
-    <div class="ch-diff-card before">
-      <div class="title">до 1.2.0-beta</div>
-      <ul>
-        <li>CSS-стиль: <code>default</code> / <code>material3</code></li>
-        <li>Тема: <code>catppuccin_mocha</code></li>
-      </ul>
-    </div>
-    <div class="ch-diff-card after">
-      <div class="title">1.2.0-beta</div>
-      <ul>
-        <li>CSS-стиль: <code>materialmini</code> ← новый дефолт</li>
-        <li>Тема: <code>vampire_the_masquerade</code></li>
-      </ul>
-    </div>
-  </div>
-
-  <h4>8 CSS-стилей в src/styles/</h4>
-  <table class="ch-table">
-    <thead><tr><th>Стиль</th><th>Файл</th><th class="num">Размер, байт</th></tr></thead>
-    <tbody>
-      <tr><td>Material 3</td><td><code>default.css</code></td><td class="num">117 413</td></tr>
-      <tr><td>Pixel</td><td><code>pixel.css</code></td><td class="num">125 733</td></tr>
-      <tr><td>Material You</td><td><code>material3.css</code></td><td class="num">136 448</td></tr>
-      <tr><td>Pretty Kitty</td><td><code>kitty.css</code></td><td class="num">135 671</td></tr>
-      <tr><td>Cyberpunk 2077</td><td><code>cyberpunk.css</code></td><td class="num">126 949</td></tr>
-      <tr><td>Mini Punk</td><td><code>minipunk.css</code></td><td class="num">126 535</td></tr>
-      <tr><td>Alt Punk</td><td><code>altpunk.css</code></td><td class="num">107 070</td></tr>
-      <tr><td><strong>Material Mini ← default</strong></td><td><code>materialmini.css</code></td><td class="num">136 993</td></tr>
-    </tbody>
-  </table>
-
-  <h3>📖 Техническая документация по планам VampireOS</h3>
-  <p>В <code>README.md</code> добавлен большой раздел <strong>«⚡ Техническая документация powercfg»</strong> (200+ строк). Разобрано:</p>
-  <ul>
-    <li><strong>Архитектура скрипта</strong> — шаблон <code>powercfg /list | findstr</code> → <code>/duplicatescheme</code> → <code>/changename</code> → <code>/setacvalueindex</code> + <code>/setdcvalueindex</code>, подавление <code>&gt;nul</code> и <code>2&gt;&amp;1</code>.</li>
-    <li><strong>Ключевые GUID'ы</strong> — Subgroup: <code>SUB_PROCESSOR</code>, <code>SUB_VIDEO</code>, <code>SUB_DISK</code>, <code>SUB_USB</code>. Setting: <code>PROCTHROTTLEMIN</code>, <code>PROCTHROTTLEMAX</code>, <code>VIDEOIDLE</code>, <code>IDLEDISABLE</code>, <code>PERFBOOSTMODE</code>, <code>PERFBOOSTPOL</code>, <code>PERFEPP</code>, <code>PERFDISTRIBUTETYPE</code>, <code>SYSCOOLPOL</code>, <code>CPMINCORES</code>, <code>CPMAXCORES</code>, <code>DISKIDLE</code>, <code>USBSUSPEND</code>.</li>
-    <li><strong>AC/DC-логика</strong> — явное пояснение, что <code>/setacvalueindex</code> применяется от сети, <code>/setdcvalueindex</code> — от батареи.</li>
-    <li><strong>Детальный разбор каждого из 8 планов</strong> с таблицами AC/DC значений и эффектов.</li>
-    <li><strong>Безопасные vs агрессивные</strong> — Balanced/Maximum/Power Saving помечены как безопасные, Energetic Death / Power Killer — как экстремальные.</li>
-    <li><strong>Blood Energy разделители</strong> — пояснение, что <code>CommandFlags = 32</code> создаёт разделитель в контекстном меню, а не отдельный пункт.</li>
-  </ul>
-
-  <h3>🧩 Кнопка «📖 Как это работает»</h3>
-  <p>В master-detail планов VampireOS (вкладка <code>power.js</code>) появилась кнопка, открывающая модальное окно с пошаговым разбором выбранной схемы:</p>
-  <ul>
-    <li>разбор каждого параметра плана;</li>
-    <li>таблица GUID'ов подсистем и настроек;</li>
-    <li>пояснение AC/DC-логики;</li>
-    <li>пометки «безопасно» / «агрессивно».</li>
-  </ul>
-
-  <h3>🩸 Bugfixes</h3>
-  <div class="ch-callout fix"><strong>#001 (1.2.0-beta):</strong> В <code>PK_Activate_InputLag.bat</code> исправлена опечатка — параметр <code>bc5038f7</code> (PROCTHROTTLEMAX) теперь соответствует таблице плана. Ранее использовался неверный GUID, что приводило к тихому сбою <code>powercfg</code>.</div>
-
-  <div class="ch-callout warn"><strong>Статус бета:</strong> Версия помечена как <strong>beta</strong> — документация дополняется для редких параметров (<code>HETEROCLASS</code>, <code>LATENCYHINTPOLICY</code>), часть формулировок UI может меняться. Функционально все BAT-файлы и планы стабильны.</div>
-</section>
-
-<!-- ============================================================ -->
-<!-- v1.0.9-beta -->
-<!-- ============================================================ -->
-<section class="ch-version" id="v1-0-9">
-  <div class="ch-version-header">
-    <span class="ch-version-num">v1.0.9-beta</span>
-    <span class="ch-version-date">бэкап 54 · автор: ZikaSVG</span>
-    <span class="ch-version-tag beta">BETA</span>
-  </div>
-
-  <p>Бэкап частичный (<code>README.md</code>, <code>assets/</code>, <code>index.html</code>, <code>package.json</code>, <code>src/</code>, <code>tweaks/</code>, <code>web/</code>).</p>
-
-  <h3>🛠 Код</h3>
-  <ul>
-    <li><code>src/main/tweak-runner.js</code> (26 043 байта) — выделен в отдельный модуль, ранее был инлайнен в <code>main.js</code>.</li>
-    <li><code>src/renderer/sections.js</code> (1 033 байта) — мини-модуль со списком секций.</li>
-    <li><code>src/renderer/tabs/home.js</code> (11 128 байт) — обновлён polling.</li>
-    <li><code>src/renderer/tabs/optimization.js</code> (41 571 байт) — добавлены категории Apps.</li>
-    <li><code>src/renderer/tabs/services-table.json</code> (63 044 байта) — расширена таблица служб (с 59 045 в 1.0.8-beta до 63 044).</li>
-    <li><code>src/renderer/tabs/settings.js</code> (49 299 байт) — обновлены настройки.</li>
-  </ul>
-
-  <h3>📦 Структура tweaks/</h3>
-  <ul>
-    <li>Большая чистка: убраны категории GameMode, Optimization, Customization, Power, Services, Settings, HardOptimization.</li>
-    <li>Оставлены только: <code>Безопасность</code>, <code>Драйверы</code>, <code>Кастомизация</code>, <code>Оптимизация</code>, <code>Приватность</code>, <code>Удаление</code>, <code>Удобство</code>, <code>Электропитание</code>, <code>Главная</code>.</li>
-    <li>Всего 1 файл (твики вынесены в build-артефакты).</li>
-  </ul>
-</section>
-
-<!-- ============================================================ -->
-<!-- v1.0.8-beta -->
-<!-- ============================================================ -->
-<section class="ch-version" id="v1-0-8">
-  <div class="ch-version-header">
-    <span class="ch-version-num">v1.0.8-beta</span>
-    <span class="ch-version-date">бэкап 52 · автор: ZikaSVG</span>
-    <span class="ch-version-tag beta">BETA</span>
-  </div>
-
-  <p>В <code>README.md</code> этой версии впервые появляется раздел <strong>«✨ Новое в 1.0.7»</strong> (релиз v1.0.7 фактически опубликован как v1.0.8-beta из-за ошибки нумерации).</p>
-
-  <h3>💀 Смертельная оптимизация (hard-optimization.js)</h3>
-  <p>Отдельная вкладка с необратимым BAT-твиком. 9 категорий, ~100 групп изменений в реестре и службах:</p>
-  <ul>
-    <li><strong>Службы</strong> → <code>Start=4</code> (отключено) для 200+ служб.</li>
-    <li><strong>Реестр</strong> → <code>Win32PrioritySeparation=38</code>, <code>DisablePagingExecutive=1</code>, <code>Memory Compression=off</code>, <code>MSI Mode=on</code>, BCD-твики.</li>
-    <li><strong>Сеть</strong> → <code>DefaultTTL=65</code>, <code>TCP No Delay=1</code>, <code>Wi-Fi Sense=off</code>.</li>
-    <li><strong>Проводник</strong> → классическое контекстное меню, <code>MenuShowDelay=0</code>.</li>
-    <li><strong>Мышь</strong> → <code>MouseSpeed=0</code>, автозамена off.</li>
-    <li><strong>Принтеры</strong> → Spooler, Fax, DPS, WerSvc off.</li>
-    <li><strong>Журналы</strong> → <code>AutoBackupLogFiles=off</code>, очистка через <code>wevtutil</code>.</li>
-    <li><strong>Прочее</strong> → <code>ReserveManager</code>, <code>Storage Sense</code>, <code>GameDVR</code>, <code>FSO</code> off.</li>
-    <li><strong>Меню «Создать»</strong> → <code>.bat</code>, <code>.reg</code>, <code>.ps1</code>, <code>.vbs</code>, подменю питания.</li>
-  </ul>
-  <div class="ch-callout warn"><strong>⚠️ Только для стационарных ПК, только с резервной копией.</strong></div>
-
-  <h3>🎮 Игровой режим 2.0 — 14 готовых планов</h3>
-  <table class="ch-table">
-    <thead><tr><th>План</th><th>Описание</th></tr></thead>
-    <tbody>
-      <tr><td><code>Amit_v1_lowlatency</code></td><td>Низкая задержка ввода</td></tr>
-      <tr><td><code>Amit_v2_extreme performance</code></td><td>Максимум</td></tr>
-      <tr><td><code>Amit_v3_low latency</code></td><td>Минимальная задержка</td></tr>
-      <tr><td><code>Atlas Power Plan</code></td><td>От AtlasOS</td></tr>
-      <tr><td><code>Bitsum Highest Performance</code></td><td>Максимальная частота</td></tr>
-      <tr><td><code>Calypto</code></td><td>Баланс</td></tr>
-      <tr><td><code>GGOSv0_8_5_Idle_Enabled</code></td><td>GGOS с idle</td></tr>
-      <tr><td><code>Light pow v</code></td><td>Лёгкий</td></tr>
-      <tr><td><code>Muren_Idle_Enabled</code></td><td>Muren с idle</td></tr>
-      <tr><td><code>Quaked Ultimate Performance Idle Off</code></td><td>Максимум, idle off</td></tr>
-      <tr><td><code>Quaked Ultimate Performance</code></td><td>Абсолютный максимум</td></tr>
-      <tr><td><code>Unixcorn_Idle_Enabled</code></td><td>Unixcorn с idle</td></tr>
-      <tr><td><code>XOS imribiy</code></td><td>От XOS</td></tr>
-      <tr><td><code>Zoyata_Low Latency</code></td><td>Для шутеров</td></tr>
-    </tbody>
-  </table>
-
-  <h4>Power Killer — 6 функций</h4>
-  <ul>
-    <li>Таймауты AC/DC — запрет сна монитора/диска/системы.</li>
-    <li>CPU Throttle off — CPU всегда на максимуме.</li>
-    <li>Power Throttling &amp; Dynamic Tick — снижение DPC latency.</li>
-    <li>USB Power (LPM/D3Cold) — USB-порты не «засыпают».</li>
-    <li>PCI D3Cold — запрет глубокого сна GPU/NVMe.</li>
-    <li>Диагностические журналы — SleepStudy, Kernel-Processor-Power off.</li>
-  </ul>
-
-  <h4>Оптимизация служб</h4>
-  <ul>
-    <li>200+ служб в <code>SAFE_SERVICES</code>.</li>
-    <li>Защищённые категории: питание, ввод, сеть, темы, ядра.</li>
-    <li>Автобэкап реестра в <code>.reg</code>.</li>
-    <li>Fallback <code>Start=3</code> при отсутствии бэкапа.</li>
-    <li>Защита от дубликатов при импорте планов.</li>
-  </ul>
-
-  <h3>⚙️ Службы (полноценный менеджер)</h3>
-  <ul>
-    <li>Таблица: имя, описание, статус, действия, теги сборок.</li>
-    <li>Поиск по имени и описанию.</li>
-    <li>Массовое управление (включение/отключение).</li>
-    <li>Статусы через <code>Get_Services_Status.bat</code>.</li>
-    <li>Кнопки ▶ Вкл / ⏹ Выкл в каждой строке.</li>
-    <li>Бэкап <code>Services_Backup.reg</code> + восстановление.</li>
-    <li>Теги сборок (ReviOS, AtlasOS, XOS, VainOS).</li>
-    <li><code>services-table.json</code> (59 045 байт) — каталог 200+ служб.</li>
-  </ul>
-
-  <h3>🎨 8 CSS-стилей</h3>
-  <p>Добавлены <strong>Cyberpunk 2077</strong> (<code>cyberpunk.css</code>), <strong>Mini Punk</strong> (<code>minipunk.css</code>), <strong>Alt Punk</strong> (<code>altpunk.css</code>), <strong>Material Mini</strong> (<code>materialmini.css</code>). Раньше было 4 стиля, стало 8.</p>
-
-  <h3>🌈 ~100+ тем в 12 группах</h3>
-  <p>В <code>assets/themes.json</code> стало 94 темы (+2 к 1.0.5: <code>cyberpunk_pink</code>, <code>cyberpunk_purple</code>).</p>
-  <ul>
-    <li>Material 3, светлые, тёмные ttkbootstrap, тёмные от разработчика, от Антона, от Русланчика.</li>
-    <li>Игровые: Vampire: The Masquerade, CS 1.6, CS 2, Diablo, Cyberpunk 2077 ×5.</li>
-    <li>Catppuccin ×4, Dark Reader ×22, Curated 2.0 ×17.</li>
-  </ul>
-
-  <h3>🕹 Cyberpunk 2077 UI</h3>
-  <ul>
-    <li>Неоновый интерфейс, жёлто-голубые акценты, глитч-эффекты.</li>
-    <li>Реализован через <code>cyberpunk.css</code> (126 949 байт).</li>
-  </ul>
-
-  <h3>🛠 Код</h3>
-  <ul>
-    <li><code>src/renderer/app.js</code> (29 371 байт) — добавлена логика Cyberpunk UI, state layers, tonal-контейнеры.</li>
-    <li><code>src/renderer/tabs/hard-optimization.js</code> (21 171 байт) — новая вкладка «Смертельная оптимизация».</li>
-    <li><code>src/renderer/tabs/home.js</code> (11 120 байт) — обновлён.</li>
-    <li><code>src/renderer/tabs/optimization.js</code> (41 539 байт) — расширены категории.</li>
-    <li><code>src/renderer/tabs/services.js</code> (28 144 байта) — новая вкладка «Службы».</li>
-    <li><code>src/renderer/tabs/services-table.json</code> (59 045 байт) — каталог 200+ служб.</li>
-    <li><code>src/renderer/tabs/settings.js</code> (49 226 байт) — обновлены настройки.</li>
-    <li>В <code>tweaks/</code> появились поддиректории: <code>cleaner/</code>, <code>fixes/</code>, <code>remove_apps/</code>, <code>remove_components/</code>, <code>security/</code>.</li>
-  </ul>
-</section>
-
-<!-- ============================================================ -->
-<!-- v1.0.7 -->
-<!-- ============================================================ -->
-<section class="ch-version" id="v1-0-7">
-  <div class="ch-version-header">
-    <span class="ch-version-num">v1.0.7</span>
-    <span class="ch-version-date">релиз (вошёл в 1.0.8-beta)</span>
-    <span class="ch-version-tag">RELEASE</span>
-  </div>
-  <p>Все изменения v1.0.7 фактически вошли в релиз v1.0.8-beta. Подробности — см. раздел v1.0.8-beta выше.</p>
-</section>
-
-<!-- ============================================================ -->
-<!-- v1.0.6-beta -->
-<!-- ============================================================ -->
-<section class="ch-version" id="v1-0-6">
-  <div class="ch-version-header">
-    <span class="ch-version-num">v1.0.6-beta</span>
-    <span class="ch-version-date">бэкап 49 · автор: ZikaSVG</span>
-    <span class="ch-version-tag beta">BETA</span>
-  </div>
-
-  <p>Бэкап частичный (<code>README.md</code>, <code>assets/</code>, <code>build_drivers_json.py</code>, <code>package.json</code>, <code>web/</code>).</p>
-
-  <h3>🛠 Код</h3>
-  <ul>
-    <li><code>build_drivers_json.py</code> — впервые появился генератор <code>drivers_tabs.json</code> для вкладки «Драйверы».</li>
-    <li><code>web/</code> остался без изменений (стиль v1.0.5-beta).</li>
-    <li><code>assets/themes.json</code> — 92 темы (без изменений относительно v1.0.5-beta).</li>
-  </ul>
-</section>
-
-<!-- ============================================================ -->
-<!-- v1.0.5-beta -->
-<!-- ============================================================ -->
-<section class="ch-version" id="v1-0-5">
-  <div class="ch-version-header">
-    <span class="ch-version-num">v1.0.5-beta</span>
-    <span class="ch-version-date">бэкап 47 (URL: v1.0.4-beta) · автор: ZikaSVG</span>
-    <span class="ch-version-tag beta">BETA</span>
-  </div>
-
-  <div class="ch-callout warn">
-    <strong>Расхождение версий:</strong> в <code>package.json</code> указана <code>1.0.5-beta</code>, но URL загрузки в README ведёт на <code>v1.0.4-beta</code>. Расхождение сохранено как есть.
-  </div>
-
-  <h3>🚀 Главное изменение — смена автора</h3>
-  <div class="ch-diff">
-    <div class="ch-diff-card before">
-      <div class="title">до 1.0.5-beta</div>
-      <ul>
-        <li>Автор: <code>Anton18-PNG</code></li>
-        <li>Homepage: <code>anton18-png.github.io/Anton-Vampire/...</code></li>
-        <li>Ссылки: <code>github.com/anton18-png/Anton-Vampire</code></li>
-        <li>GITHUB_REPO для курсоров: <code>anton18-png/Pretty-Cursors</code></li>
-      </ul>
-    </div>
-    <div class="ch-diff-card after">
-      <div class="title">1.0.5-beta</div>
-      <ul>
-        <li>Автор: <code>ZikaSVG</code></li>
-        <li>Homepage: <code>ZikaSVG.github.io/Anton-Vampire/...</code></li>
-        <li>Ссылки: <code>github.com/ZikaSVG/Anton-Vampire</code></li>
-        <li>GITHUB_REPO: <code>ZikaSVG/Pretty-Cursors</code> (полностью исправлено в v1.2.2)</li>
-      </ul>
-    </div>
-  </div>
-
-  <h3>🛠 Код</h3>
-  <ul>
-    <li>В <code>src/renderer/tabs/</code> появились <code>customization.js</code> (26 044 байта), <code>game-mode.js</code> (20 391 байт), <code>optimization.js</code> (35 001 байт).</li>
-    <li>В <code>src/renderer/themes.js</code> — комментарий «Все темы проекта — вынесены в <code>assets/themes.json</code>» (темы экспортированы во внешний JSON).</li>
-    <li>В <code>tweaks/</code> добавлена директория <code>_backups/</code> с 7 BAT-файлами.</li>
-  </ul>
-
-  <h3>🌐 Веб-сайт</h3>
-  <ul>
-    <li><code>web/index.html</code> (352 строки) — впервые вынесен в отдельный <code>style.css</code> (494 строки).</li>
-    <li>Заголовок: «Anton Vampire — Cyberpunk Optimizer · v1.0.5-beta».</li>
-  </ul>
-</section>
-
-<!-- ============================================================ -->
-<!-- v1.0.1-beta -->
-<!-- ============================================================ -->
-<section class="ch-version" id="v1-0-1">
-  <div class="ch-version-header">
-    <span class="ch-version-num">v1.0.1-beta</span>
-    <span class="ch-version-date">бэкап 45 · автор: Anton18-PNG · первый публичный релиз</span>
-    <span class="ch-version-tag">RELEASE</span>
-  </div>
-
-  <div class="ch-callout warn">
-    <strong>Расхождение версий:</strong> в <code>package.json</code> указана <code>1.0.1-beta</code>, но URL загрузки в README ведёт на <code>v1.0.0-beta</code>. Это первый публичный релиз после 44 бэкапов внутренней разработки.
-  </div>
-
-  <h3>📦 Что в релизе</h3>
-  <table class="ch-table">
-    <thead><tr><th>Файл</th><th class="num">Размер, байт</th></tr></thead>
-    <tbody>
-      <tr><td><code>main.js</code></td><td class="num">76 712</td></tr>
-      <tr><td><code>preload.js</code></td><td class="num">9 143</td></tr>
-      <tr><td><code>package.json</code></td><td class="num">2 006</td></tr>
-      <tr><td><code>README.md</code></td><td class="num">14 868 (489 строк)</td></tr>
-      <tr><td><code>index.html</code></td><td class="num">5 046</td></tr>
-    </tbody>
-  </table>
-
-  <h3>✨ Возможности</h3>
-
-  <h4>🎨 Интерфейс</h4>
-  <ul>
-    <li><strong>Material You (Material 3 Expressiv)</strong> — скругления 16–32px, tonal-контейнеры, state layers.</li>
-    <li><strong>Vapor-тема по умолчанию</strong> — <code>vampire_the_masquerade</code>.</li>
-    <li><strong>~80 тем</strong> в 10 группах с превью.</li>
-    <li><strong>4 CSS-стиля</strong>: Material 3 · Pixel · Material You · Pretty Kitty.</li>
-    <li><strong>6 шрифтовых слотов</strong> (heading / body / mono × latin / cyr) + веса 100–900.</li>
-    <li><strong>Splash-screen</strong> с прогрессом.</li>
-    <li><strong>Панель лога</strong> с автопрокруткой и стримом.</li>
-    <li><strong>Toast-уведомления</strong>.</li>
-    <li><strong>Звуки</strong> на Web Audio API (клик, hover, успех, ошибка).</li>
-    <li><strong>Эффект стекла</strong>: <code>none</code> / <code>glass</code> / <code>aero</code> (Mica/Acrylic).</li>
-  </ul>
-
-  <h4>🛡️ 11 вкладок</h4>
-  <table class="ch-table">
-    <thead><tr><th class="num">#</th><th>Вкладка</th><th>Что делает</th></tr></thead>
-    <tbody>
-      <tr><td class="num">1</td><td>🏠 Главная</td><td>Приветствие, живой polling CPU/GPU/RAM/диск</td></tr>
-      <tr><td class="num">2</td><td>🛡️ Безопасность</td><td>3 аудита (21+14+13), Firewall, NetMon, HTML-отчёты</td></tr>
-      <tr><td class="num">3</td><td>🚀 Автозагрузка</td><td>Папки, реестр, задачи, службы + категоризация</td></tr>
-      <tr><td class="num">4</td><td>⚡ Оптимизация</td><td>7 источников + вендор-панель (NVIDIA/AMD/Intel/DX/OpenGL)</td></tr>
-      <tr><td class="num">5</td><td>🧹 Очистка</td><td>12 секций: шейдеры, логи, кэши, Windows Update, Temp, диск</td></tr>
-      <tr><td class="num">6</td><td>⚜️ Исправления</td><td>DISM, SFC, CHKDSK, сеть, устройства, игры, hero-блок отката</td></tr>
-      <tr><td class="num">7</td><td>🎮 Игровой режим</td><td>Применить/откатить, 200+ служб в <code>Start=4</code></td></tr>
-      <tr><td class="num">8</td><td>🔋 Электропитание</td><td>Таблица тестов планов + 8 источников схем + <code>.pow</code></td></tr>
-      <tr><td class="num">9</td><td>🎨 Кастомизация</td><td>Курсоры с превью + 4 источника твиков</td></tr>
-      <tr><td class="num">10</td><td>📦 Приложения</td><td>Appx, Defender/Edge/OneDrive/WebView2 в 4 режимах</td></tr>
-      <tr><td class="num">11</td><td>⚙️ Настройки</td><td>6 под-вкладок, ~80 тем, шрифты, утилиты, обои</td></tr>
-    </tbody>
-  </table>
-
-  <h4>⚙️ Механики</h4>
-  <ul>
-    <li><strong>6 режимов запуска твиков</strong>: <code>default</code> · <code>no_launcher</code> · <code>launcher</code> · <code>powerrun</code> · <code>nsudolg</code> (TrustedInstaller) · <code>cmd</code>.</li>
-    <li><strong>Патчинг <code>.bat</code></strong>: вырезает <code>pause</code>/<code>timeout</code>/<code>choice</code>, превращает <code>start</code> → <code>start /b ""</code>.</li>
-    <li><strong>Стрим вывода</strong> с авто-декодингом UTF-8 → cp866 fallback.</li>
-    <li><strong>Пары «твик ↔ отмена»</strong> с кнопкой ↩.</li>
-    <li><strong>Preload</strong> тяжёлых данных (startup, apps, audits) + lazy-вкладки.</li>
-    <li><strong>Portable mode</strong>: всё в <code>extreme_data/</code> рядом с <code>.exe</code>.</li>
-  </ul>
-
-  <h3>🛠 Код — структура src/</h3>
-  <div class="ch-tree"><span class="dir">src/</span>
-├── <span class="dir">main/</span>
-│   ├── <span class="file">config.js</span>
-├── <span class="dir">renderer/</span>
-│   ├── <span class="file">app.js</span>
-│   ├── <span class="file">sections.js</span>
-│   ├── <span class="file">sidebar.js</span>
-│   ├── <span class="file">themes.js</span>
-│   ├── <span class="file">logger.js</span>
-│   ├── <span class="dir">components/</span>  (<span class="file">checkbox.js</span>, <span class="file">dropdown.js</span>)
-│   ├── <span class="dir">styles/</span>      (<span class="file">style-loader.js</span>)
-│   ├── <span class="dir">tabs/</span>        (12 файлов вкладок)
-│   └── <span class="dir">utils/</span>       (<span class="file">icons.js</span>)
-└── <span class="dir">styles/</span>          (4 CSS-стиля)</div>
-
-  <h3>📡 IPC-каналы (83 в main.js, 89 в preload.js)</h3>
-  <p>Полный список сгруппирован по модулям:</p>
-  <div class="ch-ipc">
-<span class="ch-ipc-key">app:</span>          version, userDataPath, rootDir, portableDir, isAdmin, username, icon
-<span class="ch-ipc-key">config:</span>       get, set, getAll, reset
-<span class="ch-ipc-key">logger:</span>       info, warn, error, setEnabled
-<span class="ch-ipc-key">tabs:</span>         data, readJson, scanDir
-<span class="ch-ipc-key">apps:</span>         list, detect, remove
-<span class="ch-ipc-key">tweaks:</span>       run, runCommand, runMany, probe, runStream, runCommandStream,
-              listDir, listDirs, listDirRecursive, describe, describeMany
-<span class="ch-ipc-key">cursors:</span>      list, download, install, activate, uninstall, uninstallAll, openFolder
-<span class="ch-ipc-key">security:</span>     audit, firewallStatus, setFirewallStatus
-<span class="ch-ipc-key">firewall:</span>     pickExe, list, add, set, remove
-<span class="ch-ipc-key">comfort:</span>      getState, setItem
-<span class="ch-ipc-key">netmon:</span>       snapshot, ports, resolveHost
-<span class="ch-ipc-key">startup:</span>      list, describe, enable, disable, delete
-<span class="ch-ipc-key">shell:</span>        openExternal, openPath, deleteFile, saveHtmlReport
-<span class="ch-ipc-key">dialog:</span>       pickFile, pickFiles, pickFolder
-<span class="ch-ipc-key">window:</span>       minimize, maximize, isMaximized, toggleFullscreen, close, setBackgroundMaterial
-<span class="ch-ipc-key">hardware:</span>     stats
-<span class="ch-ipc-key">background:</span>   save, clear, get, default
-<span class="ch-ipc-key">wallpapers:</span>   list, addFromFile, addFromUrl, remove, openFolder
-<span class="ch-ipc-key">buildTabs:</span>    run, pickPython
-<span class="ch-ipc-key">buildTools:</span>   list, run
-  </div>
-
-  <h3>🌐 Веб-сайт</h3>
-  <ul>
-    <li><code>web/index.html</code> (1 417 строк) — единственная страница с inline-CSS.</li>
-    <li><code>web/docs.html</code> (1 717 строк) — расширенная документация.</li>
-    <li><code>web/transition.html</code> — страница перехода All Tweaker → Anton Vampire.</li>
-  </ul>
-</section>
-
-<!-- ============================================================ -->
-<!-- 4.0.0-beta internal -->
-<!-- ============================================================ -->
-<section class="ch-version" id="v4-0-0">
-  <div class="ch-version-header">
-    <span class="ch-version-num">4.0.0-beta</span>
-    <span class="ch-version-date">бэкапы 1–44 · внутренний период разработки · автор: Anton18-PNG</span>
-    <span class="ch-version-tag internal">INTERNAL</span>
-  </div>
-
-  <p>Внутренняя нумерация периода миграции «Extreme Tweaker → Anton Vampire». Ни один бэкап этого периода не публиковался.</p>
-
-  <h3 id="v4-0-0-b1">Бэкап 1 — старт Electron-миграции</h3>
-  <ul>
-    <li><strong>Имя проекта:</strong> <code>extreme-tweaker</code> (сохранено из Python-проекта).</li>
-    <li><strong>Описание:</strong> <code>Extreme Tweaker — Windows optimizer (Electron edition)</code>.</li>
-    <li><strong>Автор:</strong> <code>Anton18-PNG</code>.</li>
-    <li><strong><code>productName</code>:</strong> <code>Extreme Tweaker</code>.</li>
-    <li><strong>Заголовок окна:</strong> <code>Extreme Tweaker v4 Beta</code>.</li>
-    <li><strong>main.js:</strong> 6 957 байт, 21 IPC в preload, 20 в main.</li>
-    <li><strong>preload.js:</strong> 1 529 байт.</li>
-    <li><strong>Твики:</strong> 2 BAT-файла в <code>GameMode/</code>.</li>
-  </ul>
-
-  <h4>Структура src/</h4>
-  <div class="ch-tree"><span class="dir">src/</span>
-├── <span class="dir">main/</span>
-│   ├── <span class="file">config.js</span>
-│   ├── <span class="file">tweak-runner.js</span>
-├── <span class="dir">renderer/</span>
-│   ├── <span class="file">app.js</span>
-│   ├── <span class="file">sections.js</span>
-│   ├── <span class="file">sidebar.js</span>
-│   ├── <span class="dir">components/</span>  (<span class="file">checkbox.js</span>)
-│   ├── <span class="dir">tabs/</span>        (app-uninstaller, cleaner, fixes, game-mode, optimization, settings)
-│   └── <span class="dir">utils/</span>
-└── <span class="dir">styles/</span>          (<span class="file">main.css</span>)</div>
-
-  <h3 id="v4-0-0-b3">Бэкап 3 — проект переименован в Anton Vampire</h3>
-  <div class="ch-diff">
-    <div class="ch-diff-card before">
-      <div class="title">бэкап 1–2</div>
-      <ul>
-        <li>description: «Extreme Tweaker — Windows optimizer (Electron edition)»</li>
-        <li>productName: «Extreme Tweaker»</li>
-        <li>Заголовок окна: «Extreme Tweaker v4 Beta»</li>
-      </ul>
-    </div>
-    <div class="ch-diff-card after">
-      <div class="title">бэкап 3+</div>
-      <ul>
-        <li>description: «Anton Vampire — Windows optimizer»</li>
-        <li>productName: «Anton Vampire»</li>
-        <li>homepage: <code>anton18-png.github.io/Extreme/</code></li>
-        <li>+7 601 байт в main.js</li>
-        <li>Добавлены wallpapers IPC + <code>tweaks:describe/describeMany/listDir/listDirRecursive/listDirs</code></li>
-      </ul>
-    </div>
-  </div>
-
-  <h3>Бэкапы 4–9 — ранняя реструктуризация</h3>
-  <ul>
-    <li><strong>Бэкап 4:</strong> +6 010 байт в main.js. Добавлены <code>app:icon</code>, <code>app:username</code>, <code>hardware:stats</code>.</li>
-    <li><strong>Бэкап 5:</strong> Удалены <code>tweaks:describe*</code> и <code>tweaks:listDir*</code>. Tab <code>home.js</code> возвращён.</li>
-    <li><strong>Бэкапы 6–9:</strong> Стабилизация. В 6 добавлены 41 preload-канал и 39 main-каналов (фактически первый «полный» API).</li>
-    <li><strong>Бэкап 7:</strong> Добавлен <code>optimization.js</code> и <code>main.css</code>.</li>
-    <li><strong>Бэкап 8:</strong> Добавлены <code>tweaks:runCommandStream</code>, <code>tweaks:runStream</code>, <code>tweaks:stream-data</code>, <code>tweaks:stream-end</code> (стриминг вывода).</li>
-  </ul>
-
-  <h3 id="v4-0-0-b10">Бэкап 10 — крупное расширение</h3>
-  <ul>
-    <li><strong>main.js:</strong> 29 726 байт (+5 683 от 9).</li>
-    <li><strong>preload.js:</strong> 6 478 байт (+1 735).</li>
-    <li><strong>IPC:</strong> 62 в preload, 59 в main.</li>
-    <li>Полный модуль <strong>customization</strong> (16 каналов): <code>activateCursor</code>, <code>backupConfig</code>, <code>checkUXTP</code>, <code>deleteBackup</code>, <code>deployConfig</code>, <code>installCursor</code>, <code>installTheme</code>, <code>installTool</code>, <code>listBackups</code>, <code>listConfigs</code>, <code>listCursors</code>, <code>listThemes</code>, <code>openInExplorer</code>, <code>restoreBackup</code>, <code>uninstallCursor</code>, <code>uninstallTheme</code>, <code>uninstallUXTP</code>.</li>
-    <li>Структура <code>src/main/</code>: <code>config.js</code>, <code>customization.js</code>, <code>logger.js</code>, <code>tabs-data.js</code>, <code>tweak-runner.js</code>.</li>
-    <li>В tabs/ появились <code>appx-actions.ps1</code>, <code>appx-detect.ps1</code>, <code>appx-list.ps1</code>, <code>appx-remove.ps1</code> (PowerShell-скрипты для управления Appx).</li>
-  </ul>
-
-  <h3 id="v4-0-0-b14">Бэкапы 12–14 — стабилизация</h3>
-  <ul>
-    <li><strong>Бэкап 12:</strong> +962 байт в main.js. Добавлены <code>dialog:pickFiles</code>, <code>dialog:pickFolder</code>, <code>window:setBackgroundMaterial</code> (Mica/Acrylic).</li>
-    <li><strong>Бэкап 13:</strong> +1 241 байт. Восстановлены все IPC каналы. Tab <code>customization.js</code> и <code>settings.js</code> вернулись. Убран <code>cleaner.js</code>.</li>
-    <li><strong>Бэкап 14:</strong> +0 байт в main.js. Tab <code>cleaner.js</code> вернулся.</li>
-  </ul>
-
-  <h3 id="v4-0-0-b16">Бэкап 16 — автозагрузка</h3>
-  <ul>
-    <li><strong>Новое:</strong> <code>startup:list</code>, <code>startup:describe</code>, <code>startup:enable</code>, <code>startup:disable</code>, <code>startup:delete</code>.</li>
-    <li>Tab <code>startup.js</code> (отдельный модуль).</li>
-    <li>Удалены tabs <code>app-uninstaller</code>, <code>fixes</code>, <code>optimization</code>, <code>settings</code>.</li>
-  </ul>
-
-  <h3 id="v4-0-0-b19">Бэкапы 19–20 — security audit + Firewall + NetMon</h3>
-  <p><strong>Бэкап 19:</strong> Добавлены <code>security:audit</code>, <code>security:audit-chunk</code>. В tabs/ появились <code>comfort-check.bat</code>, <code>comfort-report.ps1</code>, <code>privacy-check.bat</code>, <code>privacy-report.ps1</code>, <code>security-check.bat</code>, <code>security-report.ps1</code>, <code>security.js</code>.</p>
-
-  <p><strong>Бэкап 20:</strong> +15 813 байт в main.js (самый большой прирост за один шаг). Новое:</p>
-  <ul>
-    <li><code>comfort:getState</code>, <code>comfort:setItem</code></li>
-    <li><code>firewall:add</code>, <code>firewall:list</code>, <code>firewall:pickExe</code>, <code>firewall:remove</code>, <code>firewall:set</code></li>
-    <li><code>netmon:snapshot</code></li>
-    <li>Три аудита: Защита (21), Приватность (14), Удобство (13).</li>
-    <li>Парсинг <code>ITEM|severity|id|name|result|expected</code>.</li>
-    <li>HTML-отчёты через Save Dialog.</li>
-  </ul>
-
-  <h3 id="v4-0-0-b26">Бэкапы 21–29 — portable mode + refactor</h3>
-  <ul>
-    <li><strong>Бэкап 24:</strong> +83 IPC канала в preload. Tabs <code>cleaner.js</code>, <code>customization-data.js</code>, <code>customization.js</code> вернулись.</li>
-    <li><strong>Бэкап 26:</strong> Новое: <code>app:portableDir</code> (отдельная папка <code>extreme_data/</code>), <code>logger:setEnabled</code>.</li>
-    <li><strong>Бэкап 28:</strong> Убраны tabs <code>optimization.js</code>, <code>settings.js</code>.</li>
-    <li><strong>Бэкап 29:</strong> Tab <code>home.js</code> вернулся. Добавлены <code>optimization.js</code>, <code>settings.js</code>. Убраны <code>power.js</code>, <code>security.js</code>, <code>sources.js</code>.</li>
-  </ul>
-
-  <h3>Бэкап 30 — JSON-каталоги</h3>
-  <ul>
-    <li>В корне появились <code>_power_tabs.json</code>, <code>_privacy_tabs.json</code>, <code>_security_tabs.json</code>, <code>_tabs.json</code>.</li>
-    <li>Tab <code>sources.js</code> заменил <code>optimization.js</code>.</li>
-  </ul>
-
-  <h3 id="v4-0-0-b31">Бэкап 31 — первый build_tabs.py</h3>
-  <ul>
-    <li><strong>main.js:</strong> 59 421 байт (+5 575 от 30).</li>
-    <li><strong>Новое:</strong> <code>apps:detect</code>, <code>apps:list</code>, <code>tabs:readJson</code>, <code>tabs:scanDir</code>.</li>
-    <li>В корне появился <code>build_tabs.py</code> — первый Python-генератор каталогов.</li>
-    <li>В <code>tweaks/</code> — 16 JSON-каталогов: <code>_power_tabs</code>, <code>apps_tabs</code>, <code>atlas_os_privacy_tabs</code>, <code>extreme_os_privacy_tabs</code>, <code>hardening_kitty_comfort_tabs</code>, <code>hardening_kitty_security_tabs</code>, <code>igromanoff_power_tabs</code>, <code>immortal_os_tabs</code>, <code>marty_files_tabs</code>, <code>synergy_os_tabs</code>, <code>system_x_power_tabs</code>, <code>system_x_tabs</code>, <code>vain_os_tabs</code>, <code>x_os_power_tabs</code>, <code>xos_privacy_tabs</code>, <code>xos_tabs</code>.</li>
-    <li>Добавлены шрифты <code>@fontsource/</code>: ibm-plex-mono, inter, jersey-10, jetbrains-mono, pixelify-sans, press-start-2p, silkscreen, ubuntu, vt323.</li>
-  </ul>
-
-  <h3>Бэкап 32 — buildTabs IPC</h3>
-  <ul>
-    <li><strong>main.js:</strong> 62 096 байт (+2 675).</li>
-    <li><strong>Новое:</strong> <code>buildTabs:pickPython</code>, <code>buildTabs:run</code> (запуск Python-генераторов из интерфейса).</li>
-    <li>Tab <code>power-table.json</code> (структура планов электропитания).</li>
-  </ul>
-
-  <h3 id="v4-0-0-b33">Бэкап 33 — refactor customization → cursors</h3>
-  <ul>
-    <li><strong>main.js:</strong> 77 009 байт (+14 913).</li>
-    <li><strong>Новое:</strong> <code>cursors:activate</code>, <code>cursors:download</code>, <code>cursors:install</code>, <code>cursors:list</code>, <code>cursors:openFolder</code>, <code>cursors:uninstall</code>, <code>cursors:uninstallAll</code>.</li>
-    <li><strong>Удалено (refactor):</strong> все 18 <code>customization:*</code> каналов.</li>
-    <li>Tab <code>customization.js</code> убран, добавлены <code>power-table.json</code>, <code>power.js</code>, <code>settings.js</code>.</li>
-  </ul>
-
-  <h3>Бэкапы 34–35 — стабилизация</h3>
-  <ul>
-    <li>Восстановлены все IPC каналы. Tabs <code>app-uninstaller.js</code>, <code>security.js</code>, <code>startup.js</code>, <code>customization.js</code> вернулись.</li>
-  </ul>
-
-  <h3 id="v4-0-0-b36">Бэкап 36 — security audit refactor</h3>
-  <ul>
-    <li><strong>main.js:</strong> 75 455 байт.</li>
-    <li>Tab <code>home.js</code> вернулся.</li>
-    <li>Tab <code>security/</code> (директория с подмодулями): <code>audit-shared.js</code>, <code>comfort-panel.js</code>, <code>comfort-toggles.js</code>, <code>firewall.js</code>, <code>index.js</code>.</li>
-  </ul>
-
-  <h3>Бэкапы 37–39 — стабилизация</h3>
-  <ul>
-    <li><strong>Бэкап 37:</strong> Убраны <code>settings.js</code> и <code>config.js</code>. -8 864 байт в main.js.</li>
-    <li><strong>Бэкап 38:</strong> Убраны <code>netmon:ports</code>, <code>shell:deleteFile</code>, <code>shell:saveHtmlReport</code>.</li>
-    <li><strong>Бэкап 39:</strong> Убраны <code>security:firewallStatus</code>, <code>security:setFirewallStatus</code>. Tabs <code>settings.js</code> вернулся. В src/main — <code>merged_project.txt</code> (временный файл).</li>
-  </ul>
-
-  <h3>Бэкап 40 — полный IPC набор</h3>
-  <ul><li>Восстановлены все 87 preload каналов.</li></ul>
-
-  <h3>Бэкап 41 — CSS-стили в src/styles</h3>
-  <ul>
-    <li>В src/renderer появилась директория <code>styles/</code> с <code>default.css</code>, <code>kitty.css</code>, <code>material3.css</code>.</li>
-    <li>Убраны <code>settings.js</code> и <code>main.css</code>.</li>
-  </ul>
-
-  <h3>Бэкап 42 — стабилизация</h3>
-  <ul>
-    <li>Tabs <code>settings.js</code> вернулся. Появилась директория <code>security/</code> в tabs.</li>
-    <li>В <code>src/styles</code> добавлены <code>default.css</code>, <code>kitty.css</code>, <code>main.css</code>, <code>material3.css</code>.</li>
-  </ul>
-
-  <h3>Бэкап 43 — build_hardening_json.py</h3>
-  <ul>
-    <li>В корне появился <code>build_hardening_json.py</code> — генератор JSON для HardeningKitty.</li>
-    <li>Восстановлены директории renderer. Убраны <code>settings.js</code>, <code>sources.js</code>, <code>default.css</code>, <code>kitty.css</code>, <code>material3.css</code>, <code>pixel.css</code>.</li>
-  </ul>
-
-  <h3 id="v4-0-0-b44">Бэкап 44 — оркестратор build_all_tabs</h3>
-  <ul>
-    <li>В корне появились <code>build_all_tabs.py</code>, <code>build_apps_json.py</code>, <code>build_drivers_json.py</code>, <code>build_removal_json.py</code>.</li>
-    <li>Tab <code>settings.js</code> и <code>sources.js</code> вернулись.</li>
-    <li>В <code>src/renderer/styles/</code> добавлен <code>style-loader.js</code> (динамическая загрузка стилей).</li>
-    <li>Tab <code>app-uninstaller.js</code>, <code>customization.js</code>, <code>optimization.js</code>, <code>power.js</code> убраны.</li>
-  </ul>
-</section>
-
-<!-- ============================================================ -->
-<!-- Stats -->
-<!-- ============================================================ -->
-<section class="ch-version" id="stats">
-  <div class="ch-version-header">
-    <span class="ch-version-num">📊</span>
-    <span class="ch-version-date">Сводная статистика</span>
-  </div>
-
-  <h3>Размер main.js и preload.js</h3>
-  <table class="ch-table">
-    <thead><tr><th class="num">Бэкап</th><th>Версия</th><th class="num">main.js</th><th class="num">preload.js</th><th class="num">IPC (main)</th><th class="num">IPC (preload)</th></tr></thead>
-    <tbody>
-      <tr><td class="num">1</td><td>4.0.0-beta</td><td class="num">6 957</td><td class="num">1 529</td><td class="num">20</td><td class="num">21</td></tr>
-      <tr><td class="num">3</td><td>4.0.0-beta</td><td class="num">16 879</td><td class="num">2 596</td><td class="num">25</td><td class="num">24</td></tr>
-      <tr><td class="num">10</td><td>4.0.0-beta</td><td class="num">29 726</td><td class="num">6 478</td><td class="num">59</td><td class="num">62</td></tr>
-      <tr><td class="num">14</td><td>4.0.0-beta</td><td class="num">31 887</td><td class="num">7 360</td><td class="num">64</td><td class="num">68</td></tr>
-      <tr><td class="num">20</td><td>4.0.0-beta</td><td class="num">52 871</td><td class="num">8 642</td><td class="num">78</td><td class="num">83</td></tr>
-      <tr><td class="num">31</td><td>4.0.0-beta</td><td class="num">59 421</td><td class="num">9 180</td><td class="num">84</td><td class="num">90</td></tr>
-      <tr><td class="num">36</td><td>4.0.0-beta</td><td class="num">75 455</td><td class="num">8 364</td><td class="num">76</td><td class="num">82</td></tr>
-      <tr><td class="num">45</td><td><strong>1.0.1-beta</strong></td><td class="num">76 712</td><td class="num">9 143</td><td class="num">83</td><td class="num">89</td></tr>
-      <tr><td class="num">59</td><td><strong>1.2.2</strong></td><td class="num"><strong>84 959</strong></td><td class="num"><strong>10 173</strong></td><td class="num"><strong>97</strong></td><td class="num"><strong>103</strong></td></tr>
-    </tbody>
-  </table>
-
-  <h3>Эволюция числа тем</h3>
-  <table class="ch-table">
-    <thead><tr><th>Версия</th><th class="num">Тем</th><th>Δ</th></tr></thead>
-    <tbody>
-      <tr><td>1.0.1-beta (бэкап 45)</td><td class="num">~80</td><td>—</td></tr>
-      <tr><td>1.0.5-beta (бэкап 47)</td><td class="num">92</td><td class="added">+12</td></tr>
-      <tr><td>1.0.8-beta (бэкап 52)</td><td class="num">94</td><td class="added">+2 (<code>cyberpunk_pink</code>, <code>cyberpunk_purple</code>)</td></tr>
-      <tr><td>1.2.0-beta (бэкап 56)</td><td class="num">94</td><td>0</td></tr>
-      <tr><td>1.2.1 (бэкап 58)</td><td class="num">95</td><td class="added">+1 (<code>vampire_os</code>)</td></tr>
-      <tr><td><strong>1.2.2 (бэкап 59)</strong></td><td class="num"><strong>101</strong></td><td class="added">+6 (<code>winter_sorceress</code>, <code>ice_witch</code>, <code>neon_dreams</code>, <code>gothic_castle</code>, <code>astral_moon</code>, <code>silent_hollow</code>)</td></tr>
-    </tbody>
-  </table>
-
-  <h3>Эволюция CSS-стилей</h3>
-  <table class="ch-table">
-    <thead><tr><th>Версия</th><th class="num">Стилей</th><th>Список</th></tr></thead>
-    <tbody>
-      <tr><td>1.0.1-beta</td><td class="num">4</td><td>Material 3, Pixel, Material You, Pretty Kitty</td></tr>
-      <tr><td>1.0.5-beta</td><td class="num">4</td><td>(без изменений)</td></tr>
-      <tr><td><strong>1.0.7 / 1.0.8-beta</strong></td><td class="num"><strong>8</strong></td><td>+ Cyberpunk 2077, Mini Punk, Alt Punk, Material Mini</td></tr>
-      <tr><td>1.2.0-beta</td><td class="num">8</td><td>(без изменений, <code>materialmini</code> стал дефолтом)</td></tr>
-      <tr><td>1.2.2</td><td class="num">8</td><td>(без изменений, дефолт вернулся на catppuccin_mocha-стиль)</td></tr>
-    </tbody>
-  </table>
-
-  <h3>Эволюция числа вкладок</h3>
-  <table class="ch-table">
-    <thead><tr><th>Версия</th><th class="num">Вкладок</th><th>Список</th></tr></thead>
-    <tbody>
-      <tr><td>4.0.0-beta (бэкап 1)</td><td class="num">6</td><td>app-uninstaller, cleaner, fixes, game-mode, optimization, settings</td></tr>
-      <tr><td>4.0.0-beta (бэкап 14)</td><td class="num">7</td><td>+ home, power</td></tr>
-      <tr><td>4.0.0-beta (бэкап 19)</td><td class="num">8</td><td>+ security</td></tr>
-      <tr><td>4.0.0-beta (бэкап 31)</td><td class="num">9</td><td>+ startup</td></tr>
-      <tr><td><strong>1.0.1-beta</strong></td><td class="num"><strong>11</strong></td><td>Главная, Безопасность, Автозагрузка, Оптимизация, Очистка, Исправления, Игровой режим, Электропитание, Кастомизация, Приложения, Настройки</td></tr>
-      <tr><td><strong>1.0.7 / 1.0.8-beta</strong></td><td class="num"><strong>12</strong></td><td>+ Смертельная оптимизация (hard-optimization), + Службы</td></tr>
-      <tr><td><strong>1.2.0-beta</strong></td><td class="num"><strong>13</strong></td><td>+ Вампир (VampireOS), Электропитание расширено</td></tr>
-      <tr><td><strong>1.2.2</strong></td><td class="num"><strong>13</strong></td><td>+ GlazeWM/YASB (внутри Кастомизации), + ViVeTool (внутри Кастомизации)</td></tr>
-    </tbody>
-  </table>
-
-  <h3>Эволюция числа твиков</h3>
-  <table class="ch-table">
-    <thead><tr><th class="num">Бэкап</th><th>Версия</th><th class="num">Файлов в tweaks/</th><th class="num">Каталогов</th></tr></thead>
-    <tbody>
-      <tr><td class="num">1</td><td>4.0.0-beta</td><td class="num">2</td><td class="num">1</td></tr>
-      <tr><td class="num">50</td><td>(snapshot)</td><td class="num">2 575</td><td class="num">11</td></tr>
-      <tr><td class="num">56</td><td>1.2.0-beta</td><td class="num">71</td><td class="num">11</td></tr>
-      <tr><td class="num">59</td><td><strong>1.2.2</strong></td><td class="num"><strong>340</strong></td><td class="num"><strong>11</strong> (основной набор) + JSON-каталоги</td></tr>
-    </tbody>
-  </table>
-
-  <div class="ch-callout tip">
-    <strong>Совет:</strong> Полный репозиторий твиков «1200+» хранится в build-артефактах и генерируется через <code>build_*</code> Python-скрипты. В репозитории оставлены только «активные» BAT-файлы + JSON-каталоги.
-  </div>
-</section>
-
-<!-- ============================================================ -->
-<!-- Links -->
-<!-- ============================================================ -->
-<section class="ch-version" id="links">
-  <div class="ch-version-header">
-    <span class="ch-version-num">🔗</span>
-    <span class="ch-version-date">Ссылки</span>
-  </div>
-
-  <p>Подробный changelog в Markdown: <a href="../CHANGELOG.md">CHANGELOG.md</a></p>
-
-  <table class="ch-table">
-    <thead><tr><th>Ресурс</th><th>Ссылка</th></tr></thead>
-    <tbody>
-      <tr><td>GitHub</td><td><a href="https://github.com/ZikaSVG/Anton-Vampire" target="_blank" rel="noopener">ZikaSVG/Anton-Vampire</a></td></tr>
-      <tr><td>Telegram</td><td><a href="https://t.me/all_tweaker" target="_blank" rel="noopener">@all_tweaker</a></td></tr>
-      <tr><td>Поддержать</td><td><a href="https://www.tinkoff.ru/cf/2VBH9zSztcW" target="_blank" rel="noopener">Tinkoff · донат</a></td></tr>
-      <tr><td>Лицензия</td><td>CC BY-NC-SA 4.0</td></tr>
-    </tbody>
-  </table>
-</section>
-
-  </main>
-</div>
+</main>
 
 <footer class="footer">
-  <div class="container">
-    <div class="footer-inner">
+  <div class="footer-inner">
+    <div class="footer-col">
       <div class="footer-brand">
         <span class="bat">🩸</span>
         <span>ANTON VAMPIRE</span>
       </div>
-      <div class="footer-meta">
-        <div>© 2026 ZikaSVG · v1.2.2</div>
-        <div>Electron 44 · Vampire: The Masquerade · Material Mini</div>
-        <div>Licensed under <a href="docs.html#license">CC BY-NC-SA 4.0</a></div>
+      <p class="footer-desc">
+        Готический Windows-оптимизатор на Electron 44. 1200+ твиков, 100+ тем,
+        VampireOS, ViVeTool 25H2/26H2, GlazeWM+YASB редактор. Open Source под GPL-3.0.
+      </p>
+      <div class="chips">
+        <span class="chip">v1.3.0</span>
+        <span class="chip chip-accent">GPL-3.0</span>
+        <span class="chip">Electron 44</span>
       </div>
     </div>
+
+    <div class="footer-col">
+      <h4>Навигация</h4>
+      <ul>
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="transition.html">Переход</a></li>
+        <li><a href="docs.html">Документация</a></li>
+        <li><a href="changelog.html">Changelog</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Ресурсы</h4>
+      <ul>
+        <li><a href="https://github.com/ZikaSVG/Anton-Vampire" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://github.com/ZikaSVG/Anton-Vampire/releases" target="_blank" rel="noopener">Releases</a></li>
+        <li><a href="https://github.com/ZikaSVG/Anton-Vampire/issues" target="_blank" rel="noopener">Issues</a></li>
+        <li><a href="https://t.me/all_tweaker" target="_blank" rel="noopener">Telegram</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Поддержать</h4>
+      <ul>
+        <li><a href="https://www.tinkoff.ru/cf/2VBH9zSztcW" target="_blank" rel="noopener">Tinkoff</a></li>
+        <li><a href="https://github.com/ZikaSVG/Anton-Vampire" target="_blank" rel="noopener">Star on GitHub ⭐</a></li>
+        <li><a href="https://github.com/ZikaSVG/Anton-Vampire/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md</a></li>
+        <li><a href="https://github.com/ZikaSVG/Anton-Vampire/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE (GPL-3.0)</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 ZikaSVG · v1.3.0 · <span class="footer-license">⚖️ GPL-3.0</span></span>
+    <span>Material You · Gothic Vampire Edition · Built with 🩸</span>
   </div>
 </footer>
 
 <script>
-  // Active section in TOC on scroll
   (function() {
-    const toc = document.getElementById('chToc');
-    if (!toc) return;
-    const links = Array.from(toc.querySelectorAll('a'));
-    const sections = links
-      .map(a => document.querySelector(a.getAttribute('href')))
-      .filter(Boolean);
-
-    function update() {
-      const scrollY = window.scrollY + 120;
-      let activeIdx = 0;
-      for (let i = 0; i < sections.length; i++) {
-        if (sections[i].offsetTop <= scrollY) activeIdx = i;
-      }
-      links.forEach((l, i) => l.classList.toggle('active', i === activeIdx));
+    var toggle = document.getElementById('navToggle');
+    var links = document.getElementById('navLinks');
+    if (toggle && links) {
+      toggle.addEventListener('click', function() { links.classList.toggle('is-open'); });
+      links.querySelectorAll('a').forEach(function(a) {
+        a.addEventListener('click', function() { links.classList.remove('is-open'); });
+      });
     }
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    update();
+    var tocToggle = document.getElementById('tocToggle');
+    var toc = document.getElementById('toc');
+    if (tocToggle && toc) {
+      tocToggle.addEventListener('click', function() { toc.classList.toggle('is-open'); });
+    }
+    var nav = document.getElementById('nav');
+    function onScroll() {
+      if (window.scrollY > 8) nav.classList.add('is-scrolled');
+      else nav.classList.remove('is-scrolled');
+    }
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // TOC active link on scroll
+    var tocLinks = toc ? toc.querySelectorAll('a[href^="#"]') : [];
+    var sections = [];
+    tocLinks.forEach(function(a) {
+      var id = a.getAttribute('href').slice(1);
+      var s = document.getElementById(id);
+      if (s) sections.push({ id: id, link: a, el: s });
+    });
+    if ('IntersectionObserver' in window && sections.length) {
+      var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+          var match = sections.find(function(s) { return s.el === e.target; });
+          if (!match) return;
+          if (e.isIntersecting) {
+            tocLinks.forEach(function(l) { l.classList.remove('is-active'); });
+            match.link.classList.add('is-active');
+          }
+        });
+      }, { rootMargin: '-80px 0px -70% 0px', threshold: 0 });
+      sections.forEach(function(s) { io.observe(s.el); });
+    }
+
+    document.querySelectorAll('.copy-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var targetId = btn.getAttribute('data-copy-target');
+        var target = document.getElementById(targetId);
+        if (!target) return;
+        var text = target.innerText || target.textContent;
+        navigator.clipboard.writeText(text).then(function() {
+          btn.textContent = '✓ Copied';
+          btn.classList.add('copied');
+          setTimeout(function() {
+            btn.textContent = '📋 Copy';
+            btn.classList.remove('copied');
+          }, 1800);
+        });
+      });
+    });
   })();
 </script>
 

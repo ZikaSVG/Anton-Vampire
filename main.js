@@ -25,16 +25,12 @@ const IMAGE_EXT_RE = /\.(png|jpe?g|bmp|webp|gif)$/i;
 const TEMP_PREFIX = '_extreme_patch_';
 const TWEAK_RE = /\.(bat|cmd|exe|ps1|reg|pow)$/i;
 
-let AV_DIR = null;
-let CLAM_DIR = null;
-let LOKI_DIR = null;
-let WATCH_CFG = null;
 
 function resolvePortableDataDir() {
   if (app.isPackaged) {
-    return path.join(path.dirname(process.execPath), 'extreme_data');
+    return path.join(path.dirname(process.execPath), 'user_data');
   }
-  return path.join(app.getAppPath(), 'extreme_data');
+  return path.join(app.getAppPath(), 'user_data');
 }
 
 function setupPortableMode() {
@@ -182,13 +178,6 @@ app.whenReady().then(async () => {
   config = new ConfigManager(userDataDir);
   logger = new Logger(userDataDir, config);
   rootDir = resolveRootDir();
-
-  AV_DIR    = path.join(config.dir, 'antivirus');
-  CLAM_DIR  = path.join(AV_DIR, 'clamav');
-  LOKI_DIR  = path.join(AV_DIR, 'loki');
-  WATCH_CFG = path.join(AV_DIR, 'watch.json');
-  fs.mkdirSync(CLAM_DIR, { recursive: true });
-  fs.mkdirSync(LOKI_DIR, { recursive: true });
 
   tweakRunner = new TweakRunner({ rootDir, config, logger });
   startupManager = new StartupManager({ rootDir, config, logger });
@@ -731,23 +720,114 @@ async function cursorUninstallAll(names, defaults) {
 }
 
 function registerIpc() {
+  // ════════════════════════════════════════════════════════════════════
+  // SECURITY HELPERS (v1.3.0) — path traversal / SSRF / injection protection
+  // ════════════════════════════════════════════════════════════════════
+  const TWEAKS_ROOT = path.join(rootDir, 'tweaks');
+
+  function safePath(relOrAbs, baseDir) {
+    if (!relOrAbs || typeof relOrAbs !== 'string') return null;
+    const abs = path.resolve(baseDir, relOrAbs);
+    const rel = path.relative(baseDir, abs);
+    if (rel.startsWith('..') || path.isAbsolute(rel)) return null;
+    return abs;
+  }
+  function safeTweakPath(relPath) { return safePath(relPath, TWEAKS_ROOT); }
+  function safeDataPath(relPath)  { return safePath(relPath, PORTABLE_DATA_DIR); }
+
+  /** v1.3.0: readJson / scanDir могут читать из нескольких разрешённых корней:
+   *  - tweaks/            (твики и JSON-каталоги)
+   *  - src/renderer/tabs/ (встроенные данные — power-table, services-table)
+   *  - assets/            (темы, иконки)
+   *  - user_data/      (пользовательские данные — services_status и т.д.)
+   *  Принимает путь относительно rootDir (например 'tweaks/jsons/drivers_tabs.json').
+   */
+  function safeReadPath(relPath) {
+    if (!relPath || typeof relPath !== 'string') return null;
+    // Если путь абсолютный — отвергаем
+    if (path.isAbsolute(relPath)) return null;
+    // Резолвим относительно rootDir
+    const abs = path.resolve(rootDir, relPath);
+    const rel = path.relative(rootDir, abs);
+    if (rel.startsWith('..') || path.isAbsolute(rel)) return null;
+    // Нормализуем для проверки (lowercase, forward slashes)
+    const norm = rel.replace(/\\/g, '/').toLowerCase();
+    const allowedRoots = [
+      'tweaks/',
+      'src/renderer/tabs/',
+      'src/styles/',
+      'assets/',
+      'python_utils/',
+    ];
+    // user_data — отдельный корень (portable dir, может быть вне rootDir)
+    const absData = path.resolve(PORTABLE_DATA_DIR, relPath);
+    const relData = path.relative(PORTABLE_DATA_DIR, absData);
+    const isInsideData = !relData.startsWith('..') && !path.isAbsolute(relData);
+    const isInsideAllowed = allowedRoots.some(r => norm === r.slice(0, -1) || norm.startsWith(r));
+    if (isInsideAllowed) return abs;
+    if (isInsideData) return absData;
+    return null;
+  }
+
+  function safeBasename(name) {
+    if (!name || typeof name !== 'string') return null;
+    if (name.includes('/') || name.includes('\\')) return null;
+    if (name === '.' || name === '..') return null;
+    if (/[<>:"|?*\x00-\x1f]/.test(name)) return null;
+    return name;
+  }
+
+  function safeHttpUrl(url) {
+    if (!url || typeof url !== 'string') return null;
+    try {
+      const u = new URL(url);
+      if (u.protocol !== 'https:' && u.protocol !== 'http:') return null;
+      const host = u.hostname.toLowerCase();
+      if (host === 'localhost' || host === '127.0.0.1' || host === '::1' || host === '0.0.0.0') return null;
+      if (host.startsWith('169.254.') || host.startsWith('10.') || host.startsWith('192.168.')) return null;
+      if (host.startsWith('172.') && /^172\.(1[6-9]|2\d|3[01])\./.test(host)) return null;
+      return u.href;
+    } catch { return null; }
+  }
+
+  function safeBackupName(name) {
+    if (!name || typeof name !== 'string') return null;
+    if (name.includes('/') || name.includes('\\') || name.includes('..')) return null;
+    if (/[<>:"|?*\x00-\x1f]/.test(name)) return null;
+    return name;
+  }
+
+  function safeIpv4(ip) {
+    if (!ip || typeof ip !== 'string') return null;
+    const m = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(ip);
+    if (!m) return null;
+    if (m.slice(1, 5).some(oct => +oct > 255)) return null;
+    return ip;
+  }
+
+  function safeEnum(value, allowed) {
+    if (!value || typeof value !== 'string') return null;
+    return allowed.includes(value) ? value : null;
+  }
+
+  // ════════════════════════════════════════════════════════════════════
+
   ipcMain.handle('config:get',    (_e, key, fallback) => config.get(key, fallback));
   ipcMain.handle('config:set',    (_e, key, value)    => { config.set(key, value); });
   ipcMain.handle('config:getAll', ()                  => config.getAll());
   ipcMain.handle('config:reset',  ()                  => { config.reset(); });
 
-  ipcMain.handle('logger:info',  (_e, msg) => logger.info(msg));
-  ipcMain.handle('logger:warn',  (_e, msg) => logger.warn(msg));
-  ipcMain.handle('logger:error', (_e, msg) => logger.error(msg));
+  ipcMain.handle('logger:info',  (_e, msg) => logger.info(typeof msg === 'string' ? msg.slice(0, 4000) : String(msg)));
+  ipcMain.handle('logger:warn',  (_e, msg) => logger.warn(typeof msg === 'string' ? msg.slice(0, 4000) : String(msg)));
+  ipcMain.handle('logger:error', (_e, msg) => logger.error(typeof msg === 'string' ? msg.slice(0, 4000) : String(msg)));
   ipcMain.handle('logger:setEnabled', (_e, v) => { logger.setEnabled(!!v); logger.info(`logs_enabled → ${!!v}`); return true; });
 
   ipcMain.handle('tabs:data', () => loadTabsData(rootDir));
 
   ipcMain.handle('tabs:readJson', (_e, relPath) => {
     try {
-      if (!relPath || typeof relPath !== 'string') return { ok: false, error: 'Пустой путь', data: null };
-      const abs = path.resolve(rootDir, relPath); const rel = path.relative(rootDir, abs);
-      if (rel.startsWith('..') || path.isAbsolute(rel)) return { ok: false, error: 'Недопустимый путь', data: null };
+      const abs = safeReadPath(relPath);
+      if (!abs) return { ok: false, error: 'Недопустимый путь: ' + relPath, data: null };
       if (!fs.existsSync(abs)) return { ok: false, error: 'Файл не найден: ' + relPath, data: null };
       const raw = fs.readFileSync(abs, 'utf8'); const data = JSON.parse(raw);
       return { ok: true, data, error: null };
@@ -756,9 +836,8 @@ function registerIpc() {
 
   ipcMain.handle('tabs:scanDir', (_e, relPath) => {
     try {
-      if (!relPath || typeof relPath !== 'string') return { ok: false, error: 'Пустой путь', data: null };
-      const abs = path.resolve(rootDir, relPath); const rel = path.relative(rootDir, abs);
-      if (rel.startsWith('..') || path.isAbsolute(rel)) return { ok: false, error: 'Недопустимый путь', data: null };
+      const abs = safeReadPath(relPath);
+      if (!abs) return { ok: false, error: 'Недопустимый путь: ' + relPath, data: null };
       if (!fs.existsSync(abs) || !fs.statSync(abs).isDirectory()) return { ok: false, error: 'Папка не найдена: ' + relPath, data: null };
       const data = {};
       for (const entry of fs.readdirSync(abs, { withFileTypes: true })) {
@@ -796,15 +875,26 @@ function registerIpc() {
   });
 
   ipcMain.handle('buildTabs:run', async (event, options = {}) => {
-    const sender = event.sender; const scriptPath = path.join(rootDir, 'build_tabs.py');
-    if (!fs.existsSync(scriptPath)) return { ok: false, error: 'build_tabs.py не найден в корне проекта' };
+    const sender = event.sender;
+    const candidates = [
+      path.join(rootDir, 'python_utils', 'build_tabs.py'),
+      path.join(rootDir, 'build_tabs.py'),
+    ];
+    const scriptPath = candidates.find(p => fs.existsSync(p));
+    if (!scriptPath) return { ok: false, error: 'build_tabs.py не найден (python_utils/ или корень)' };
     const pythonCandidates = ['python', 'python3', 'py'];
     let pythonExe = null;
     for (const cand of pythonCandidates) {
       try { const r = spawnSync(cand, ['--version'], { windowsHide: true }); if (r.status === 0) { pythonExe = cand; break; } } catch {}
     }
     if (!pythonExe) return { ok: false, error: 'Python не найден в PATH' };
-    const args = [scriptPath]; if (options.only) args.push('--only', options.only); if (options.dry) args.push('--dry');
+    const args = [scriptPath];
+    if (options && typeof options === 'object') {
+      if (options.only && typeof options.only === 'string' && /^[a-z0-9_-]+$/i.test(options.only)) {
+        args.push('--only', options.only);
+      }
+      if (options.dry) args.push('--dry');
+    }
     return await new Promise((resolve) => {
       let stdout = ''; let stderr = '';
       const child = spawn(pythonExe, args, { windowsHide: true, cwd: rootDir, env: { ...process.env, PYTHONIOENCODING: 'utf-8' } });
@@ -927,6 +1017,7 @@ function registerIpc() {
   });
 
   ipcMain.handle('glazewm:restore', (_e, name) => {
+    if (!safeBackupName(name)) return { ok: false, error: 'Недопустимое имя бэкапа' };
     try {
       if (!name) return { ok: false, error: 'empty name' };
       const src = path.join(BACKUP_GLAZEWM, name);
@@ -1003,6 +1094,15 @@ function registerIpc() {
   });
 
   ipcMain.handle('yasb:restore', (_e, payload) => {
+    // payload может быть именем бэкапа или объектом {config, styles}
+    if (typeof payload === 'string') {
+      if (!safeBackupName(payload)) return { ok: false, error: 'Недопустимое имя бэкапа' };
+    } else if (payload && typeof payload === 'object') {
+      if (payload.config && !safeBackupName(payload.config)) return { ok: false, error: 'Недопустимое имя config-бэкапа' };
+      if (payload.styles && !safeBackupName(payload.styles)) return { ok: false, error: 'Недопустимое имя styles-бэкапа' };
+    } else {
+      return { ok: false, error: 'Недопустимый payload' };
+    }
     try {
       // payload: имя файла config_*.yaml  ИЛИ  { yamlName, cssName }
       let yamlName = null, cssName = null;
@@ -1031,7 +1131,7 @@ function registerIpc() {
     }
   });
 
-  /* ---------- extreme_data ---------- */
+  /* ---------- user_data ---------- */
   ipcMain.handle('extreme-data:open', () => {
     try {
       ensureBackupDirs();
@@ -1053,7 +1153,9 @@ function registerIpc() {
     'build_drivers_json.py',
     'build_removal_json.py',
     'build_all_tabs.py',
-    'audit_tweaks.py'
+    'audit_tweaks.py',
+    'rename_tweak_files.py',
+    'translate_tweak_filenames.py'
   ];
 
   ipcMain.handle('buildTools:list', () => {
@@ -1075,24 +1177,41 @@ function registerIpc() {
         desc: 'removal_tabs.json — батники удаления (Defender, Edge, OneDrive, Office, UWP, …)' },
       { id: 'audit_tweaks',    name: 'audit_tweaks.py',          icon: '🔍',
         desc: 'Проверка целостности: все ли файлы из JSON на диске, нет ли «сирот»',
-        audit: true }
+        audit: true },
+      { id: 'rename_files',  name: 'rename_tweak_files.py',    icon: '✏️',
+        desc: 'Переименование 293 «плохих» имён файлов в tweaks/ + обновление JSON-каталогов + descriptions.txt. Карта в rename_map.py (340 записей).' },
+      { id: 'translate',     name: 'translate_tweak_filenames.py', icon: '🌐',
+        desc: 'Перевод имён файлов/папок в tweaks/ между RU и EN. Встроенный словарь 200+ терминов. Опции: --to en / --to ru.' }
     ];
     return meta.map(s => {
-      const p = path.join(rootDir, s.name);
-      return { ...s, exists: fs.existsSync(p) };
+      // v1.3.0: скрипты лежат в python_utils/, но поддерживаем и корень
+      const candidates = [
+        path.join(rootDir, 'python_utils', s.name),
+        path.join(rootDir, s.name),
+      ];
+      const p = candidates.find(p => fs.existsSync(p));
+      return { ...s, exists: !!p, path: p || candidates[0] };
     });
   });
 
   ipcMain.handle('buildTools:run', async (event, scriptName, options = {}) => {
+    if (!scriptName || typeof scriptName !== 'string' || !/^[a-z0-9_\-]+\.py$/i.test(scriptName)) {
+      return { ok: false, error: 'Недопустимое имя скрипта', stdout: '', stderr: '' };
+    }
     const sender = event.sender;
 
     if (!ALLOWED_BUILD_SCRIPTS.includes(scriptName)) {
       return { ok: false, error: `Скрипт не разрешён: ${scriptName}` };
     }
 
-    const scriptPath = path.join(rootDir, scriptName);
-    if (!fs.existsSync(scriptPath)) {
-      return { ok: false, error: `Скрипт не найден: ${scriptName}` };
+    // v1.3.0: скрипты лежат в python_utils/, но поддерживаем и корень
+    const scriptCandidates = [
+      path.join(rootDir, 'python_utils', scriptName),
+      path.join(rootDir, scriptName),
+    ];
+    const scriptPath = scriptCandidates.find(p => fs.existsSync(p));
+    if (!scriptPath) {
+      return { ok: false, error: `Скрипт не найден: ${scriptName} (искали в python_utils/ и корне)` };
     }
 
     let pythonExe = null;
@@ -1106,6 +1225,12 @@ function registerIpc() {
 
     const args = [scriptPath];
     if (options.dry) args.push('--dry');
+    if (options.to && typeof options.to === 'string' && /^[a-z]{2}$/i.test(options.to)) {
+      args.push('--to', options.to);
+    }
+    if (options.engine && typeof options.engine === 'string' && /^(builtin|api)$/i.test(options.engine)) {
+      args.push('--engine', options.engine);
+    }
     if (Array.isArray(options.only)) {
       for (const o of options.only) args.push('--only', String(o));
     } else if (options.only) {
@@ -1213,6 +1338,9 @@ function registerIpc() {
   ipcMain.handle('cursors:openFolder',   ()                   => shell.openPath(CURSORS_DIR));
 
   ipcMain.handle('security:audit', async (event, kind) => {
+    const safeKind = safeEnum(kind, ['security', 'privacy', 'comfort']);
+    if (!safeKind) return { ok: false, error: 'Недопустимый тип аудита' };
+    kind = safeKind;
     const sender = event.sender;
     const FILES = { security: 'security-report.ps1', privacy: 'privacy-report.ps1', comfort: 'comfort-report.ps1' };
     const fileName = FILES[kind]; if (!fileName) return { ok: false, error: 'Неизвестный тип аудита: ' + kind };
@@ -1439,6 +1567,11 @@ $result | ConvertTo-Json -Compress -Depth 4
 
   const ipApiCache = new Map();
   ipcMain.handle('netmon:resolveHost', async (_e, ip, mode) => {
+    const safeIp = safeIpv4(ip);
+    if (!safeIp) return { ok: false, error: 'Недопустимый IP-адрес' };
+    const safeMode = safeEnum(mode, ['ptr', 'geo', 'ptr_geo', 'ptr_geo_auto']);
+    ip = safeIp;
+    mode = safeMode || 'ptr_geo_auto';
     if (mode === 'none') return null;
     const cacheKey = `${ip}_${mode}`;
     if (ipApiCache.has(cacheKey)) return ipApiCache.get(cacheKey);
@@ -1506,11 +1639,29 @@ $result | ConvertTo-Json -Compress -Depth 4
   ipcMain.handle('startup:delete', async (_e, id) => { try { return await startupManager.delete(id); } catch (e) { return { ok: false, error: e.message }; } });
 
   ipcMain.handle('shell:openExternal', (_e, url) => { try { const u = new URL(url); if (u.protocol !== 'https:' && u.protocol !== 'http:') return false; shell.openExternal(url); return true; } catch { return false; } });
-  ipcMain.handle('shell:openPath', (_e, p) => shell.openPath(p));
+  ipcMain.handle('shell:openPath', (_e, p) => {
+    if (!p || typeof p !== 'string') return '';
+    // Разрешаем только: tweaks/, user_data/, user home, или пути выбранные через dialog
+    const allowedRoots = [TWEAKS_ROOT, PORTABLE_DATA_DIR, os.homedir(), path.join(os.homedir(), '.glzr'), path.join(os.homedir(), '.config')];
+    const resolved = path.resolve(p);
+    const isAllowed = allowedRoots.some(r => resolved.toLowerCase().startsWith(r.toLowerCase()));
+    if (!isAllowed) {
+      logger.warn(`[shell:openPath] denied: ${p}`);
+      return '';
+    }
+    return shell.openPath(resolved);
+  });
 
   ipcMain.handle('shell:deleteFile', (_e, p) => {
     try {
-      if (fs.existsSync(p)) fs.unlinkSync(p);
+      if (!p || typeof p !== 'string') return false;
+      // Только внутри user_data/ (например, для очистки логов)
+      const resolved = path.resolve(p);
+      if (!resolved.toLowerCase().startsWith(PORTABLE_DATA_DIR.toLowerCase())) {
+        logger.warn(`[shell:deleteFile] denied: ${p}`);
+        return false;
+      }
+      if (fs.existsSync(resolved)) fs.unlinkSync(resolved);
       return true;
     } catch { return false; }
   });
@@ -1581,12 +1732,14 @@ $result | ConvertTo-Json -Compress -Depth 4
   });
   ipcMain.handle('wallpapers:addFromUrl', async (_e, url, nameHint) => {
     try {
+      const safeUrl = safeHttpUrl(url);
+      if (!safeUrl) return null;
       const dir = ensureWallpapersDir();
-      const guessedExt = (() => { try { const u = new URL(url); const m = /\.(png|jpe?g|bmp|webp|gif)$/i.exec(u.pathname); return m ? m[0] : '.jpg'; } catch { return '.jpg'; } })();
+      const guessedExt = (() => { try { const u = new URL(safeUrl); const m = /\.(png|jpe?g|bmp|webp|gif)$/i.exec(u.pathname); return m ? m[0] : '.jpg'; } catch { return '.jpg'; } })();
       const safe = String(nameHint || 'wallpaper').replace(/[^a-zA-Z0-9_.-]/g, '_').slice(0, 60); const stem = safe.replace(/\.[^.]+$/, '');
       let dest = path.join(dir, stem + guessedExt); let i = 1;
       while (fs.existsSync(dest)) dest = path.join(dir, `${stem}_${i++}${guessedExt}`);
-      await downloadToFile(url, dest); return dest;
+      await downloadToFile(safeUrl, dest); return dest;
     } catch { return null; }
   });
   ipcMain.handle('wallpapers:remove', async (_e, fullPath) => {

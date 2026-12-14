@@ -48,7 +48,10 @@ from pathlib import Path
 # ------------------------------------------------------------------
 # Конфиг
 # ------------------------------------------------------------------
-TWEAKS_DIR = Path(__file__).parent / "tweaks"
+ROOT = Path(__file__).resolve().parent.parent
+TWEAKS_DIR = ROOT / "tweaks"
+JSONS_DIR = ROOT / "tweaks" / "jsons"
+JSONS_DIR.mkdir(parents=True, exist_ok=True)
 
 # Секции: (имя_папки, слаг_для_имени_json)
 SECTIONS = [
@@ -296,7 +299,7 @@ def main() -> int:
 
             build_slug = slugify(build_dir.name)
             out_name = f"{build_slug}_{section_slug}_tabs.json"
-            out_path = TWEAKS_DIR / out_name
+            out_path = JSONS_DIR / out_name
 
             write_json(out_path, data, args.dry, kind)
             total += 1

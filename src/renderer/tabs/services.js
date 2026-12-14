@@ -23,7 +23,7 @@ async function loadServicesStatus() {
     const runRes = await window.api.tweaks.run('tweaks/Службы/Get_Services_Status.bat', { wait: true });
     console.log('[services] bat result:', runRes);
 
-    const res = await window.api.tabs.readJson('extreme_data/services_status.json');
+    const res = await window.api.tabs.readJson('user_data/services_status.json');
     console.log('[services] readJson result:', res);
 
     if (res && res.ok && res.data) {

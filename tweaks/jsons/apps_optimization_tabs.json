@@ -102,7 +102,7 @@
               "HIT REG.bat",
               "NDIS (PortAuth и отправка 0).bat",
               "NDIS (PortAuth и отправка).bat",
-              "THE_IMPACT_REG.bat",
+              "Улучшение регистрации попаданий Fortnite.bat",
               "настройка пинга.bat",
               "Нижняя задержка.bat",
               "Отключить интернет-дополнения.bat",
@@ -204,10 +204,10 @@
             "baseDir": "tweaks/Оптимизация/Apps/Игры/GTA/Твики",
             "files": [
               ".reg.bat",
-              "3.bat",
-              "4.bat",
-              "5.bat",
-              "6.bat"
+              "Оптимизация графики GTA.bat",
+              "Настройка приоритета CPU для GTA.bat",
+              "Сетевые твики GTA.bat",
+              "Твики реестра GTA.bat"
             ],
             "cancels": [],
             "cancelDir": null,

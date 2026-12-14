@@ -1,443 +1,497 @@
-<h1 align="center">
-  <img src="assets/icon.png" alt="Anton Vampire" width="130" /><br/>
-  Anton Vampire
-</h1>
-
-  <p align="center">
-  <b>Windows-оптимизатор на Electron</b><br/>
+<p align="center">
+  <img src="assets/icon.png" alt="Anton Vampire" width="130" />
 </p>
 
-<table>
-<tr>
-<td align="center" width="50%">
+<h1 align="center">🧛 Anton Vampire</h1>
 
-### 📥 Setup
-Установщик NSIS, ярлык в меню Пуск, автозапуск от админа.
+<p align="center">
+  <strong>Windows-твикер нового поколения. 1200+ твиков, 13 вкладок, 100+ тем, 8 стилей UI.</strong><br/>
+  <em>Полностью переписанный наследник All Tweaker. Автор: ZikaSVG.</em>
+</p>
 
-[**Скачать Setup .exe →**](https://github.com/ZikaSVG/Anton-Vampire/releases/download/v1.2.2/Anton.Vampire.Setup.1.2.2.exe)
+<p align="center">
+  <a href="https://github.com/ZikaSVG/Anton-Vampire/releases/tag/v1.3.0"><img alt="Version" src="https://img.shields.io/badge/version-1.3.0-brightgreen.svg?style=flat-square" /></a>
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-GPL--3.0-blue.svg?style=flat-square" /></a>
+  <a href="https://www.electronjs.org/"><img alt="Electron" src="https://img.shields.io/badge/Electron-44-47848F.svg?style=flat-square" /></a>
+  <a href="https://nodejs.org/"><img alt="Node.js" src="https://img.shields.io/badge/Node.js-ESM-339933.svg?style=flat-square" /></a>
+  <a href="https://t.me/all_tweaker"><img alt="Telegram" src="https://img.shields.io/badge/Telegram-@all__tweaker-26A5E4.svg?style=flat-square" /></a>
+  <img alt="Platform" src="https://img.shields.io/badge/platform-Windows%2010%2F11-lightgrey.svg?style=flat-square" />
+  <img alt="Tweaks" src="https://img.shields.io/badge/tweaks-1200%2B-ff69b4.svg?style=flat-square" />
+</p>
 
-</td>
-<td align="center" width="50%">
+---
 
-### 📦 Portable
-Архив `.rar`, без установки, всё в `extreme_data/`.
+## 📥 Скачать v1.3.0
 
-[**Скачать Portable .rar →**](https://github.com/ZikaSVG/Anton-Vampire/releases/download/v1.2.2/Anton.Vampire.Portable.rar)
+| Тип | Файл | Размер | Ссылка |
+|-----|------|--------|--------|
+| 🟢 **Setup** | `Anton.Vampire.Setup.1.3.0.exe` | NSIS-инсталлер | [Скачать](https://github.com/ZikaSVG/Anton-Vampire/releases/download/v1.3.0/Anton.Vampire.Setup.1.3.0.exe) |
+| 🟣 **Portable** | `Anton.Vampire.Portable.rar` | Распаковать и запустить | [Скачать](https://github.com/ZikaSVG/Anton-Vampire/releases/download/v1.3.0/Anton.Vampire.Portable.rar) |
 
-</td>
-</tr>
-</table>
+> 📌 Все сборки требуют **запуск от имени администратора** — без прав твикер не сможет менять реестр, службы и системные настройки.
 
 ---
 
 ## 🩸 Что это
 
-**Anton Vampire** — полностью переписанный Windows-оптимизатор.
-Наследник [All Tweaker](https://github.com/scode18/All-Tweaker) (Python / tkinter),
-переехавший на **Electron 44 + Material You + Cyberpunk Style**.
+**Anton Vampire** — это десктопный твикер для Windows 10/11, написанный на Electron 44 и ванильном JavaScript (ES-модули). Это не «очередная кнопка `Optimize`», а полноценный командный центр: 13 тематических вкладок, 1200+ твиков из 11 известных OS-сборок, 8 стилей интерфейса, 100+ тем, встроенный аудитор безопасности, менеджер служб, сетевой монитор и даже редактор конфигов GlazeWM/YASB.
 
-<p align="center">
-  <a href="web/screenshot.jpg">
-    <img src="web/screenshot.jpg" alt="Anton Vampire v1.2.2 — главный экран" width="90%" style="border-radius: 8px;" />
-  </a>
-</p>
-
-Внутри — **1200+ твиков**, сгруппированных по 13 вкладкам, **100+ тем**
-(включая игровые, Catppuccin, Nord, Cyberpunk),
-аудит безопасности, управление автозагрузкой, службами, курсорами, обои
-и портативный режим.
-
-> ⚠️ Требуются **права администратора**. Приложение проверяет `fltmc` при старте
-> и предлагает перезапуск через UAC.
+Это полностью переписанный наследник **All Tweaker** (Python + tkinter). Старый проект работал, но упирался в ограничения tkinter и Python-дистрибутива — тормозил, плохо рендерил темы, не давал нормального UX. Anton Vampire перерос его по всем фронтам: от рендеринга на Chromium до системы валидации путей, защищающей пользователя от случайной поломки системы. В v1.3.0 лицензия сменена с CC BY-NC-SA 4.0 на **GPL-3.0** — теперь твикер можно использовать в коммерческих целях, модифицировать и распространять, но с обязательной публикацией исходников и сохранением авторства.
 
 ---
 
-## ✨ Новое в 1.2.2
+## ✨ Что нового в 1.3.0
 
-### 🎨 Визуальные изменения
-*   **Обои (1.2.2):**
-    *   *Главный экран:* Обновлён на высококонтрастный арт в стиле "Winter Gothic" — аниме-вампирша с черными крыльями и цепями на фоне багровой луны и готического замка. Палитра смещена в холодные, серебристо-стальные тона с акцентами глубокого синего и ледяного голубого (в духе темы `winter_sorceress`).
-    *   *Раздел VampireOS:* Динамичный арт с летучими мышами и крупной надписью «VAMPIRE OS», выполненный в той же холодной, монохромной гамме.
-*   **Тема по умолчанию (1.2.2):** Возвращена классическая **`catppuccin_mocha`** (мягкий пастельный фиолетовый на тёмном фоне). Тема `vampire_os` осталась в списке доступных.
-*   **Новые темы (1.2.2):** Добавлена категория зимних/северных тем в стиле Nord и Catppuccin: `winter_sorceress`, `ice_witch`, `neon_dreams`, `gothic_castle`, `astral_moon`, `silent_hollow`.
+Эта версия — большой скачок, а не патч. Вот что важно:
 
-### 🚀 Новые твики и функции
-*   **Твики QQNWR (120+ скриптов):** Добавлена огромная база твиков для тонкой настройки системы, включая отключение телеметрии, оптимизацию памяти, BCD-твики и повышение FPS.
-*   **Твики для мыши (9 скриптов):** Добавлена категория «Мышка» (`mouse`) с оптимизацией опроса (до 8000 Гц), исправлением ускорения и настройкой отклика.
-*   **Вкладка «Кастомизация» — ViVeTool:** Добавлена поддержка управления скрытыми функциями Windows 11 (25H2 и 26H2) через утилиту ViVeTool прямо из интерфейса.
+- 🆓 **Лицензия → GPL-3.0.** Можно коммерческое использование, обязательны исходники и авторство.
+- 🔒 **Закрыто 10 классов уязвимостей** в IPC-каналах (path traversal, SSRF, command injection и др.).
+- 🐍 **`build_tabs.py` полностью переписан** — раньше был закомментирован, теперь рабочий и пишет в `tweaks/jsons/`.
+- 🗂 **Все JSON-каталоги переехали** из корня `tweaks/` в `tweaks/jsons/` (51 файл).
+- ✏️ **293 файла твиков переименованы** на понятный русский с расшифровкой аббревиатур.
+- 🌐 **Перевод имён файлов RU↔EN** через `python_utils/translate_tweak_filenames.py`.
+- 🧾 **340 записей в карте переименования** — `python_utils/rename_map.py`.
+- ⚙️ **5 новых npm-скриптов:** `build:tabs`, `rename:files`, `rename:dry`, `translate:en`, `translate:ru`, `translate:dry`, `audit`.
+- 🎨 **GlazeWM + YASB** — отдельная вкладка для редактирования конфигов тайлового WM и статус-бара.
+- 🦇 **VampireOS** — 14 категорий твиков и 8 планов электропитания.
+- ⚡ **ViVeTool 25H2/26H2** — 89 BAT-твиков для управления скрытыми функциями Windows 11.
 
----
-
-## ⚡ ViVeTool (25H2 / 26H2)
-В разделе **Кастомизация** появилась новая вкладка **«🚀 ViVeTool»**. Она позволяет включать скрытые функции Windows, которые ещё не активированы Microsoft.
-
-*   **Две версии:** Отдельные списки твиков для Windows 11 **25H2** (сборка 26200.9278+) и **26H2** (сборка 26300.8493+).
-*   **Управление:** Кнопки «Включить» (enable) и «Отменить» (disable) генерируют и запускают BAT-файлы с командами `/id:`.
-*   **Встроенная справка:** В интерфейсе расписано, что такое Controlled Feature Rollout и как работают команды `enable`, `disable`, `query`, `reset` и `fullreset`.
+Полный changelog — в [`CHANGELOG.md`](CHANGELOG.md).
 
 ---
 
-## 🧛 Планы электропитания VampireOS
+## ⚡ GPL-3.0
 
-В рамках установки VampireOS создаются **три фирменные схемы** (`Balanced Performance`, `Maximum Performance`, `Power Saving`) с безопасными твиками, плюс пять игровых (`NFS Racing`, `Shooter Low-Latency`, `Minimal Input Lag`, `Energetic Death`, `Power Killer`).
+Начиная с v1.3.0 Anton Vampire распространяется под **GNU General Public License v3.0**. Полный текст — в [`LICENSE`](LICENSE).
 
-> 🛡️ **Скрипт идемпотентен.** При повторном запуске старые копии схем удаляются и создаются заново — дубликатов не будет.
+**Что это значит на практике:**
 
-### 📋 Список схем
+| ✅ Можно | ❌ Нельзя |
+|---------|----------|
+| Использовать в коммерческих целях | Менять лицензию на проприетарную |
+| Модифицировать код | Убирать уведомление об авторстве |
+| Распространять (даже продавая) | Распространять бинарники без исходников |
+| Делать форк | Использовать商标 Anton Vampire без разрешения |
 
-| Название | База | GUID | Назначение |
-| :--- | :--- | :--- | :--- |
-| **Balanced Performance** | Сбалансированная | `90a358c8-3bbc-4fb3-8b4e-d7ab065d2614` | Повседневная работа |
-| **Maximum Performance** | Высокая производительность | `a1b2c3d4-e5f6-4789-a0ab-cdef12345678` | Игры, тяжёлое ПО |
-| **Power Saving** | Экономия энергии | `d8e76bb7-6943-4b7c-ab30-441296b72264` | Максимум автономности |
-| **NFS Racing** | Высокая производительность | `b2c3d4e5-f6a7-4890-b1c2-def345678901` | Гонки, стабильный фреймтайм |
-| **Shooter Low-Latency** | Высокая производительность | `c3d4e5f6-a7b8-4901-c2d3-ef4567890123` | Шутеры |
-| **Minimal Input Lag** | Высокая производительность | `d4e5f6a7-b8c9-4012-d3e4-f56789012345` | Киберспорт |
-| **Energetic Death** | Высокая производительность | `7f8e9d0c-1b2a-4c3d-9e8f-a0b1c2d3e4f5` | Экстрим / бенчмарки |
-| **Power Killer** | Высокая производительность | `8f0a1b2c-3d4e-5f60-a1b2-c3d4e5f60718` | Абсолютный максимум |
-
-После завершения `Add_Blood_Energy.bat` активной становится **Balanced Performance**.
+> Раньше (до v1.3.0) проект был под CC BY-NC-SA 4.0 — некоммерческая лицензия. Переход на GPL-3.0 снимает это ограничение.
 
 ---
 
-## ⚡ Техническая документация `powercfg`
+## 🔒 Безопасность v1.3.0
 
-### 1. Архитектура скрипта
+В этом релизе мы прошлись по всему IPC-слою и закрыли 10 классов уязвимостей. Каждая дыра — это потенциальная возможность для вредоносного твика или скомпрометированной веб-страницы (через `webview`) навредить системе. Теперь всё валидируется.
 
-Скрипт написан на Batch и использует `powercfg.exe`. Каждый блок, создающий план, следует шаблону:
+| # | Уязвимость | Где | Фикс |
+|---|-----------|-----|------|
+| 1 | Path traversal | `tabs:readJson`, `tabs:scanDir`, `tweaks:run`, `tweaks:runCommand` | `safePath()` — резолвит относительно `tweaks/`, режет `..` и абсолютные пути |
+| 2 | SSRF | `wallpapers:addFromUrl` | `safeHttpUrl()` — только http/https, запрет localhost, 127.0.0.1, link-local (169.254.*), private (10.*, 192.168.*, 172.16-31.*) |
+| 3 | Произвольное удаление файлов | `shell:deleteFile` | Только внутри `user_data/` |
+| 4 | Произвольное открытие путей | `shell:openPath` | Только `tweaks/`, `user_data/`, user home, `~/.glzr/`, `~/.config/` |
+| 5 | Path traversal в бэкапах | `glazewm:restore`, `yasb:restore` | `safeBackupName()` — валидация имени бэкапа |
+| 6 | Command injection | `buildTabs:run` через `options.only` | Только `[a-z0-9_-]+` |
+| 7 | Command injection | `buildTools:run` через `scriptName` | Только `[a-z0-9_-]+\.py` |
+| 8 | Невалидированный IP | `netmon:resolveHost` | `safeIpv4()` — проверка формата и октетов 0–255 |
+| 9 | Невалидированный enum | `security:audit` | Только `security/privacy/comfort` |
+| 10 | Logger переполнение | `logger:info/warn/error` | Обрезка сообщений до 4000 символов |
 
-1. **Проверка существования:** `powercfg /list | findstr /i "%GUID%" >nul` — предотвращает дубликаты.
-2. **Создание:** `powercfg /duplicatescheme <базовый_GUID> %GUID%` — клонирует стандартный план.
-3. **Переименование:** `powercfg /changename %GUID% "Имя" "Описание"`.
-4. **Настройка:** `powercfg /setacvalueindex` (AC) и `/setdcvalueindex` (DC).
-
-Подавление `>nul` убирает техвывод, `2>&1` — страховка от неподдерживаемых параметров (виртуалки, старое железо).
-
-### 2. Ключевые GUID
-
-#### Группы настроек (Subgroup GUIDs)
-
-| GUID | Псевдоним | Назначение |
-|---|---|---|
-| `54533251-82be-4824-96c1-47b60b740d00` | `SUB_PROCESSOR` | Питание процессора |
-| `7516b95f-f776-4464-8c53-06167f40cc99` | `SUB_VIDEO` | Питание дисплея |
-| `0012ee47-9041-4b5d-9b77-535fba8b1442` | `SUB_DISK` | Питание дисков |
-| `2a737441-1930-4402-8d77-b2bebba308a3` | `SUB_USB` | Питание USB |
-
-#### Конкретные параметры (Setting GUIDs)
-
-| GUID | Псевдоним | Описание | Диапазон / значения |
-|---|---|---|---|
-| `893dee8e-2bef-41e0-89c6-b55d0929964c` | `PROCTHROTTLEMIN` | Минимальное состояние CPU (%) | 0–100 |
-| `bc5038f7-23e0-4960-96da-33abaf5935ec` | `PROCTHROTTLEMAX` | Максимальное состояние CPU (%) | 0–100 |
-| `3c0bc021-c8a8-4e07-a973-6b14cbcb2b7e` | `VIDEOIDLE` | Отключение дисплея (сек) | `900`=15м, `0`=никогда |
-| `5d76a2ca-e8c0-402f-a133-2158492d58ad` | `IDLEDISABLE` | Запрет простоя (C-states) | `0`=разрешён, `1`=запрещён |
-| `465e1f50-b610-473a-ab58-00d1077dc418` | `PERFBOOSTMODE` | Режим Turbo Boost | `0`=off, `1`=on, `2`=aggressive |
-| `40fbefc7-2e9d-4d25-a185-0cfd8574bac6` | `PERFBOOSTPOL` | Политика Turbo Boost | `0`=низкая, `1`=высокая |
-| `36687f9e-e3a5-4dbf-b1dc-15eb381c6863` | `PERFEPP` | Energy Performance Preference | `0`=performance, `100`=efficiency |
-| `be337238-0d82-4146-a960-4f3749d470c7` | `PERFDISTRIBUTETYPE` | Распределение по ядрам | `0`=auto, `1`=perf, `2`=aggressive |
-| `94d3a615-a899-4ac5-ae2b-e4d8f634367f` | `SYSCOOLPOL` | Политика охлаждения | `0`=passive, `1`=active |
-| `0cc5b647-c1df-4637-891a-dec35c318583` | `CPMINCORES` | Мин. непаркованных ядер (%) | 0–100 |
-| `ea062031-0e34-4ff1-9b6d-eb1059334028` | `CPMAXCORES` | Макс. паркованных ядер (%) | 0–100 |
-| `6738e2c4-e8a5-4a42-b16a-e040e769756e` | `DISKIDLE` | Отключение диска (сек) | `0`=никогда |
-| `48e6b7a6-50f5-4782-a5d4-53bb8f07e226` | `USBSUSPEND` | Выборочная приостановка USB | `0`=off, `1`=on |
-
-### 3. Детальный разбор планов (на основе `Add_Blood_Energy.bat`)
-
-#### 3.1 Balanced Performance
-
-**База:** `381b4222-...` (Сбалансированный).
-
-| Параметр | AC | DC | Эффект |
-|---|---|---|---|
-| `VIDEOIDLE` | 900 (15 мин) | 300 (5 мин) | Экран гаснет реже от сети, быстрее от батареи. |
-
-**Итог:** стабильный план без агрессивных CPU-твиков.
-
-#### 3.2 Maximum Performance
-
-**База:** `8c5e7fda-...` (Высокая производительность).
-
-| Параметр | AC | DC | Эффект |
-|---|---|---|---|
-| `VIDEOIDLE` | 900 | 600 | 15/10 минут — компромисс для игр без розетки. |
-
-**Итог:** усиленная стандартная схема, безопасна.
-
-#### 3.3 Power Saving
-
-**База:** `a1841308-...` (Экономия энергии).
-
-| Параметр | AC | DC | Эффект |
-|---|---|---|---|
-| `VIDEOIDLE` | 300 | 120 | Агрессивное отключение экрана. |
-
-**Итог:** максимальная автономность.
-
-#### 3.4 NFS Racing
-
-**База:** Высокая производительность.
-
-| Параметр | AC | DC | Эффект |
-|---|---|---|---|
-| `PROCTHROTTLEMIN` | 100 | 100 | CPU не опускается ниже 100% |
-| `PROCTHROTTLEMAX` | 100 | 100 | Потолок снят |
-| `CPMINCORES` | 100 | 100 | Все ядра активны |
-| `VIDEOIDLE` | 900 | 600 | Экран не гаснет 15/10 мин |
-
-**Итог:** «зажимает» CPU в состояние максимальной готовности. Ровный фреймтайм, но выше нагрев.
-
-#### 3.5 Shooter Low-Latency
-
-Наследует **NFS Racing** и добавляет:
-
-| Параметр | AC | DC | Эффект |
-|---|---|---|---|
-| `PERFBOOSTMODE` | 2 | 2 | Агрессивный Turbo Boost |
-| `PERFBOOSTPOL` | 1 | 1 | Высокая политика буста |
-
-**Итог:** отзывчивее в пиковых нагрузках. Теоретически ниже задержка между действием и реакцией.
-
-#### 3.6 Minimal Input Lag
-
-Наследует **Shooter** и добавляет:
-
-| Параметр | AC | DC | Эффект |
-|---|---|---|---|
-| `IDLEDISABLE` | 1 | 1 | Запрет C-states — ядра всегда C0 |
-
-**Итог:** самый агрессивный профиль по отклику. Только для десктопов с хорошим охлаждением. На ноутбуках — быстрый разряд и нагрев.
-
-#### 3.7 Energetic Death
-
-Объединяет почти все агрессивные настройки:
-
-| Параметр | AC/DC | Значение |
-|---|---|---|
-| `PROCTHROTTLEMIN/MAX` | оба | 100/100 |
-| `CPMINCORES` | оба | 100 |
-| `IDLEDISABLE` | оба | 1 |
-| `PERFBOOSTMODE` | оба | 2 |
-| `PERFBOOSTPOL` | оба | 0 |
-| `PERFEPP` | оба | 0 |
-| `PERFDISTRIBUTETYPE` | оба | 2 |
-| `SYSCOOLPOL` | оба | 1 (Active) |
-| `VIDEOIDLE` | оба | 0 |
-| `DISKIDLE` | оба | 0 |
-| `USBSUSPEND` | оба | 0 |
-
-**Итог:** максимум возможного. Энергопотребление и тепло — максимальны.
-
-#### 3.8 Power Killer
-
-Наследует **Energetic Death** и добавляет:
-
-| Параметр | AC/DC | Значение |
-|---|---|---|
-| `CPMAXCORES` | оба | 100 |
-
-**Итог:** гарантирует, что ни одно ядро не припарковано. Разница с Energetic Death минимальна, заметна только на многоядерных CPU.
-
-### 4. Важные замечания
-
-1. **Скрытые параметры.** Многие GUID (`PERFEPP`, `IDLEDISABLE`, `PERFBOOSTMODE`) скрыты в GUI. `powercfg` меняет их напрямую.
-2. **Аппаратная зависимость.** Эффект `PERFEPP`, `PERFBOOSTMODE`, `PERFDISTRIBUTETYPE` зависит от архитектуры CPU (Intel Speed Shift, AMD CPPC) и прошивки.
-3. **Риски перегрева.** Планы `Minimal Input Lag`, `Energetic Death`, `Power Killer` отключают энергосбережение. На ноутбуках — троттлинг по температуре.
-4. **Автоматического применения нет.** Скрипт создаёт планы, но не активирует их.
-5. **Идемпотентность.** Повторный запуск не создаёт дубликатов, но и не обновляет уже существующие планы.
-
-### 5. Сводная таблица
-
-| План | База | Особенность | Рекомендация |
-|---|---|---|---|
-| Balanced Performance | Сбалансированный | Увеличенный тайм-аут дисплея | Офис, браузинг |
-| Maximum Performance | Высокая производительность | Усиленный стандарт | Игры, тяжёлое ПО |
-| Power Saving | Экономия энергии | Агрессивное отключение экрана | Автономность |
-| NFS Racing | Высокая производительность | 100% мин/макс CPU, все ядра | Гонки |
-| Shooter Low-Latency | Высокая производительность | Агрессивный Turbo Boost | Шутеры |
-| Minimal Input Lag | Высокая производительность | Запрет C-states | Киберспорт (десктоп) |
-| Energetic Death | Высокая производительность | EPP=0, активное охлаждение | Бенчмарки |
-| Power Killer | Высокая производительность | Запрет парковки ядер | Максимум многопотока |
-
-> 💡 **Совет.** На ноутбуке при работе от батареи переключитесь на `Power Saving` — `Energetic Death` и `Power Killer` приведут к быстрому разряду.
+> 🧠 Идея проста: твикер выполняет `.bat`-файлы от имени администратора. Любая невалидированная точка входа — это потенциальный RCE. Поэтому в v1.3.0 все входные данные проверяются на границе IPC, а не в логике.
 
 ---
 
-## ✨ Возможности
+## 🚀 Установка одной командой
 
-### 🎨 Интерфейс
-- **Material You (Material 3 Expressiv)** — скругления 16–32px, tonal-контейнеры, state layers
-- **Cyberpunk 2077** — неон, глитчи, жёлто-голубая палитра, моноширинные шрифты
-- **100+ тем** в 12 группах с превью
-- **8 CSS-стилей**: Material 3 · Pixel · Material You · Pretty Kitty · Cyberpunk 2077 · Mini Punk · Alt Punk · Material Mini
-- **6 шрифтовых слотов** (heading / body / mono × latin / cyr) + веса 100–900
-- **Splash-screen** с прогрессом
-- **Панель лога** с автопрокруткой и стримом
-- **Toast-уведомления**
-- **Звуки** на Web Audio API
-- **Эффект стекла**: `none` / `glass` / `aero` (Mica/Acrylic)
+Открой **cmd** (от имени администратора) и вставь:
 
-### 🛡️ 13 вкладок
-
-| # | Вкладка | Что делает |
-|---|---|---|
-| 1 | 🏠 **Главная** | Приветствие, polling CPU/GPU/RAM/диск |
-| 2 | 🛡️ **Безопасность** | 3 аудита (21+14+13), Firewall, NetMon, HTML-отчёты |
-| 3 | 🚀 **Автозагрузка** | Папки, реестр, задачи, службы + категоризация |
-| 4 | ⚡ **Оптимизация** | 8 источников + вендор-панель (вкл. QQNWR) |
-| 5 | 🧹 **Очистка** | 12 секций: шейдеры, логи, кэши, Temp |
-| 6 | ⚜️ **Исправления** | DISM, SFC, CHKDSK, сеть, устройства, игры |
-| 7 | 🎮 **Игровой режим** | Планы (14), Power Killer (6), службы (200+) |
-| 8 | 🧛 **Вампир** | VampireOS: 14 категорий (вкл. новые), Power Max / Power Save |
-| 9 | 🔋 **Электропитание** | Power Killer + таблица планов + 100+ источников + разбор powercfg |
-| 10 | ⚙️ **Службы** | Таблица: поиск, статусы, бэкап `.reg` |
-| 11 | 🎨 **Кастомизация** | Курсоры + 7 источников + **ViVeTool 25H2/26H2** + новые обои |
-| 12 | 📦 **Приложения** | Appx, Defender/Edge/OneDrive/WebView2 |
-| 13 | ⚙️ **Настройки** | 6 под-вкладок |
-
-### ⚙️ Механики
-- **7 режимов запуска твиков**: `default` · `no_launcher` · `launcher` · `powerrun` · `nsudolg` · `minsudo` · `cmd`
-- **Патчинг `.bat`**: вырезает `pause`/`timeout`/`choice`, превращает `start` → `start /b ""`
-- **Стрим вывода** UTF-8 → cp866 fallback
-- **Пары «твик ↔ отмена»** с кнопкой ↩ (включая ViVeTool)
-- **Portable mode**: всё в `extreme_data/`
-- **Безопасный бэкап служб**: `.reg` + fallback `Start=3`
-- **Проверка дубликатов** при импорте планов
-- **Отключение выделения чекбоксов** — защита от случайного запуска
-
----
-
-## 🧛 Вампир (VampireOS)
-
-Глобальная оптимизация Windows. **Изменения вносятся в реестр, службы и системные файлы. Часть изменений (Defender, OneDrive) необратима.**
-
-| Категория | Что делает |
-|---|---|
-| 📊 **Телеметрия** | Уровень = 0, отключение DiagTrack/WER/TIP, блокировка через IFEO |
-| 🔄 **Обновления** | Отключение wuauserv/UsoSvc/BITS/DoSvc, блокировка Edge |
-| 🧠 **Система и ядро** | Win32PrioritySeparation=38, Memory Compression off, MSI mode, BCD |
-| 🌐 **Сеть** | DefaultTTL=65, TCPNoDelay=1, Wi-Fi Sense off |
-| 🖥️ **Проводник** | Классическое контекстное меню, MenuShowDelay=0 |
-| 🖱️ **Мышь** | MouseSpeed=0, автозамена off (обновлено в 1.2.2) |
-| 🖨️ **Службы** | Spooler, Fax, DPS, WerSvc off |
-| 📜 **Журналы** | AutoBackupLogFiles off, очистка через `wevtutil` |
-| 🧹 **Прочее** | ReserveManager, Storage Sense, GameDVR, FSO off |
-| 📂 **Меню «Создать»** | .bat, .reg, .ps1, .vbs, подменю питания |
-| 🔔 **Уведомления и фон** | **11 новых твиков (1.2.1)**: отключение WpnService, SAC, Xbox Game Bar, фоновых UWP, телеметрии MSRT и др. |
-| ⚡ **Питание** | 8 схем VampireOS с разбором `powercfg` |
-
-> ⚠️ **Убить KCAS и Xeon** — только десктопы. **Режим Деда** — ноутбуки.
-
----
-
-## 🎮 Игровой режим 2.0
-
-### 📦 Готовые планы (14)
-
-| План | Описание |
-|---|---|
-| `Amit_v1_lowlatency` | Низкая задержка ввода |
-| `Amit_v2_extreme performance` | Максимум |
-| `Amit_v3_low latency` | Минимальная задержка |
-| `Atlas Power Plan` | От AtlasOS |
-| `Bitsum Highest Performance` | Максимальная частота |
-| `Calypto` | Баланс |
-| `GGOSv0_8_5_Idle_Enabled` | GGOS с idle |
-| `Light pow v` | Лёгкий |
-| `Muren_Idle_Enabled` | Muren с idle |
-| `Quaked Ultimate Performance Idle Off` | Максимум, idle off |
-| `Quaked Ultimate Performance` | Абсолютный максимум |
-| `Unixcorn_Idle_Enabled` | Unixcorn с idle |
-| `XOS imribiy` | От XOS |
-| `Zoyata_Low Latency` | Для шутеров |
-
-🛡️ **Защита от дубликатов** при импорте.
-💡 **Совет:** для ноутбуков — планы с `Idle_Enabled`.
-
-### 🔧 Power Killer — 6 функций
-
-| Функция | Что делает |
-|---|---|
-| 🕒 **Таймауты AC/DC** | Запрет сна монитора/диска/системы |
-| 🧠 **CPU Throttle off** | CPU всегда на максимуме |
-| ⚙️ **Power Throttling & Dynamic Tick** | Снижение DPC latency |
-| 🔌 **USB Power (LPM/D3Cold)** | USB-порты не «засыпают» |
-| 🎛️ **PCI D3Cold** | Запрет глубокого сна GPU/NVMe |
-| 📓 **Диагностические журналы** | SleepStudy, Kernel-Processor-Power off |
-
-### 🛡️ Оптимизация служб
-- **200+ служб** в `SAFE_SERVICES`
-- **Защищённые категории:** питание, ввод, сеть, темы, ядра
-- **Автобэкап** реестра в `.reg`
-- **Fallback** `Start=3` при отсутствии бэкапа
-
----
-
-## ⚙️ Службы (выделенная вкладка)
-
-- **Таблица**: имя, описание, статус, действия, теги сборок
-- **Поиск** по имени и описанию
-- **Массовое управление**
-- **Статусы** через `Get_Services_Status.bat`
-- **Кнопки** ▶ Вкл / ⏹ Выкл в каждой строке
-- **Бэкап** `Services_Backup.reg` + восстановление
-- **Теги сборок** (ReviOS, AtlasOS, XOS, VainOS)
-
----
-
-## 📥 Скачать
-
-<table>
-<tr>
-<td align="center" width="50%">
-
-### 📥 Setup
-Установщик NSIS, ярлык в меню Пуск, автозапуск от админа.
-
-[**Скачать Setup .exe →**](https://github.com/ZikaSVG/Anton-Vampire/releases/download/v1.2.2/Anton.Vampire.Setup.1.2.2.exe)
-
-</td>
-<td align="center" width="50%">
-
-### 📦 Portable
-Архив `.rar`, без установки, всё в `extreme_data/`.
-
-[**Скачать Portable .rar →**](https://github.com/ZikaSVG/Anton-Vampire/releases/download/v1.2.2/Anton.Vampire.Portable.rar)
-
-</td>
-</tr>
-</table>
-
-### Установка одной командой
-
-```cmd
-curl -g -k -L -# -o "%temp%\AntonVampire.Setup.exe" "https://github.com/ZikaSVG/Anton-Vampire/releases/download/v1.2.2/Anton.Vampire.Setup.1.2.2.exe" && start "" "%temp%\AntonVampire.Setup.exe"
+```bat
+curl -g -k -L -# -o "%temp%\AntonVampire.Setup.exe" "https://github.com/ZikaSVG/Anton-Vampire/releases/download/v1.3.0/Anton.Vampire.Setup.1.3.0.exe" && start "" "%temp%\AntonVampire.Setup.exe"
 ```
 
-### Из исходников
+Эта команда скачает NSIS-инсталлер во временную папку и сразу запустит его. Дальше — стандартный мастер установки.
+
+### 🧱 Из исходников
 
 ```bash
 git clone https://github.com/ZikaSVG/Anton-Vampire.git
 cd Anton-Vampire
 npm install
-npm start
-npm run build
+npm start          # запуск в dev-режиме
+npm run build      # собрать NSIS-инсталлер через electron-builder
 ```
+
+> Нужен Node.js 18+ и Python 3.10+ (для `python_utils/`).
 
 ---
 
-## 🧱 Стек
+## 🧛 Что внутри — 13 вкладок
 
-| Слой | Технологии |
-|---|---|
-| Runtime | Electron 44 · Node.js |
-| Renderer | Vanilla JS · HTML · CSS |
-| Стили | 8 CSS-файлов + CSS-переменные |
-| Темы | `renderer/themes.js` (100+ тем) |
-| Шрифты | локальные `.woff2` |
-| Сборка | `electron-builder` → NSIS |
-| Утилиты | PowerShell · `7za.exe` · `NSudoLG.exe` · `PowerRun.exe` · `MinSudo.exe` · `ViVeTool.exe` |
-| Данные | JSON · UTF-8 · `extreme_data/settings.json` |
+Каждая вкладка — это отдельный модуль в `src/renderer/tabs/`. Ленивая подгрузка (`lazy_tabs: true`), тяжёлые вкладки (Security, Services) грузятся по требованию.
+
+| # | Вкладка | Что делает | Файл |
+|---|---------|-----------|------|
+| 1 | 🏠 **Главная** | Polling CPU/GPU/RAM/диск в реальном времени, сводка по системе | `home.js` |
+| 2 | 🛡️ **Безопасность** | 3 аудита (21+14+13 проверок), Firewall, NetMon, HTML-отчёты | `security/` |
+| 3 | 🚀 **Автозагрузка** | Папки, реестр, задачи планировщика, службы | `startup.js` |
+| 4 | ⚡ **Оптимизация** | 8 источников тегов + вендор-панель + QQNWR (97 файлов!) | `optimization.js` |
+| 5 | 🧹 **Очистка** | 12 секций: temp, prefetch, WinSxS, кэши шейдеров (NVIDIA/AMD/Intel/DirectX), DNS, и т.д. | `cleaner/` |
+| 6 | ⚜️ **Исправления** | DISM, SFC, CHKDSK, сброс сети, ghost-устройства, фиксы для игр (Valorant, Fortnite, GTA) | `fixes/` |
+| 7 | 🎮 **Игровой режим** | 14 планов оптимизации, Power Killer (6 твиков), управление 200+ службами | `game-mode.js` |
+| 8 | 🧛 **Вампир (VampireOS)** | 14 категорий твиков, идемпотентный `VampireOS.bat` | `hard-optimization.js` |
+| 9 | 🔋 **Электропитание** | Power Killer + таблица планов + разбор `powercfg /q` | `power.js` |
+| 10 | ⚙️ **Службы** | Таблица, поиск, бэкап `.reg`, fallback `Start=3` | `services.js` |
+| 11 | 🎨 **Кастомизация** | Курсоры + 7 источников + ViVeTool 25H2/26H2 + GlazeWM/YASB | `customization.js`, `glazewm-yasb.js` |
+| 12 | 📦 **Приложения** | Appx-менеджер, удаление Defender/Edge/OneDrive/WebView2 | `app-uninstaller.js` |
+| 13 | ⚙️ **Настройки** | 6 под-вкладок: общее, шрифты, тема, поведение, логи, о программе | `settings.js`, `settings-tools.js` |
+
+---
+
+## 📦 Твики
+
+Всего **1200+ твиков** в каталоге `tweaks/`. Структура — 11 категорий верхнего уровня, внутри каждой — сборки от известных OS-проектов.
+
+### 📂 Категории
+
+| Категория | Что внутри |
+|-----------|-----------|
+| **Драйверы** | Драйвера, QQNWR (97 файлов!), мышь, GPU |
+| **Кастомизация** | OS-сборки + Windows 25H2/26H2 (ViVeTool) |
+| **Оптимизация** | AtlasOS, ReviOS, XOS, ImmortalOS, VainOS, SynergyOS, RapidOS, SystemX, MartyFiles |
+| **Приватность** | Telemetry, диагностические данные, реклама |
+| **Безопасность** | HardeningKitty (security-аудит) |
+| **Удобство** | HardeningKitty (comfort-тоглы) |
+| **Электропитание** | 8 схем VampireOS + 80 источников |
+| **Службы** | Менеджер служб, бэкапы `.reg` |
+| **Удаление** | Removal-твики (Edge, Defender, OneDrive, WebView2, и т.д.) |
+| **Главная** | Обновления, бэкап, активаторы |
+| **GameMode** | VampireOS + PowerKiller `.bat` |
+
+### 🗂 Источники (OS-сборки)
+
+Внутри `tweaks/Оптимизация/`, `tweaks/Кастомизация/`, `tweaks/Приватность/` лежат сборки от:
+
+- **AtlasOS** — известный gaming-форк Windows
+- **ReviOS** — приватность и производительность
+- **XOS** / **SOS** / **IMOS** — русскоязычные сборки
+- **ImmortalOS** — форк с фокусом на стабильность
+- **VainOS** — форк с фокусом на приватность
+- **SynergyOS** — гибридный форк
+- **RapidOS** — лёгкая сборка
+- **SystemX** — system-level твики
+- **MartyFiles** — коллекция твиков от Marty
+- **Igromanoff** — твикер от Igromanoff
+- **HardeningKitty** — security/comfort-аудит (97 проверок)
+- **QQNWR** — 97 файлов оптимизации сети и ввода
+- **Windows 25H2/26H2** — 89 ViVeTool-твиков
+
+### 📋 Каталоги
+
+- **51 JSON-файл** в `tweaks/jsons/` — каждый описывает вкладку (твики, теги, пути, иконки).
+- **`tweaks/tabs.json`** — главный каталог вкладок (генерируется `build_tabs.py`).
+- **`tweaks/descriptions.txt`** — 2649 строк с описанием каждого твика на русском.
+
+---
+
+## 🐍 Python-утилиты
+
+11 скриптов в `python_utils/`. Они НЕ нужны для запуска твикера — это инструменты разработки для сборки каталогов, переименования файлов и аудита метаданных.
+
+| Скрипт | Назначение | Что генерирует |
+|--------|-----------|---------------|
+| `audit_tweaks.py` | Проверка целостности метаданных | Отчёт в stdout |
+| `build_all_tabs.py` | Оркестратор всех генераторов | Запускает остальные `build_*.py` |
+| `build_apps_json.py` | Генератор apps-каталога | `tweaks/jsons/apps_optimization_tabs.json` |
+| `build_drivers_json.py` | Генератор drivers-каталога | `tweaks/jsons/drivers_tabs.json` |
+| `build_full_tabs.py` | Расширенный tabs.json | `tweaks/jsons/*_tabs.json` |
+| `build_hardening_json.py` | HardeningKitty JSONs | `tweaks/jsons/hardening_kitty_*.json` |
+| `build_removal_json.py` | Removal-каталог | `tweaks/jsons/removal_tabs.json` |
+| `build_tabs.py` | **Главный генератор OS-сборок** (полностью переписан в v1.3.0!) | `tweaks/jsons/*_tabs.json` + backup в `_backups/` |
+| `generate_powerkiller_scripts.py` | Генератор PowerKiller `.bat` | `tweaks/GameMode/PK_*.bat` |
+| `generate_vivetool_tweaks.py` | Генератор ViVeTool `.bat` + JSONs | `tweaks/Кастомизация/Windows 25H2/26H2/` + `tweaks/jsons/vivetool_*.json` |
+| `rename_map.py` | Карта переименования (340 записей) — **новое в v1.3.0** | Словарь для `rename_tweak_files.py` |
+| `rename_tweak_files.py` | Переименование файлов + обновление JSONs — **новое в v1.3.0** | Backup + переименованные файлы |
+| `translate_tweak_filenames.py` | Перевод имён RU↔EN — **новое в v1.3.0** | Переведённые имена файлов и папок |
+
+> ⚠️ Скрипты `rename_*` и `translate_*` делают **автоматический backup** перед изменениями — в `tweaks/_backups_rename_<timestamp>/` или `tweaks/_backups_translate_<timestamp>/`. Если что-то пошло не так — можно откатиться.
+
+---
+
+## 🛠 Сборка словарей
+
+В v1.3.0 все `build_*.py` скрипты теперь пишут в `tweaks/jsons/` (раньше — в корень `tweaks/`). Это разносит генерируемые каталоги и пользовательские твики по разным папкам, что упрощает `.gitignore` и сборку инсталлера.
+
+### Запуск
+
+```bash
+npm run build:tabs
+# эквивалент: python python_utils/build_all_tabs.py
+```
+
+### Что происходит
+
+1. `build_all_tabs.py` запускает все `build_*.py` по очереди.
+2. Каждый генератор читает структуру `tweaks/<категория>/`, строит дерево тегов и пишет JSON в `tweaks/jsons/`.
+3. `build_tabs.py` (главный генератор) перед перезаписью делает backup старых JSON в `tweaks/_backups/<timestamp>/`.
+4. Финальный `tweaks/tabs.json` — это агрегированный каталог, который грузит `src/main/tabs-data.js` при старте приложения.
+
+### npm-скрипты
+
+| Команда | Что делает |
+|---------|-----------|
+| `npm run build:tabs` | Собрать все JSON-каталоги |
+| `npm run rename:files` | Переименовать файлы твиков по `rename_map.py` |
+| `npm run rename:dry` | То же, но без записи на диск (dry-run) |
+| `npm run translate:en` | Перевести имена файлов на английский |
+| `npm run translate:ru` | Перевести имена файлов на русский |
+| `npm run translate:dry` | Dry-run перевода |
+| `npm run audit` | Проверить целостность метаданных |
+
+---
+
+## ✏️ Переименование файлов
+
+В v1.3.0 **293 «плохих» имени файла** переименованы на понятный русский с расшифровкой аббревиатур. Это решает две проблемы:
+
+1. Имена вида `1.reg`, `+fps.reg`, `Z1ppy 10 ms -INPUTLAG.bat` — не информативны.
+2. Имена с техническим жаргоном вроде `Disable Multi Plane Overlay.bat` — понятны не всем.
+
+### Запуск
+
+```bash
+npm run rename:files
+# эквивалент: python python_utils/rename_tweak_files.py
+```
+
+Перед изменениями — автоматический backup в `tweaks/_backups_rename_<timestamp>/` (включая все 51 JSON-каталог и `descriptions.txt`).
+
+### Примеры до / после
+
+| Было | Стало |
+|------|------|
+| `Disable Multi Plane Overlay.bat` | `Отключить Multi Plane Overlay (мультиплоскостной оверлей).bat` |
+| `1.reg` | `Базовые твики реестра.reg` |
+| `2.reg` | `Дополнительные твики реестра.reg` |
+| `+fps.reg` | `Повышение FPS.reg` |
+| `-inputlag tweak.reg` | `Снижение задержки ввода.reg` |
+| `HPET _ boot tweaks (useplatformclock, disabledynamictick, legacy).bat` | `Твики HPET в загрузчике (useplatformclock, disabledynamictick, legacy).bat` |
+| `ИНТУРНУТ.bat` | `Внутренние твики.bat` |
+| `Z1ppy 10 ms -INPUTLAG.bat` | `Снижение задержки ввода до 10 мс.bat` |
+
+### Как это работает
+
+1. Карта переименования — `python_utils/rename_map.py` (340 записей, словарь `старое_имя → новое_имя`).
+2. `python_utils/rename_tweak_files.py` проходит по `tweaks/` рекурсивно, переименовывает файлы на диске.
+3. Затем обновляет все 51 JSON-каталог (`tweaks/jsons/*.json`) — чтобы пути внутри JSON соответствовали новым именам.
+4. И в конце обновляет `tweaks/descriptions.txt` — описания привязаны к именам файлов.
+
+> 💡 Dry-run: `npm run rename:dry` — покажет, что будет переименовано, без записи на диск.
+
+---
+
+## 🌐 Перевод файлов
+
+`python_utils/translate_tweak_filenames.py` — рекурсивно переводит имена файлов и папок в `tweaks/` между русским и английским.
+
+### Возможности
+
+- Перевод **только имён файлов и папок** (содержимое `.bat`/`.reg`/`.ps1` не трогается).
+- Встроенный словарь RU↔EN (без интернета).
+- Можно расширить через API (OpenAI/Anthropic/ZAI) — для нестандартных имён.
+- Backup перед изменениями в `tweaks/_backups_translate_<timestamp>/`.
+
+### Запуск
+
+```bash
+npm run translate:en    # перевести имена на английский
+npm run translate:ru    # перевести имена на русский
+npm run translate:dry   # dry-run (показать, что будет переведено)
+```
+
+### Пример
+
+**До:**
+```
+tweaks/Драйверы/Оптимизация Nvidia/Nvidia телеметрия отключение.bat
+```
+
+**После (`translate:en`):**
+```
+tweaks/Drivers/Nvidia Optimization/Nvidia telemetry disable.bat
+```
+
+> ⚠️ Перевод не идеален для жаргона (типа `ИНТУРНУТ` → `Внутренние твики`) — такие случаи лучше решать через `rename_map.py`.
+
+---
+
+## 🧛 VampireOS
+
+Личная подсистема твиков от автора. Состоит из идемпотентного `tweaks/GameMode/VampireOS.bat` и 14 категорий твиков, доступных через вкладку **🧛 Вампир**.
+
+### 14 категорий твиков
+
+| # | Категория | Что отключает/меняет |
+|---|----------|---------------------|
+| 1 | Телеметрия | DiagTrack, dmclient, сбор данных |
+| 2 | Обновления | Автообновления, перезагрузки, уведомления |
+| 3 | Система/ядро | HPET, динамический тик, Multi-Plane Overlay |
+| 4 | Сеть | Nagle, RSS, RSC, TCP-твики |
+| 5 | Проводник | Быстрый доступ, галерея, Recent, и т.д. |
+| 6 | Мышь | Ускорение, precision, smoothing |
+| 7 | Службы | Список «бесполезных» служб |
+| 8 | Журналы | Event log, WER, CBS |
+| 9 | Прочее | Разное (Game Bar, и т.д.) |
+| 10 | Меню «Создать» | Убрать лишние пункты |
+| 11 | Уведомления/фон | Прозрачность, обои рабочего стола |
+| 12 | Питание | Sleep, hibernate, timeouts |
+| 13 | GameMode | Твики для игр |
+| 14 | Системные | Memory compression, swap, и т.д. |
+
+### ⚡ 8 планов электропитания
+
+| План | Назначение |
+|------|-----------|
+| **Balanced Performance** | Сбалансированный — для повседнева |
+| **Maximum Performance** | Максимум — для тяжёлых задач |
+| **Power Saving** | Экономия — для ноутбуков |
+| **NFS Racing** | Для гонок (Need for Speed) |
+| **Shooter Low-Latency** | Для шутеров (минимальная задержка ввода) |
+| **Minimal Input Lag** | Минимальная задержка ввода |
+| **Energetic Death** | Максимальная производительность ценой энергопотребления |
+| **Power Killer** | Агрессивное отключение всего лишнего |
+
+> 🧠 Идемпотентность `VampireOS.bat` означает, что его можно запускать сколько угодно раз — результат будет одинаковым. Это важно для безопасного отката.
+
+---
+
+## ⚡ ViVeTool 25H2/26H2
+
+**ViVeTool** (MIT) — утилита от Rafael Rivera для управления скрытыми Feature-on-Demand (FoD) функциями Windows 11. В Anton Vampire она используется для включения/отключения экспериментальных фич 25H2 и 26H2.
+
+### Сборки
+
+| Сборка | Build | BAT-твиков |
+|--------|-------|-----------|
+| **Windows 11 25H2** | 26200.9278+ | 42 |
+| **Windows 11 26H2** | 26300.8493+ | 47 |
+| **Итого** | | **89 ViVeTool-твиков** |
+
+### Где лежит
+
+- BAT-твики: `tweaks/Кастомизация/Windows 25H2/` и `tweaks/Кастомизация/Windows 26H2/`
+- JSON-каталоги: `tweaks/jsons/vivetool_25h2_tabs.json`, `tweaks/jsons/vivetool_26h2_tabs.json`, `tweaks/jsons/vivetool_customization_tabs.json`
+- Исполняемый файл: `Utils/ViVeTool.exe`
+
+### Примеры тегов 25H2/26H2
+
+- Включить новый проводник с табами
+- Включить новый Task Manager
+- Включить Copilot+ AI функции (где доступно)
+- Отключить Recall (если включён)
+- Включить новый Settings UI
+- И многое другое — всего 89 тегов.
+
+> ⚠️ ViVeTool-твики могут привести к нестабильности — их стоит применять точечно, а не «всё сразу».
+
+---
+
+## 🎨 GlazeWM + YASB
+
+**Новое в v1.3.0.** Вкладка для редактирования конфигов тайлового менеджера **GlazeWM** и статус-бара **YASB** — прямо из приложения, без необходимости лезть в `%USERPROFILE%\.glzr\`.
+
+### Что умеет
+
+- 📝 Просмотр и редактирование `config.yaml` для GlazeWM
+- 📝 Просмотр и редактирование `config.yaml` для YASB
+- 💾 Бэкапы в `<user_data>/glazewm/` и `<user_data>/yasb/`
+- ↩️ Восстановление из бэкапа (с валидацией имени через `safeBackupName()`)
+
+### Где лежат оригинальные конфиги
+
+```
+%USERPROFILE%\.glzr\glazewm\config.yaml
+%USERPROFILE%\.glzr\yasb\config.yaml
+```
+
+### Архитектура
+
+- Вкладка: `src/renderer/tabs/glazewm-yasb.js`
+- IPC-каналы: `glazewm:read`, `glazewm:save`, `glazewm:restore`, `yasb:read`, `yasb:save`, `yasb:restore`
+- Все пути валидируются — нельзя прочитать/записать произвольный файл.
+
+> 🧠 GlazeWM — это тайловый WM для Windows в стиле i3/bspwm. YASB — Yet Another Status Bar. Вместе они превращают Windows в tiling-окружение.
+
+---
+
+## ⚙️ Механики
+
+### 7 режимов запуска твиков
+
+`src/main/tweak-runner.js` (класс `TweakRunner`) поддерживает 7 режимов:
+
+| Режим | Как запускает | Когда использовать |
+|-------|--------------|-------------------|
+| `default` | Обычный `cmd /c` | По умолчанию |
+| `no_launcher` | Без обёртки, голая команда | Для специальных твиков |
+| `launcher` | Через `Launcher.exe` | Совместимость со старыми сборками |
+| `powerrun` | Через `Utils/PowerRun.exe` (от Sordum) | Для твиков, требующих TrustedInstaller |
+| `nsudolg` | Через `Utils/NSudoLG.exe` (от M2Team) | Для системных твиков с повышением |
+| `minsudo` | Через `Utils/MinSudo.exe` (от M2Team) | Лёгкая альтернатива NSudo |
+| `cmd` | Прямой вызов `cmd.exe` | Для быстрых команд |
+
+> ⚙️ Режим по умолчанию настраивается в `settings.json` → `General.tweak_execution_mode`. Значение по умолчанию — `nsudolg`.
+
+### Патчинг .bat
+
+Перед запуском любого `.bat` TweakRunner **патчит** его содержимое:
+
+- ✂️ Вырезает `pause` — чтобы твик не ждал нажатия клавиши.
+- ✂️ Вырезает `timeout /t N` — чтобы не было задержек.
+- ✂️ Вырезает `choice` — чтобы не было интерактивных запросов.
+- 🔄 Заменяет `start X` на `start /b "" X` — чтобы не открывались новые окна.
+
+Это делает твики «молчаливыми» и подходящими для пакетного запуска.
+
+### Стрим вывода
+
+Вывод `.bat` стримится в UI в реальном времени:
+
+1. Пытаемся декодировать как UTF-8.
+2. Если не получилось (кракозябры) — fallback на cp866 (русская кодовая страница Windows cmd).
+3. Вывод отображается в логе вкладки и пишется в `user_data/logs/`.
+
+### Пары «твик ↔ отмена»
+
+Большинство твиков идут парами: **применить** и **отменить**. В UI это кнопка ↩ рядом с тегом твика.
+
+- ✅ Зелёная кнопка — применить твик.
+- ↩ Серая кнопка — отменить (запустить `*_revert.bat` или обратный `.reg`).
+- 🔄 При применении твика автоматически подсвечивается его пара.
+
+### 💼 Portable mode
+
+Anton Vampire полностью portable-friendly. Все пользовательские данные — в `user_data/`:
+
+```
+user_data/
+├── settings.json          ← конфиг
+├── logs/                  ← логи
+├── backups/               ← бэкапы служб (.reg)
+├── glazewm/               ← бэкапы GlazeWM
+├── yasb/                  ← бэкапы YASB
+├── reports/               ← HTML-отчёты аудитов
+└── netmon/                ← кэш NetMon
+```
+
+Portable-сборка (`Anton.Vampire.Portable.rar`) — это просто распакованная NSIS-сборка, которая не требует установки. Запускаешь `Anton Vampire.exe` — и всё.
+
+### Защита от дубликатов
+
+При импорте планов (например, в Game Mode) проверяется, не применён ли уже этот план. Если да — пользователь получает предупреждение, а не второй раз применённый тег.
+
+### Безопасный бэкап служб
+
+Перед любым изменением службы TweakRunner делает:
+
+1. Экспорт текущего состояния в `user_data/backups/services_<timestamp>.reg`.
+2. Если служба была `Automatic` — fallback-значение `Start=3` (Manual), а не `4` (Disabled). Это позволяет системе запустить службу при необходимости.
 
 ---
 
@@ -445,49 +499,87 @@ npm run build
 
 ```
 Anton-Vampire/
-├── main.js
-├── preload.js
+├── main.js                          ← точка входа Electron
+├── preload.js                       ← contextBridge API
 ├── package.json
+├── LICENSE                          ← GPL-3.0 (с v1.3.0)
+├── README.md
+├── CHANGELOG.md
+├── index.html
 ├── src/
 │   ├── main/
-│   │   ├── config.js
-│   │   ├── logger.js
-│   │   ├── tweak-runner.js
-│   │   ├── startup.js
-│   │   └── tabs-data.js
+│   │   ├── config.js                ← ConfigManager
+│   │   ├── logger.js                ← Logger
+│   │   ├── tweak-runner.js          ← TweakRunner (7 режимов)
+│   │   ├── startup.js               ← StartupManager
+│   │   ├── tabs-data.js             ← загрузчик каталогов
+│   │   └── customization.js         ← CursorManager и др.
 │   ├── renderer/
 │   │   ├── app.js
 │   │   ├── sections.js
 │   │   ├── sidebar.js
-│   │   ├── themes.js
+│   │   ├── themes.js                ← 100+ тем из assets/themes.json
 │   │   ├── logger.js
-│   │   ├── components/
-│   │   ├── styles/
-│   │   ├── tabs/
-│   │   └── utils/
-│   └── styles/
-│       ├── default.css
+│   │   ├── components/              ← checkbox.js, dropdown.js
+│   │   ├── styles/                  ← style-loader.js
+│   │   ├── tabs/                    ← 13 вкладок
+│   │   │   ├── home.js
+│   │   │   ├── security/
+│   │   │   ├── optimization.js
+│   │   │   ├── cleaner/
+│   │   │   ├── fixes/
+│   │   │   ├── game-mode.js
+│   │   │   ├── hard-optimization.js ← VampireOS
+│   │   │   ├── power.js             ← Power Killer + powercfg
+│   │   │   ├── services.js          ← менеджер служб
+│   │   │   ├── customization.js
+│   │   │   ├── app-uninstaller.js
+│   │   │   ├── settings.js
+│   │   │   ├── settings-tools.js
+│   │   │   ├── sources.js
+│   │   │   ├── glazewm-yasb.js      ← GlazeWM + YASB
+│   │   │   ├── startup.js
+│   │   │   ├── power-table.json
+│   │   │   ├── services-table.json
+│   │   │   └── appx-*.ps1
+│   │   └── utils/                   ← icons.js
+│   └── styles/                      ← 8 CSS-файлов
+│       ├── default.css              ← Material 3
 │       ├── pixel.css
-│       ├── material3.css
-│       ├── kitty.css
-│       ├── cyberpunk.css
-│       ├── minipunk.css
-│       ├── altpunk.css
-│       └── materialmini.css
-├── tweaks/
-├── assets/
-├── Utils/
-│   └── ViVeTool/
-├── extreme_data/
-├── LICENSE
-└── README.md
+│       ├── material3.css            ← Material You
+│       ├── kitty.css                ← Pretty Kitty
+│       ├── cyberpunk.css            ← Cyberpunk 2077
+│       ├── minipunk.css             ← Mini Punk
+│       ├── altpunk.css              ← Alt Punk
+│       └── materialmini.css         ← Material Mini (default)
+├── tweaks/                          ← 1200+ твиков + 51 JSON-каталог
+│   ├── jsons/                       ← 51 JSON-каталог
+│   ├── GameMode/                    ← VampireOS + PowerKiller .bat
+│   ├── Драйверы/
+│   ├── Кастомизация/
+│   ├── Электропитание/
+│   ├── Оптимизация/
+│   ├── Приватность/
+│   ├── Удобство/
+│   ├── Безопасность/
+│   ├── Службы/
+│   ├── Удаление/
+│   ├── Главная/
+│   ├── descriptions.txt             ← 2649 строк с описаниями
+│   └── tabs.json                    ← Главный каталог вкладок
+├── python_utils/                    ← 11 Python-скриптов
+├── assets/                          ← themes.json, icon, fonts
+├── Utils/                           ← 7za.exe, NSudoLG.exe, PowerRun.exe, MinSudo.exe, ViVeTool.exe
+├── web/                             ← сайт проекта
+├── user_data/                    ← portable user data
+└── tools/                           ← convert-icons.ps1, py_to_json.py
 ```
 
 ---
 
 ## ⚙️ Конфиг
 
-`extreme_data/settings.json` · UTF-8 · debounce 250 мс
+`user_data/settings.json` — UTF-8, автосохранение с debounce 250 мс. Управляется `ConfigManager` в `src/main/config.js`.
 
 ```json
 {
@@ -528,168 +620,284 @@ Anton-Vampire/
 }
 ```
 
-При старте: `mergeDeep(DEFAULTS, raw)` + `coerceToDefaults`.
+### Ключевые поля
+
+| Поле | Что значит |
+|------|-----------|
+| `theme` | Тема из `assets/themes.json` (100+ вариантов) |
+| `ui_style` | Один из 8 CSS-стилей: `default`, `pixel`, `material3`, `kitty`, `cyberpunk`, `minipunk`, `altpunk`, `materialmini` |
+| `visual_effect` | `glass` (Mica/Acrylic), `solid`, `transparent` |
+| `tweak_execution_mode` | Один из 7 режимов (см. «Механики») |
+| `tweak_timeout_ms` | Таймаут выполнения твика (по умолчанию 5 минут) |
+| `lazy_tabs` | Ленивая подгрузка вкладок |
+| `security_auto_audit` | Автозапуск аудита безопасности при старте |
 
 ---
 
 ## 💼 Portable mode
 
-```
-AntonVampire.exe
-extreme_data/
-├── settings.json
-├── logs/
-├── backgrounds/
-├── wallpapers/
-├── cursor_icons/
-├── cursors_cache/
-├── cursors_temp/
-├── config_backups/
-└── electron_userdata/
-```
+Portable-режим включается автоматически, если приложение запущено из распакованной папки (не из `%ProgramFiles%`). В этом режиме:
 
-В `%APPDATA%` и `%LOCALAPPDATA%` **ничего не пишется**.
+- ✅ Все настройки — в `user_data/settings.json` рядом с исполняемым файлом.
+- ✅ Логи — в `user_data/logs/`.
+- ✅ Бэкапы — в `user_data/backups/`.
+- ✅ HTML-отчёты аудитов — в `user_data/reports/`.
+- ✅ Кэш NetMon — в `user_data/netmon/`.
+- ❌ Ничего не пишется в `%APPDATA%` или реестр (кроме того, что делает сам Windows при запуске).
+
+### Перенос на другой ПК
+
+1. Скопируй папку Anton Vampire целиком (включая `user_data/`).
+2. Запусти `Anton Vampire.exe` на новом ПК.
+3. Все настройки, темы и логи — на месте.
+
+> 🧠 Portable-сборка удобна для администраторов, которые хотят носить твикер на флешке и применять твики на разных машинах без установки.
 
 ---
 
 ## 🎨 Добавить свои твики
 
-1. Положите файл в `tweaks/<button>/<tab>/`
-2. Добавьте описание в `tweaks/descriptions.txt`
-3. **Настройки → Утилиты → build_all_tabs.py → ▶ Запустить**
-4. Готово
+Anton Vampire поддерживает пользовательские твики. Создай файл в `tweaks/<категория>/` и обнови каталог.
 
----
+### Пошагово
 
-## 🛠 Утилиты сборки
+1. **Создай `.bat`** в соответствующей категории, например:
+   ```
+   tweaks/Оптимизация/Мои твики/Мой крутой твик.bat
+   ```
 
-| Скрипт | Назначение |
-|---|---|
-| `build_all_tabs.py` | Оркестратор |
-| `build_tabs.py` | `tabs.json` |
-| `build_full_tabs.py` | расширенный |
-| `build_hardening_json.py` | HardeningKitty |
-| `build_apps_json.py` | `apps_optimization_tabs.json` |
-| `build_drivers_json.py` | `drivers_tabs.json` |
-| `build_removal_json.py` | `removal_tabs.json` |
-| `audit_tweaks.py` | Проверка целостности |
-| `make_vivetool_tweaks.py` | Генератор батников и JSON для ViVeTool |
+2. **(Опционально) Создай пару для отмены:**
+   ```
+   tweaks/Оптимизация/Мои твики/Мой крутой твик (отмена).bat
+   ```
+
+3. **Перегенерируй JSON-каталог:**
+   ```bash
+   npm run build:tabs
+   ```
+   Это найдёт новый твик и добавит его в соответствующий `*_tabs.json`.
+
+4. **Перезапусти Anton Vampire** — тег появится во вкладке «Оптимизация».
+
+### Формат `.bat`
+
+```bat
+@echo off
+chcp 65001 >nul
+title Мой крутой твик
+
+reg add "HKLM\SOFTWARE\MyTweak" /v "Enabled" /t REG_DWORD /d 1 /f
+echo Твик применён.
+```
+
+> ⚠️ Не используй `pause`, `timeout`, `choice` — TweakRunner их вырежет, но лучше писать чистый код. Используй `chcp 65001` для UTF-8.
+
+### Свои теги в JSON
+
+Если хочешь полный контроль — отредактируй JSON-каталог напрямую. Формат записи:
+
+```json
+{
+  "name": "Мой крутой твик",
+  "description": "Описание для пользователя",
+  "file": "Мой крутой твик.bat",
+  "revert": "Мой крутой твик (отмена).bat",
+  "tags": ["optimization", "registry"],
+  "icon": "⚡"
+}
+```
 
 ---
 
 ## 🩺 Troubleshooting
 
-### Приложение не запускается
-- Запустите от администратора
-- Включите `logs_enabled` → `extreme_data/logs/`
+### Твикер не запускается
 
-### Антивирус ругается
-- Нет цифровой подписи
-- Меняет реестр / службы
-- Использует `NSudoLG.exe`, `PowerRun.exe`, `MinSudo.exe`, `ViVeTool.exe`
+- **Запуск от имени администратора?** Без прав не получится менять реестр и службы.
+- **Windows Defender блокирует?** Добавь папку Anton Vampire в исключения. TweakRunner запускает `.bat` от админа — это типичный триггер для Defender.
+- **Битый download?** Скачай заново с [релизов](https://github.com/ZikaSVG/Anton-Vampire/releases), проверь хэш.
 
-→ Добавьте папку в исключения.
+### Твики не применяются
 
-### Твик зависает
-- Таймаут 5 минут. Увеличьте в **Настройки → Интерфейс**
-- Смените режим: `nsudolg` → `powerrun` → `minsudo` → `cmd`
+- **Проверь `tweak_execution_mode`** в `settings.json` — некоторые твики требуют `nsudolg` или `powerrun`.
+- **Посмотри лог** в `user_data/logs/` — там будет полный вывод `.bat`.
+- **Проверь кодировку** — `.bat` должен быть в UTF-8 с `chcp 65001` или в cp866.
 
-### Кракозябры в логе
-Пересохраните `.bat` в UTF-8.
+### Кракозябры в логах
 
-### План не активируется
-- 📥 Импортировать → ⚡ Активировать
-- Если план уже есть — дубликат не создаётся
+- TweakRunner пытается UTF-8 → cp866 fallback. Если всё равно плохо — открой `.bat` в редакторе, сохрани как UTF-8 with BOM и добавь `chcp 65001 >nul` в начало.
 
-### Службы не восстанавливаются
-- Проверьте `Services_Backup.reg`
-- Fallback `Start=3`
-- Создайте бэкап заново
+### Службы «сломались» после твиков
 
-### Курсоры не применяются
-- Проверьте `.cur` / `.ani` в архиве
-- Папка `C:\Windows\Cursors\<name>\`
-- «🗑️ Удалить все» для сброса
+1. Открой вкладку **⚙️ Службы**.
+2. Нажми **«Восстановить из бэкапа»**.
+3. Выбери последний `.reg` из `user_data/backups/`.
+4. Перезагрузись.
 
-### ViVeTool не находит `ViVeTool.exe`
-Батники автоматически ищут утилиту вверх по дереву (до 5 уровней). Убедитесь, что `Utils\ViVeTool\ViVeTool.exe` лежит в корне приложения.
+> 💡 Если служба не запускается даже после восстановления — fallback `Start=3` (Manual) позволяет Windows запустить её по требованию.
+
+### GlazeWM/YASB не восстанавливается
+
+- Проверь, что бэкап существует в `user_data/glazewm/` или `user_data/yasb/`.
+- Имя бэкапа должно соответствовать `[a-z0-9_-]+` (валидация `safeBackupName()`).
+
+### Аудит безопасности показывает ошибки
+
+- Вкладка **🛡️ Безопасность** → кнопка **«Запустить аудит»**.
+- После завершения откроется HTML-отчёт в `user_data/reports/`.
+- Каждая проверка имеет описание и рекомендацию по исправлению.
 
 ---
 
 ## ⌨️ Горячие клавиши
 
-| Клавиша | Действие |
-|---|---|
-| <kbd>F1</kbd> | Сайт проекта |
-| <kbd>F5</kbd> | Перезагрузить renderer |
-| <kbd>F11</kbd> | Fullscreen |
-| <kbd>Ctrl</kbd>+<kbd>F</kbd> | Фокус в поиск |
-| <kbd>Esc</kbd> | Закрыть dropdown |
+| Сочетание | Действие |
+|-----------|---------|
+| `Ctrl + ,` | Открыть Настройки |
+| `Ctrl + L` | Открыть лог |
+| `Ctrl + R` | Перезагрузить UI (dev) |
+| `Ctrl + Shift + I` | DevTools |
+| `F11` | Полноэкранный режим |
+| `Esc` | Закрыть модальное окно |
+| `Tab` / `Shift+Tab` | Навигация по элементам |
+| `Enter` / `Space` | Активировать выбранный тег |
+| `1`–`9` | Быстрый переход по вкладкам (если включено в Настройках) |
 
 ---
 
 ## 🔒 Безопасность
 
-- Только администратор
-- **Никакой телеметрии**
-- Всё локально
-- Portable
-- Прозрачный код
-- Бэкапы в `extreme_data/`
+Anton Vampire — это инструмент, который **меняет систему от имени администратора**. Это означает:
+
+### ✅ Что безопасно
+
+- Все IPC-каналы валидируются (см. «Безопасность v1.3.0»).
+- Бэкапы служб делаются автоматически.
+- `VampireOS.bat` идемпотентен — можно запускать многократно.
+- Все твики — обычные `.bat`/`.reg`/`.ps1` — можно прочитать перед запуском.
+
+### ⚠️ Что НЕ безопасно
+
+- Применение «всех твиков сразу» без понимания — можно сломать систему.
+- Твики из категории «Удаление» (Defender, Edge, OneDrive) — необратимы без резервной копии системы.
+- ViVeTool-твики 25H2/26H2 — экспериментальные, могут привести к нестабильности.
+- Твики `Power Killer` — отключают критические функции (логирование, USB power management, и т.д.).
+
+### 🛡 Рекомендации
+
+1. **Создай точку восстановления** перед применением твиков.
+2. **Применяй твики группами**, а не все сразу.
+3. **Читай описания** в `descriptions.txt` — там 2649 строк с пояснениями.
+4. **Делай бэкапы служб** (кнопка во вкладке ⚙️ Службы) перед массовыми изменениями.
+5. **Проверяй `.bat`** в редакторе перед запуском — особенно из категории «Удаление».
 
 ---
 
 ## 📜 Лицензия
 
-**CC BY-NC-SA 4.0**
+```
+Anton Vampire — Windows-оптимизатор на Electron.
+Copyright (C) 2026 ZikaSVG
 
-| | |
-|---|---|
-| ✅ Можно | Форкать, изменять, распространять |
-| ❌ Нельзя | Продавать, закрывать код |
-| 📌 Обязательно | Указывать авторство |
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
 
-### Сторонние ресурсы
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
 
-| Ресурс | Лицензия |
-|---|---|
-| Papirus icons | GPL-3.0 / LGPL-3.0 / CC-BY-SA-4.0 |
-| XOS / SOS / IMOS tweaks | Лицензии авторов |
-| QQNWR tweaks | Лицензия автора |
-| ViVeTool | MIT |
-| Utils/ | Собственные лицензии |
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+```
+
+Полный текст — в [`LICENSE`](LICENSE).
+
+> Раньше (до v1.3.0) проект был под CC BY-NC-SA 4.0 — некоммерческая лицензия. Переход на GPL-3.0 снимает ограничение на коммерческое использование, но требует публикации исходников производных работ.
 
 ---
 
 ## ❤️ Благодарности
 
-- **[Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme)** — иконки
-- **XOS / SapphireOS / ImmortalOS / SystemX / Igromanoff / VainOS / SynergyOS / MartyFiles / scode18 / QQNWR** — твики
-- **[7-Zip](https://www.7-zip.org/)**
-- **[NSudo](https://github.com/M2Team/NSudo)**
-- **[PowerRun](https://www.sordum.org/9416/powerrun-v1-7-run-with-the-highest-privileges/)**
-- **[ViVeTool](https://github.com/thebookisclosed/ViVe)** — управление скрытыми функциями Windows
+Anton Vampire стоит на плечах гигантов. Спасибо:
+
+### OS-сборки и коллекции твиков
+
+- **[AtlasOS](https://atlasos.net/)** — gaming-форк Windows
+- **[ReviOS](https://www.revi.cc/)** — приватность и производительность
+- **XOS / SOS / IMOS** — русскоязычные сборки
+- **ImmortalOS / VainOS / SynergyOS / RapidOS / SystemX** — форки с разными фокусами
+- **MartyFiles** — коллекция твиков от Marty
+- **Igromanoff** — твикер и сообщество
+- **HardeningKitty** — security-аудит (97 проверок)
+- **QQNWR** — 97 файлов оптимизации сети и ввода
+
+### Инструменты
+
+- **[ViVeTool](https://github.com/thebookisclosed/ViVe)** (MIT) — Rafael Rivera, управление скрытыми функциями Windows
+- **[7-Zip](https://www.7-zip.org/)** (LGPL) — Igor Pavlov, архивация
+- **[NSudo](https://github.com/M2Team/NSudo)** (MIT) — M2Team, запуск от имени TrustedInstaller
+- **[PowerRun](https://www.sordum.org/9470/powerrun-1-1/)** (freeware) — Sordum, запуск с системными привилегиями
+- **[Electron](https://www.electronjs.org/)** (MIT) — GitHub, фреймворк
+- **[electron-builder](https://www.electron.build/)** (MIT) — сборка NSIS-инсталлера
+
+### Шрифты и иконки
+
+- **[@fontsource](https://fontsource.org/)** — локальные шрифты (Inter, JetBrains Mono, Ubuntu Sans, IBM Plex Mono, Jersey 10, Pixelify Sans, Press Start 2P, Silkscreen, VT323)
+- **[Papirus Icon Theme](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme)** (GPL-3.0) — иконки
+
+### Сообщество
+
+- **Telegram-канал [@all_tweaker](https://t.me/all_tweaker)** — обратная связь, баг-репорты, идеи
+- **Все, кто присылал твик-листы, баг-репорты и фидбек** — без вас этого релиза бы не было.
 
 ---
 
 ## ⚠️ Отказ от ответственности
 
-**Anton Vampire изменяет системные настройки Windows.** Используйте на свой страх и риск.
+```
+Автор (ZikaSVG) предоставляет Anton Vampire «как есть» (AS IS), без каких-либо
+явных или подразумеваемых гарантий. Использование твикера — на ваш риск.
 
-- Автор не несёт ответственности
-- Всегда создавайте бэкап
-- Начинайте с базовых пресетов
-- **VampireOS необратим** — только с бэкапом
-- Программа «как есть»
+Автор НЕ несёт ответственности за:
+- Потерю данных, повреждение системы, нестабильность работы Windows.
+- Любые прямые или косвенные убытки, возникшие в результате применения твиков.
+- Несовместимость твиков с конкретной версией Windows или железом.
+
+Перед применением твиков РЕКОМЕНДУЕТСЯ:
+1. Создать точку восстановления системы (System Restore Point).
+2. Сделать резервную копию важных данных.
+3. Создать образ системы (например, через Macrium Reflect).
+
+Твики из категорий «Удаление» и «Power Killer» могут быть НЕОБРАТИМЫМИ
+без переустановки Windows. Применяйте их с особой осторожностью.
+```
+
+Используя Anton Vampire, вы соглашаетесь с этим отказом от ответственности.
+
+---
+
+## 🔗 Ссылки
+
+| Ресурс | Ссылка |
+|--------|--------|
+| 🐙 GitHub | https://github.com/ZikaSVG/Anton-Vampire |
+| 🌐 Homepage | https://ZikaSVG.github.io/Anton-Vampire/web/index.html |
+| 📦 Релизы | https://github.com/ZikaSVG/Anton-Vampire/releases |
+| 🐛 Issues | https://github.com/ZikaSVG/Anton-Vampire/issues |
+| 💬 Telegram | https://t.me/all_tweaker |
+| 💰 Поддержать автора | https://www.tinkoff.ru/cf/2VBH9zSztcW |
 
 ---
 
 <p align="center">
-  <b>🩸 Anton Vampire</b> · v1.2.2 · 2026<br/>
+  <strong>🧛 Anton Vampire</strong><br/>
+  <em>Windows-твикер нового поколения. 1200+ твиков. 13 вкладок. 100+ тем.</em>
 </p>
 
 <p align="center">
-  <a href="https://github.com/ZikaSVG/Anton-Vampire/releases/latest">📥 Скачать</a> ·
-  <a href="https://t.me/all_tweaker">✈️ Telegram</a> ·
-  <a href="https://www.tinkoff.ru/cf/2VBH9zSztcW">☕ Поддержать</a>
+  <sub>© 2026 ZikaSVG · v1.3.0 · GPL-3.0</sub><br/>
+  <sub>Made with 🦇 and too much coffee.</sub>
 </p>

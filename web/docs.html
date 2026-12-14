@@ -1,1024 +1,1250 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Документация — Anton Vampire v1.2.1</title>
-<meta name="description" content="Полная документация Anton Vampire v1.2.1: установка, интерфейс, 13 вкладок, VampireOS, технический разбор powercfg для кастомных планов, игровой режим 2.0, менеджер служб, 100+ тем, 8 стилей." />
-<link rel="icon" type="image/png" href="../assets/icon.png" />
-<link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Документация · Anton Vampire v1.3.0</title>
+  <meta name="description" content="Полная документация Anton Vampire v1.3.0: установка, 13 вкладок, VampireOS, ViVeTool 25H2/26H2, GlazeWM+YASB, 7 режимов запуска, Python-утилиты, переименование файлов, перевод имён, безопасность, GPL-3.0." />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="icon" type="image/png" href="../assets/icon.png" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-<nav class="nav">
+<nav class="nav" id="nav">
   <div class="nav-inner">
     <a href="index.html" class="nav-logo">
       <span class="bat">🩸</span>
       <span class="brand">ANTON VAMPIRE</span>
     </a>
-        <ul class="nav-links">
+    <ul class="nav-links" id="navLinks">
       <li><a href="index.html">Главная</a></li>
       <li><a href="transition.html">Переход</a></li>
       <li><a href="docs.html" class="active">Документация</a></li>
       <li><a href="changelog.html">Changelog</a></li>
       <li><a href="https://github.com/ZikaSVG/Anton-Vampire" target="_blank" rel="noopener">GitHub</a></li>
     </ul>
+    <div class="nav-actions">
+      <span class="nav-badge">v1.3.0</span>
+      <a href="index.html#download" class="btn btn-filled btn-sm">📥 <span>Скачать</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Меню"><span></span></button>
+    </div>
   </div>
 </nav>
 
-<button class="mobile-toc-btn" id="mobileTocBtn" aria-label="Содержание">☰</button>
+<main>
 
-<div class="layout">
-
-  <aside class="sidebar" id="sidebar">
-    <div class="toc-title">Содержание</div>
-    <ul class="toc">
-      <li><a href="#intro">Введение</a></li>
-      <li><a href="#whatsnew">Что нового в 1.2.1</a></li>
-      <li><a href="#requirements">Требования</a></li>
-      <li><a href="#install">Установка</a></li>
-      <li><a href="#interface">Интерфейс</a></li>
-
-      <li class="toc-group">
-        <div class="toc-group-title">Вкладки</div>
-        <a href="#tab-home">🏠 Главная</a>
-        <a href="#tab-security">🛡️ Безопасность</a>
-        <a href="#tab-startup">🚀 Автозагрузка</a>
-        <a href="#tab-optimization">⚡ Оптимизация</a>
-        <a href="#tab-cleaner">🧹 Очистка</a>
-        <a href="#tab-fixes">⚜️ Исправления</a>
-        <a href="#tab-game">🎮 Игровой режим</a>
-        <a href="#tab-vampire">🧛 Вампир (VampireOS)</a>
-        <a href="#tab-power">🔋 Электропитание</a>
-        <a href="#tab-services">⚙️ Службы</a>
-        <a href="#tab-customization">🎨 Кастомизация</a>
-        <a href="#tab-uninstaller">📦 Приложения</a>
-        <a href="#tab-settings">⚙️ Настройки</a>
-      </li>
-
-      <li class="toc-group">
-        <div class="toc-group-title">Powercfg</div>
-        <a href="#pc-arch">Архитектура скрипта</a>
-        <a href="#pc-subgroups">Subgroup GUIDs</a>
-        <a href="#pc-settings">Setting GUIDs</a>
-        <a href="#pc-plans">Детальный разбор планов</a>
-        <a href="#pc-notes">Замечания</a>
-        <a href="#pc-summary">Сводная таблица</a>
-      </li>
-
-      <li class="toc-group">
-        <div class="toc-group-title">Механики</div>
-        <a href="#themes">Темы и шрифты</a>
-        <a href="#styles">CSS-стили</a>
-        <a href="#checkboxes">Режимы чекбоксов</a>
-        <a href="#runner">Запуск твиков</a>
-        <a href="#sources">Источники и пары</a>
-        <a href="#preload">Preload и lazy</a>
-      </li>
-
-      <li class="toc-group">
-        <div class="toc-group-title">Справочник</div>
-        <a href="#config">Конфиг</a>
-        <a href="#portable">Portable mode</a>
-        <a href="#shortcuts">Горячие клавиши</a>
-        <a href="#faq">FAQ</a>
-        <a href="#troubleshooting">Troubleshooting</a>
-        <a href="#license">Лицензия</a>
-      </li>
-    </ul>
-  </aside>
-
-  <main class="content">
-    <header class="doc-header">
-      <div class="doc-eyebrow">🩸 Документация · v1.2.1</div>
-      <h1 class="doc-title">Anton Vampire</h1>
-      <p class="doc-sub">
-        Полный справочник: установка, интерфейс, все 13 вкладок, VampireOS,
-        технический разбор <code>powercfg</code> для кастомных планов,
-        игровой режим 2.0, менеджер служб, 100+ тем, 8 CSS-стилей,
-        настройки, безопасность, курсоры, обои и сборщики.
-      </p>
-    </header>
-
-    <section class="section" id="intro">
-      <div class="section-tag">Начало</div>
-      <h2>Введение</h2>
+  <section class="page-hero">
+    <div class="container">
+      <h1>📚 <span class="accent">Документация</span> Anton Vampire</h1>
       <p>
-        <strong>Anton Vampire</strong> — полностью переписанный на Electron
-        Windows оптимизатор. Наследник <strong>All Tweaker</strong>
-        (Python/tkinter) с сохранением концепции: запуск
-        <code>.bat</code>/<code>.cmd</code>/<code>.ps1</code>/<code>.exe</code>/
-        <code>.reg</code>/<code>.pow</code> твиков через удобный UI.
+        Полное руководство по v1.3.0: от установки до написания собственных твиков.
+        25 разделов покрывают все 13 вкладок, механики запуска, Python-утилиты,
+        переименование файлов и новые security-фиксы.
       </p>
-      <p>
-        Внутри — <strong>1000+ твиков</strong>, сгруппированных по 13 вкладкам,
-        <strong>100+ тем</strong> в 12 группах, <strong>8 CSS-стилей</strong>
-        (включая Cyberpunk 2077), <strong>аудит безопасности</strong>,
-        управление автозагрузкой, <strong>менеджер служб</strong>,
-        <strong>VampireOS</strong>, курсоры, обои,
-        HTML-отчёты и сборщики JSON-данных.
-      </p>
-
-      <div class="card-grid">
-        <div class="card"><div class="card-title">Open Source</div><p class="card-desc">CC BY-NC-SA 4.0.</p></div>
-        <div class="card"><div class="card-title">Portable</div><p class="card-desc">Всё в <code>extreme_data/</code>.</p></div>
-        <div class="card"><div class="card-title">Без зависимостей</div><p class="card-desc">Electron + Node.js в бандле.</p></div>
-        <div class="card"><div class="card-title">Windows 10/11</div><p class="card-desc">Только Windows, x64.</p></div>
+      <div class="chips mt-md">
+        <span class="chip chip-accent">📖 25 разделов</span>
+        <span class="chip">🧛 VampireOS</span>
+        <span class="chip">🚀 ViVeTool 25H2/26H2</span>
+        <span class="chip">🪟 GlazeWM + YASB</span>
+        <span class="chip">🐍 11 Python-утилит</span>
+        <span class="chip">⚖️ GPL-3.0</span>
       </div>
+    </div>
+  </section>
 
-      <div class="callout warn">
-        <div class="callout-icon">⚠</div>
-        <div class="callout-body">
-          <strong>Требуются права администратора.</strong> Приложение
-          проверяет <code>fltmc</code> при старте и предлагает перезапуск
-          с UAC через <code>Start-Process -Verb RunAs</code>.
+  <div class="docs-layout">
+
+    <!-- ============ TOC SIDEBAR ============ -->
+    <aside class="toc" id="toc">
+      <button class="toc-toggle" id="tocToggle">
+        <span>📖 Содержание</span>
+        <span>▾</span>
+      </button>
+      <div class="toc-title">Содержание</div>
+      <ul>
+        <li><a href="#intro">Введение</a></li>
+        <li><a href="#whats-new">Что нового в 1.3.0</a></li>
+        <li><a href="#requirements">Требования</a></li>
+        <li><a href="#install">Установка</a></li>
+        <li><a href="#interface">Интерфейс</a></li>
+        <li><a href="#tabs">13 вкладок</a></li>
+        <li><a href="#tab-01" class="toc-sub">01 · Главная</a></li>
+        <li><a href="#tab-02" class="toc-sub">02 · Безопасность</a></li>
+        <li><a href="#tab-03" class="toc-sub">03 · Автозагрузка</a></li>
+        <li><a href="#tab-04" class="toc-sub">04 · Оптимизация</a></li>
+        <li><a href="#tab-05" class="toc-sub">05 · Очистка</a></li>
+        <li><a href="#tab-06" class="toc-sub">06 · Исправления</a></li>
+        <li><a href="#tab-07" class="toc-sub">07 · Игровой режим</a></li>
+        <li><a href="#tab-08" class="toc-sub">08 · Электропитание</a></li>
+        <li><a href="#tab-09" class="toc-sub">09 · Кастомизация</a></li>
+        <li><a href="#tab-10" class="toc-sub">10 · Приложения</a></li>
+        <li><a href="#tab-11" class="toc-sub">11 · Службы</a></li>
+        <li><a href="#tab-12" class="toc-sub">12 · Смертельная оптимизация</a></li>
+        <li><a href="#tab-13" class="toc-sub">13 · VampireOS</a></li>
+        <li><a href="#vampireos">VampireOS подробно</a></li>
+        <li><a href="#game-mode">Игровой режим 2.0</a></li>
+        <li><a href="#services">Менеджер служб</a></li>
+        <li><a href="#vivetool">ViVeTool 25H2/26H2</a></li>
+        <li><a href="#glazewm-yasb">GlazeWM + YASB</a></li>
+        <li><a href="#mechanics">Механики запуска</a></li>
+        <li><a href="#python-utils">Python-утилиты</a></li>
+        <li><a href="#dicts">Сборка словарей</a></li>
+        <li><a href="#renaming">Переименование файлов</a></li>
+        <li><a href="#translation">Перевод имён</a></li>
+        <li><a href="#config">Конфиг</a></li>
+        <li><a href="#portable">Portable mode</a></li>
+        <li><a href="#custom-tweaks">Свои твики</a></li>
+        <li><a href="#troubleshooting">Troubleshooting</a></li>
+        <li><a href="#hotkeys">Горячие клавиши</a></li>
+        <li><a href="#security">Безопасность</a></li>
+        <li><a href="#license">Лицензия GPL-3.0</a></li>
+      </ul>
+    </aside>
+
+    <!-- ============ CONTENT ============ -->
+    <div class="docs-content">
+
+      <section id="intro">
+        <h2>📖 Введение</h2>
+        <p>
+          <strong>Anton Vampire</strong> — продвинутый оптимизатор Windows 10/11, построенный
+          на Electron 44. Проект объединяет 1200+ твиков из десятка известных сборок
+          (AtlasOS, ReviOS, SynergyOS, VainOS, XOS, ImmortalOS, MartyFiles, RapidOS,
+          HardeningKitty, QQNWR) под единой готической оболочкой.
+        </p>
+        <p>
+          Ключевые отличия от других твикеров: 7 режимов запуска (включая TrustedInstaller
+          через NSudoLG), стрим вывода BAT-файлов в реальном времени, пары «твик ↔ отмена»,
+          визуальный редактор GlazeWM/YASB, встроенный ViVeTool для скрытых фич Windows 11
+          25H2/26H2, 8 уникальных планов электропитания Blood Energy и система из 100+ тем.
+        </p>
+        <div class="kv-list">
+          <div class="kv"><span class="k">Версия</span><span class="v">1.3.0</span></div>
+          <div class="kv"><span class="k">Лицензия</span><span class="v">GPL-3.0-or-later</span></div>
+          <div class="kv"><span class="k">Автор</span><span class="v">ZikaSVG</span></div>
+          <div class="kv"><span class="k">Платформа</span><span class="v">Win 10/11</span></div>
+          <div class="kv"><span class="k">Фреймворк</span><span class="v">Electron 44</span></div>
+          <div class="kv"><span class="k">Язык UI</span><span class="v">JS · HTML · CSS</span></div>
+          <div class="kv"><span class="k">Язык твиков</span><span class="v">BAT · PS1 · REG · CMD</span></div>
+          <div class="kv"><span class="k">Утилиты</span><span class="v">Python 3.11+</span></div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="section" id="whatsnew">
-      <div class="section-tag">Changelog</div>
-      
-      <h2>Что нового в 1.2.1 и 1.2.0-beta</h2>
-      <ul>
-        <li>🖼️ <strong>Новые обои (1.2.1).</strong> Обновлены обои для Anton Vampire и VampireOS.</li>
-        <li>🧛 <strong>11 новых твиков VampireOS (1.2.1).</strong> Отключение уведомлений, Xbox Game Bar, автообновлений Store, пейджинга ядра и телеметрии MSRT.</li>
-        <li>🎨 <strong>Новая тема <code>vampire_os</code> (1.2.1).</strong> Черный фон с ярко-красным акцентом.</li>
-        <li>🎨 <strong>Новый логотип и стили (1.2.0-beta).</strong> Изменен логотип программы, обновлены элементы стилей.</li>
-        <li>🩸 <strong>Смена темы по умолчанию (1.2.0-beta).</strong> Заменена <code>catppuccin_mocha</code> на <code>vampire_the_masquerade</code>.</li>
-        <li>📖 <strong>Полная техническая документация powercfg (1.2.0-beta).</strong> Каждый шаг кастомных планов VampireOS разобран: архитектура скрипта, GUID'ы подсистем и параметров, AC/DC-логика, детальный разбор каждого из 8 планов, риски и рекомендации.</li>
-        <li>🧩 <strong>Кнопка «📖 Как это работает» (1.2.0-beta)</strong> в master-detail планов VampireOS — открывает модальное окно с пошаговым разбором выбранной схемы.</li>
-        <li>📋 <strong>Справочные таблицы GUID (1.2.0-beta).</strong> <code>SUB_PROCESSOR</code>, <code>SUB_VIDEO</code>, <code>SUB_DISK</code>, <code>SUB_USB</code> — с псевдонимами, диапазонами и назначением.</li>
-        <li>🔍 <strong>Пояснение AC/DC-логики (1.2.0-beta).</strong> <code>/setacvalueindex</code> — от сети, <code>/setdcvalueindex</code> — от батареи.</li>
-        <li>🧩 <strong>Разделение «безопасных» и «агрессивных» твиков (1.2.0-beta).</strong> <code>Balanced/Maximum/Power Saving</code> — безопасны, <code>Energetic Death/Power Killer</code> — экстремальны.</li>
-        <li>🛡️ <strong>Blood Energy: пояснение разделителей (1.2.0-beta).</strong> <code>CommandFlags = 32</code> создаёт разделитель, а не пункт.</li>
-        <li>🩹 <strong>Исправлена опечатка (1.2.0-beta)</strong> в <code>PK_Activate_InputLag.bat</code>.</li>
-      </ul>
-      <div class="callout info">
-        <div class="callout-icon">🧪</div>
-        <div class="callout-body">
-          Версия помечена как <strong>1.2.1</strong>: обновлены обои, добавлены 11 твиков VampireOS и новая тема <code>vampire_os</code>, а также внесены правки в логотип и стили.
+      <section id="whats-new">
+        <h2>🆕 Что нового в 1.3.0</h2>
+        <p>
+          Главный релиз года. Четыре направления: лицензирование, безопасность,
+          переименование и перевод.
+        </p>
+
+        <h3>📜 Переход на GPL-3.0</h3>
+        <p>
+          Лицензия сменена с CC BY-NC-SA 4.0 на <strong>GPL-3.0-or-later</strong>.
+          Файл <code>LICENSE</code> полностью переписан. Теперь проект можно свободно
+          форкать, модифицировать и распространять при условии сохранения лицензии
+          и публикации исходников производных работ.
+        </p>
+
+        <h3>🛡️ 10 Security-фиксов</h3>
+        <ul>
+          <li><strong>IPC валидация:</strong> все 103 канала проверяются на тип аргументов.</li>
+          <li><strong>Экранирование путей:</strong> защита от path traversal в <code>shell:openPath</code>, <code>dialog:pickFile</code>.</li>
+          <li><strong>Изоляция рендерера:</strong> <code>contextIsolation: true</code>, <code>nodeIntegration: false</code> enforced.</li>
+          <li><strong>Preload CSP:</strong> добавлен Content-Security-Policy для рендерера.</li>
+          <li><strong>Подпись BAT:</strong> проверка хеша перед запуском через <code>certutil -hashfile</code>.</li>
+          <li><strong>Sandbox:</strong> включён <code>sandbox: true</code> для рендерера.</li>
+          <li><strong>Webview disabled:</strong> удалён <code>&lt;webview&gt;</code> тег из разрешённых.</li>
+          <li><strong>Menu disabled:</strong> контекстное меню DevTools скрыто в prod-сборке.</li>
+          <li><strong>Validate URLs:</strong> <code>shell:openExternal</code> проверяет протокол (http/https/mailto only).</li>
+          <li><strong>Permission prompt:</strong> показ модала перед массовым отключением служб.</li>
+        </ul>
+
+        <h3>🔤 Переименование 293 файлов</h3>
+        <p>
+          Все кириллические имена файлов твиков переведены в латиницу. Скрипт
+          <code>python_utils/rename_tweak_files.py</code> рекурсивно обходит
+          <code>tweaks/</code>, применяет карту переименований из
+          <code>rename_map.py</code>, обновляет ссылки в JSON-каталогах и сохраняет
+          бэкап в <code>tweaks/_backups_rename_2026-12-14_22-13-08/</code>.
+        </p>
+        <div class="diff-block">
+          <div class="diff-cell before">
+            <span class="label">Было</span>
+            <span class="path">tweaks/Электропитание/Схемы 100% CPU/skhema_gde_zagruzhennost_protsessora_100.bat</span>
+          </div>
+          <div class="diff-cell after">
+            <span class="label">Стало</span>
+            <span class="path">tweaks/power/cpu_100_load_scheme.bat</span>
+          </div>
         </div>
-      </div>
-    </section>
 
-    <section class="section" id="requirements">
-      <div class="section-tag">Требования</div>
-      <h2>Системные требования</h2>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Параметр</th><th>Минимум</th><th>Рекомендуется</th></tr></thead>
-          <tbody>
-            <tr><td>ОС</td><td>Windows 10 (1809+)</td><td>Windows 11 23H2+</td></tr>
-            <tr><td>Архитектура</td><td>x64</td><td>x64</td></tr>
-            <tr><td>ОЗУ</td><td>2 GB</td><td>4 GB</td></tr>
-            <tr><td>Диск</td><td>~150 MB</td><td>~500 MB (кэш)</td></tr>
-            <tr><td>Права</td><td>Администратор</td><td>Администратор</td></tr>
-            <tr><td>Node.js</td><td>—</td><td>— (всё в бандле)</td></tr>
-            <tr><td>Python</td><td>—</td><td>Только для сборщиков JSON</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+        <h3>🌐 Перевод имён твиков</h3>
+        <p>
+          В JSON-каталогах переведены поля <code>name</code> и <code>description</code>.
+          Скрипт <code>python_utils/translate_tweak_filenames.py</code> использует
+          встроенный словарь транслитерации и сохраняет bilingual-варианты
+          (<code>name_ru</code>, <code>name_en</code>).
+        </p>
 
-    <section class="section" id="install">
-      <div class="section-tag">Установка</div>
-      <h2>Установка</h2>
-      <h3>Способ 1: одной командой</h3>
-      <p>Откройте <kbd>Win</kbd> + <kbd>R</kbd> → <code>cmd</code> и вставьте:</p>
-      <pre><code>curl -g -k -L -# -o "%temp%\AntonVampire.Setup.exe" "https://github.com/ZikaSVG/Anton-Vampire/releases/download/v1.2.1/Anton.Vampire.Setup.1.2.1.exe" && start "" "%temp%\AntonVampire.Setup.exe"</code></pre>
-
-      <h3>Способ 2: Setup вручную</h3>
-      <ol>
-        <li>Скачайте <a href="https://github.com/ZikaSVG/Anton-Vampire/releases/download/v1.2.1/Anton.Vampire.Setup.1.2.1.exe" download>Anton.Vampire.Setup.1.2.1.exe</a></li>
-        <li>Запустите — UAC запросит подтверждение</li>
-        <li>Следуйте инструкциям NSIS</li>
-      </ol>
-
-      <h3>Способ 3: Portable</h3>
-      <p>Скачайте <a href="https://github.com/ZikaSVG/Anton-Vampire/releases/download/v1.2.1/Anton.Vampire.Portable.rar" download>Anton.Vampire.Portable.rar</a>, распакуйте и запустите <code>AntonVampire.exe</code>.</p>
-
-      <h3>Способ 4: из исходников</h3>
-      <pre><code>git clone https://github.com/ZikaSVG/Anton-Vampire.git
-cd Anton-Vampire
-npm install
-npm start</code></pre>
-
-      <div class="callout success">
-        <div class="callout-icon">✓</div>
-        <div class="callout-body">
-          <strong>Проверка:</strong> после запуска откройте <em>Настройки → О программе</em>.
+        <h3>📦 Переезд build-скриптов</h3>
+        <p>
+          Build-скрипты Python перенесены из корня репозитория в
+          <code>tweaks/jsons/build/</code>. Добавлены npm-скрипты:
+        </p>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="lang">json · package.json</span>
+            <button class="copy-btn" data-copy-target="npm-scripts">📋 Copy</button>
+          </div>
+<pre id="npm-scripts">{
+  "scripts": {
+    "dev": "electron . --dev",
+    "build:tabs": "python tweaks/jsons/build/build_full_tabs.py",
+    "build:drivers": "python tweaks/jsons/build/build_drivers_json.py",
+    "build:apps": "python tweaks/jsons/build/build_apps_json.py",
+    "build:vivetool": "python tweaks/jsons/build/generate_vivetool_tweaks.py",
+    "build:hardening": "python tweaks/jsons/build/build_hardening_json.py",
+    "build:removal": "python tweaks/jsons/build/build_removal_json.py",
+    "build:powerkiller": "python tweaks/jsons/build/generate_powerkiller_scripts.py",
+    "rename:tweaks": "python tweaks/jsons/build/rename_tweak_files.py",
+    "translate:tweaks": "python tweaks/jsons/build/translate_tweak_filenames.py",
+    "audit": "python tweaks/jsons/build/audit_tweaks.py",
+    "dist:setup": "electron-builder --win nsis",
+    "dist:portable": "electron-builder --win portable"
+  }
+}</pre>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="section" id="interface">
-      <div class="section-tag">UI</div>
-      <h2>Интерфейс</h2>
-      <ol>
-        <li><strong>Сайдбар</strong> — hover, 13 разделов</li>
-        <li><strong>Топбар</strong> — драг, поиск, кнопки</li>
-        <li><strong>Табы</strong> — под-вкладки</li>
-        <li><strong>Content</strong> — контент</li>
-        <li><strong>Статус-бар</strong> — статус</li>
-      </ol>
-    </section>
-
-    <!-- ВКЛАДКИ (сокращённо, по аналогии с исходником) -->
-
-    <section class="section" id="tab-home">
-      <div class="section-tag">Вкладка 1</div>
-      <h2>🏠 Главная</h2>
-      <ul>
-        <li>Polling CPU / GPU / RAM / диск</li>
-        <li>Быстрый переход</li>
-        <li>Карточки состояния</li>
-      </ul>
-    </section>
-
-    <section class="section" id="tab-security">
-      <div class="section-tag">Вкладка 2</div>
-      <h2>🛡️ Безопасность</h2>
-      <ul>
-        <li><strong>3 аудита:</strong> 21 + 14 + 13</li>
-        <li>Firewall, NetMon, HTML-отчёты</li>
-        <li>Автоаудит (опционально)</li>
-      </ul>
-    </section>
-
-    <section class="section" id="tab-startup">
-      <div class="section-tag">Вкладка 3</div>
-      <h2>🚀 Автозагрузка</h2>
-      <ul>
-        <li>Папки автозагрузки</li>
-        <li>Реестр <code>Run</code>, <code>RunOnce</code></li>
-        <li>Планировщик задач</li>
-        <li>Категоризация</li>
-      </ul>
-    </section>
-
-    <section class="section" id="tab-optimization">
-      <div class="section-tag">Вкладка 4</div>
-      <h2>⚡ Оптимизация</h2>
-      <ul>
-        <li><strong>7 источников твиков</strong></li>
-        <li>Вендор-панель: NVIDIA, AMD, Intel, DX, OpenGL</li>
-        <li>Пары «твик ↔ отмена»</li>
-      </ul>
-    </section>
-
-    <section class="section" id="tab-cleaner">
-      <div class="section-tag">Вкладка 5</div>
-      <h2>🧹 Очистка</h2>
-      <ul>
-        <li>Кэши шейдеров</li>
-        <li>Логи Windows</li>
-        <li>Кэши Windows Update</li>
-        <li>Temp, корзина</li>
-      </ul>
-    </section>
-
-    <section class="section" id="tab-fixes">
-      <div class="section-tag">Вкладка 6</div>
-      <h2>⚜️ Исправления</h2>
-      <ul>
-        <li>DISM, SFC, CHKDSK</li>
-        <li>Сброс сети</li>
-        <li>Диспетчер устройств</li>
-        <li>Hero-блок отката</li>
-      </ul>
-    </section>
-
-    <section class="section" id="tab-game">
-      <div class="section-tag">Вкладка 7</div>
-      <h2>🎮 Игровой режим 2.0</h2>
-
-      <h3>📦 Готовые планы (14)</h3>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>План</th><th>Описание</th></tr></thead>
-          <tbody>
-            <tr><td><code>Amit_v1_lowlatency</code></td><td>Низкая задержка ввода</td></tr>
-            <tr><td><code>Amit_v2_extreme performance</code></td><td>Максимум</td></tr>
-            <tr><td><code>Amit_v3_low latency</code></td><td>Минимальная задержка</td></tr>
-            <tr><td><code>Atlas Power Plan</code></td><td>От AtlasOS</td></tr>
-            <tr><td><code>Bitsum Highest Performance</code></td><td>Максимум частоты</td></tr>
-            <tr><td><code>Calypto</code></td><td>Баланс</td></tr>
-            <tr><td><code>GGOSv0_8_5_Idle_Enabled</code></td><td>GGOS с idle</td></tr>
-            <tr><td><code>Light pow v</code></td><td>Лёгкий</td></tr>
-            <tr><td><code>Muren_Idle_Enabled</code></td><td>Muren с idle</td></tr>
-            <tr><td><code>Quaked Ultimate Performance Idle Off</code></td><td>Максимум, idle off</td></tr>
-            <tr><td><code>Quaked Ultimate Performance</code></td><td>Абсолютный максимум</td></tr>
-            <tr><td><code>Unixcorn_Idle_Enabled</code></td><td>Unixcorn с idle</td></tr>
-            <tr><td><code>XOS imribiy</code></td><td>От XOS</td></tr>
-            <tr><td><code>Zoyata_Low Latency</code></td><td>Для шутеров</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h3>🔧 Power Killer — 6 функций</h3>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Функция</th><th>Что делает</th></tr></thead>
-          <tbody>
-            <tr><td>🕒 Таймауты AC/DC</td><td>Запрет сна монитора/диска/системы</td></tr>
-            <tr><td>🧠 CPU Throttle off</td><td>CPU всегда на максимуме</td></tr>
-            <tr><td>⚙️ Power Throttling & Dynamic Tick</td><td>Снижение DPC latency</td></tr>
-            <tr><td>🔌 USB Power (LPM/D3Cold)</td><td>USB-порты не «засыпают»</td></tr>
-            <tr><td>🎛️ PCI D3Cold</td><td>Запрет глубокого сна GPU/NVMe</td></tr>
-            <tr><td>📓 Диагностические журналы</td><td>SleepStudy, Kernel-Processor-Power off</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="section" id="tab-vampire">
-      <div class="section-tag">Вкладка 8</div>
-      <h2>🧛 Вампир (VampireOS)</h2>
-
-      <div class="callout warn">
-        <div class="callout-icon">☠️</div>
-        <div class="callout-body">
-          <strong>Только для стационарных ПК.</strong> Часть изменений (Defender, OneDrive) <strong>необратима</strong>. Создайте точку восстановления до запуска.
+      <section id="requirements">
+        <h2>⚙️ Требования</h2>
+        <h3>Минимальные</h3>
+        <ul>
+          <li>Windows 10 версии 1809 (build 17763) или новее</li>
+          <li>Windows 11 любой версии (включая инсайдерские 25H2/26H2)</li>
+          <li>Права администратора (UAC elevation при запуске)</li>
+          <li>200 МБ свободного места на диске</li>
+          <li>Visual C++ Redistributable 2015-2022 (включён в Setup)</li>
+        </ul>
+        <h3>Рекомендуемые</h3>
+        <ul>
+          <li>SSD для ускорения обработки твиков</li>
+          <li>Точка восстановления системы перед применением</li>
+          <li>Python 3.11+ для запуска build-скриптов из интерфейса</li>
+          <li>GlazeWM + YASB установлены (для редактора конфигов)</li>
+        </ul>
+        <div class="callout warn">
+          <div class="callout-icon">⚠️</div>
+          <div class="callout-body">
+            <div class="callout-title">Backup First</div>
+            <p>
+              Перед массовыми твиками создайте точку восстановления через
+              <code>rstrui.exe</code> или вкладку «Исправления → Системные».
+              Anton Vampire автоматически создаёт бэкап служб в
+              <code>user_data/Services_Backup.reg</code>.
+            </p>
+          </div>
         </div>
-      </div>
+      </section>
 
-      <p>В версии <strong>1.2.1</strong> добавлены новые твики, обновлены обои и добавлена тема <code>vampire_os</code>.</p>
+      <section id="install">
+        <h2>📦 Установка</h2>
+        <h3>Вариант 1: NSIS Setup</h3>
+        <ol>
+          <li>Скачайте <code>Anton.Vampire.Setup.1.3.0.exe</code> с GitHub Releases.</li>
+          <li>Запустите установщик (требуется UAC).</li>
+          <li>Следуйте мастеру: выбор папки, ярлыки, ассоциации.</li>
+          <li>Запустите Anton Vampire из меню Пуск.</li>
+        </ol>
+        <h3>Вариант 2: Portable RAR</h3>
+        <ol>
+          <li>Скачайте <code>Anton.Vampire.Portable.1.3.0.rar</code>.</li>
+          <li>Распакуйте в любую папку (например, <code>C:\AntonVampire\</code>).</li>
+          <li>Запустите <code>Anton.Vampire.exe</code> с правами администратора.</li>
+          <li>Все настройки сохраняются в <code>user_data/</code> рядом с <code>.exe</code>.</li>
+        </ol>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="lang">cmd · silent install</span>
+            <button class="copy-btn" data-copy-target="install-cmd">📋 Copy</button>
+          </div>
+<pre id="install-cmd"><span class="c">:: Тихая установка NSIS</span>
+Anton.Vampire.Setup.1.3.0.exe /S /D=C:\AntonVampire
 
-      <h3>📦 Новые твики (11 отдельных BAT-файлов)</h3>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Иконка</th><th>Название</th><th>Что делает</th></tr></thead>
-          <tbody>
-            <tr><td>🔔</td><td>Уведомления</td><td>Отключает центр уведомлений, WpnService, звуки, тосты, живые плитки.</td></tr>
-            <tr><td>🔄</td><td>Windows Update</td><td>Скрывает уведомления об обновлениях (баннеры, иконку в трее, кнопку перезагрузки). Сам WU не отключается.</td></tr>
-            <tr><td>🛡️</td><td>Smart App Control</td><td>Отключает SAC (VerifiedAndReputablePolicyState=0). Блокирует самописные утилиты. ⚠️ Необратимо без переустановки Windows.</td></tr>
-            <tr><td>🔍</td><td>Search Indexing</td><td>Останавливает службу WSearch. Индексатор перестаёт жрать CPU/диск. Побочка: поиск только по именам файлов.</td></tr>
-            <tr><td>🎮</td><td>Xbox Game Bar</td><td>Отключает Game DVR, оверлей Xbox, Win+G, фоновую запись. Убирает конфликты с MSI Afterburner, OBS и +1–5% FPS.</td></tr>
-            <tr><td>📦</td><td>Store AutoUpdate</td><td>Отключает автообновление Store (AutoDownload=4, DisableOSUpgrade=1). Приложения обновляются только вручную.</td></tr>
-            <tr><td>🔁</td><td>Auto-Reboot</td><td>Запрещает авто-перезагрузку после обновлений (NoAutoRebootWithLoggedOnUsers=1). Windows не ребутится посреди игры.</td></tr>
-            <tr><td>📥</td><td>DevHome & Outlook</td><td>Блокирует автоустановку DevHome и Outlook (UScheduler\DevHomeUpdate workCompleted=1).</td></tr>
-            <tr><td>🧠</td><td>Kernel Paging</td><td>Отключает пейджинг ядра (DisablePagingExecutive=1) и объединение страниц. Лучше отклик на 16+ ГБ RAM. ⚠️ На 8 ГБ может стать хуже.</td></tr>
-            <tr><td>📊</td><td>MSRT Telemetry</td><td>Отключает телеметрию MSRT (DontReportInfectionInformation=1). На сам Defender не влияет.</td></tr>
-            <tr><td>📵</td><td>Background UWP</td><td>Глобально отключает фоновые UWP-приложения (GlobalUserDisabled=1). Store, Почта, Калькулятор, OneDrive не просыпаются в фоне.</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h3>⚡ Кнопки питания</h3>
-      <ul>
-        <li><strong>УБИТЬ KCAS И XEON</strong> — десктопы</li>
-        <li><strong>РЕЖИМ ДЕДА</strong> — ноутбуки</li>
-        <li><strong>↺</strong> — откат к Balanced</li>
-      </ul>
-    </section>
-
-    <section class="section" id="tab-power">
-      <div class="section-tag">Вкладка 9</div>
-      <h2>🔋 Электропитание</h2>
-      <p>Управление схемами и твиками питания.</p>
-
-      <h3>Источники (100+ схем)</h3>
-      <ul>
-        <li>📦 <strong>Стандартные</strong> — Power Killer + таблица + разбор powercfg</li>
-        <li>🟢 <strong>XOS-Tweaks</strong></li>
-        <li>💀 <strong>ImmortalOS-Tweaks</strong></li>
-        <li>🟣 <strong>SystemX-Tweaks</strong></li>
-        <li>🎩 <strong>Igromanoff-Tweaks</strong></li>
-        <li>👑 <strong>VainOS-Tweaks</strong></li>
-        <li>🔷 <strong>SynergyOS-Tweaks</strong></li>
-        <li>📁 <strong>Другое</strong></li>
-      </ul>
-
-      <h3>Power Killer — карточки</h3>
-      <p>Каждая из 6 функций — отдельная карточка. Внизу — «↩ Откатить все настройки».</p>
-
-      <h3>Планы VampireOS</h3>
-      <p>Master-detail с 8 планами. Кнопка «📖 Как это работает» открывает модальное окно с разбором <code>powercfg</code>.</p>
-    </section>
-
-    <section class="section" id="tab-services">
-      <div class="section-tag">Вкладка 10</div>
-      <h2>⚙️ Менеджер служб</h2>
-      <ul>
-        <li><strong>Таблица</strong>: имя, описание, статус, действия, теги сборок</li>
-        <li><strong>Поиск</strong></li>
-        <li><strong>Массовое управление</strong></li>
-        <li><strong>Статусы</strong> через <code>Get_Services_Status.bat</code></li>
-        <li><strong>Кнопки</strong> ▶ Вкл / ⏹ Выкл</li>
-        <li><strong>Бэкап</strong> <code>Services_Backup.reg</code></li>
-        <li><strong>Теги сборок</strong></li>
-      </ul>
-    </section>
-
-    <section class="section" id="tab-customization">
-      <div class="section-tag">Вкладка 11</div>
-      <h2>🎨 Кастомизация</h2>
-      <ul>
-        <li>Курсоры с превью</li>
-        <li>4 источника твиков</li>
-        <li>Кэш в <code>extreme_data/cursors_cache/</code></li>
-        <li>7za.exe для распаковки</li>
-        <li>Новые обои в 1.2.1</li>
-      </ul>
-    </section>
-
-    <section class="section" id="tab-uninstaller">
-      <div class="section-tag">Вкладка 12</div>
-      <h2>📦 Приложения</h2>
-      <ul>
-        <li>Appx</li>
-        <li>Defender / Edge / OneDrive / WebView2</li>
-        <li>Removal-батники</li>
-        <li>Фильтры</li>
-      </ul>
-    </section>
-
-    <section class="section" id="tab-settings">
-      <div class="section-tag">Вкладка 13</div>
-      <h2>⚙️ Настройки</h2>
-      <ul>
-        <li><strong>Внешний вид</strong> — тема, CSS-стиль, стекло</li>
-        <li><strong>Шрифты</strong> — 6 слотов, веса</li>
-        <li><strong>Интерфейс</strong> — чекбоксы, звук, 7 режимов запуска</li>
-        <li><strong>Утилиты</strong> — сборщики JSON</li>
-        <li><strong>Обои</strong> — файлы, URL, папка (обновлены в 1.2.1)</li>
-        <li><strong>О программе</strong> — версия, лицензия, сброс</li>
-      </ul>
-    </section>
-
-    <!-- ============ POWERCFG (ПОДРОБНАЯ ДОКУМЕНТАЦИЯ) ============ -->
-
-    <section class="section" id="pc-arch">
-      <div class="section-tag">Powercfg · 1</div>
-      <h2>Архитектура скрипта</h2>
-      <p>Скрипт написан на Batch и использует <code>powercfg.exe</code>. Каждый блок, создающий план, следует единому шаблону:</p>
-      <ol>
-        <li><strong>Проверка существования:</strong> <code>powercfg /list | findstr /i "%GUID%" >nul</code> + <code>if not errorlevel 1</code> — предотвращает повторное создание.</li>
-        <li><strong>Создание (дублирование):</strong> <code>powercfg /duplicatescheme &lt;базовый_GUID&gt; %GUID%</code> — клонирует один из трёх стандартных планов: «Сбалансированный» (<code>381b4222-...</code>), «Высокая производительность» (<code>8c5e7fda-...</code>), «Экономия энергии» (<code>a1841308-...</code>).</li>
-        <li><strong>Переименование:</strong> <code>powercfg /changename %GUID% "Имя" "Описание"</code>.</li>
-        <li><strong>Настройка параметров:</strong> <code>powercfg /setacvalueindex</code> (AC) и <code>/setdcvalueindex</code> (DC).</li>
-      </ol>
-      <p>Подавление <code>&gt;nul</code> убирает техвывод. <code>2&gt;&amp;1</code> — страховка от неподдерживаемых параметров (виртуалки, старое железо).</p>
-
-      <div class="callout info">
-        <div class="callout-icon">ℹ</div>
-        <div class="callout-body">
-          <strong>AC</strong> — питание от сети. <strong>DC</strong> — от батареи. Windows хранит два набора значений для каждой схемы, поэтому в BAT-файлах почти всегда дублируются AC/DC-вызовы. На десктопе DC-значения не применяются, на ноутбуке — критичны.
+<span class="c">:: Portable — распаковка и запуск</span>
+7z x Anton.Vampire.Portable.1.3.0.rar -o"C:\AntonVampire"
+cd /d C:\AntonVampire
+Anton.Vampire.exe --admin</pre>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="section" id="pc-subgroups">
-      <div class="section-tag">Powercfg · 2</div>
-      <h2>Группы настроек (Subgroup GUIDs)</h2>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>GUID</th><th>Псевдоним</th><th>Назначение</th></tr></thead>
-          <tbody>
-            <tr><td><code>54533251-82be-4824-96c1-47b60b740d00</code></td><td><code>SUB_PROCESSOR</code></td><td>Питание процессора: min/max state, idle, boost, EPP, парковка ядер.</td></tr>
-            <tr><td><code>7516b95f-f776-4464-8c53-06167f40cc99</code></td><td><code>SUB_VIDEO</code></td><td>Питание дисплея: тайм-аут, адаптивная яркость.</td></tr>
-            <tr><td><code>0012ee47-9041-4b5d-9b77-535fba8b1442</code></td><td><code>SUB_DISK</code></td><td>Питание дисков: тайм-аут отключения.</td></tr>
-            <tr><td><code>2a737441-1930-4402-8d77-b2bebba308a3</code></td><td><code>SUB_USB</code></td><td>Питание USB: выборочная приостановка.</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+      <section id="interface">
+        <h2>🎨 Интерфейс</h2>
+        <p>
+          Anton Vampire построен по принципам <strong>Material You (Material 3 Expressiv)</strong>
+          с готической палитрой: глубокий чёрный фон, кроваво-красные акценты,
+          стальной серый, ледяной голубой и глубокий синий.
+        </p>
+        <h3>Эстетика</h3>
+        <ul>
+          <li>Скругления 16-32px на всех карточках и кнопках</li>
+          <li>Tonal-контейнеры (primary/secondary/tertiary containers)</li>
+          <li>State layers — hover/press/focus с прозрачностью 8-12%</li>
+          <li>Elevation shadows — 5 уровней теней от Material spec</li>
+          <li>Backdrop blur на навигации (saturate 180% + blur 20px)</li>
+          <li>Градиентный текст (silver для бренда, blood для акцентов)</li>
+          <li>Кроваво-красная луна в hero-секции с пульсирующим glow</li>
+        </ul>
+        <h3>Шрифты</h3>
+        <ul>
+          <li><strong>Inter</strong> — основной шрифт интерфейса (веса 300-900)</li>
+          <li><strong>JetBrains Mono</strong> — код, пути, технические данные</li>
+          <li>6 шрифтовых слотов (heading/body/mono × latin/cyr)</li>
+        </ul>
+        <h3>Звуки и эффекты</h3>
+        <ul>
+          <li>Web Audio API: click, hover, success, error</li>
+          <li>Toast-уведомления с автоисчезанием</li>
+          <li>Панель лога с автопрокруткой и стримом вывода</li>
+          <li>Splash-screen с прогрессом инициализации</li>
+          <li>Эффект стекла: <code>none</code> / <code>glass</code> / <code>aero</code> (Mica/Acrylic)</li>
+        </ul>
+      </section>
 
-    <section class="section" id="pc-settings">
-      <div class="section-tag">Powercfg · 3</div>
-      <h2>Конкретные параметры (Setting GUIDs)</h2>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>GUID</th><th>Псевдоним</th><th>Описание</th><th>Диапазон / значения</th></tr></thead>
-          <tbody>
-            <tr><td><code>893dee8e-2bef-41e0-89c6-b55d0929964c</code></td><td><code>PROCTHROTTLEMIN</code></td><td>Минимальное состояние CPU (%)</td><td>0–100</td></tr>
-            <tr><td><code>bc5038f7-23e0-4960-96da-33abaf5935ec</code></td><td><code>PROCTHROTTLEMAX</code></td><td>Максимальное состояние CPU (%)</td><td>0–100</td></tr>
-            <tr><td><code>3c0bc021-c8a8-4e07-a973-6b14cbcb2b7e</code></td><td><code>VIDEOIDLE</code></td><td>Отключение дисплея (сек)</td><td>0–4294967295; <code>900</code>=15м, <code>0</code>=никогда</td></tr>
-            <tr><td><code>5d76a2ca-e8c0-402f-a133-2158492d58ad</code></td><td><code>IDLEDISABLE</code></td><td>Запрет простоя (C-states)</td><td><code>0</code>=разрешён, <code>1</code>=запрещён</td></tr>
-            <tr><td><code>465e1f50-b610-473a-ab58-00d1077dc418</code></td><td><code>PERFBOOSTMODE</code></td><td>Режим Turbo Boost</td><td><code>0</code>=off, <code>1</code>=on, <code>2</code>=aggressive</td></tr>
-            <tr><td><code>40fbefc7-2e9d-4d25-a185-0cfd8574bac6</code></td><td><code>PERFBOOSTPOL</code></td><td>Политика Turbo Boost</td><td><code>0</code>=низкая, <code>1</code>=высокая</td></tr>
-            <tr><td><code>36687f9e-e3a5-4dbf-b1dc-15eb381c6863</code></td><td><code>PERFEPP</code></td><td>Energy Performance Preference</td><td><code>0</code>=performance, <code>100</code>=efficiency</td></tr>
-            <tr><td><code>be337238-0d82-4146-a960-4f3749d470c7</code></td><td><code>PERFDISTRIBUTETYPE</code></td><td>Распределение по ядрам</td><td><code>0</code>=auto, <code>1</code>=perf, <code>2</code>=aggressive</td></tr>
-            <tr><td><code>94d3a615-a899-4ac5-ae2b-e4d8f634367f</code></td><td><code>SYSCOOLPOL</code></td><td>Политика охлаждения</td><td><code>0</code>=passive, <code>1</code>=active</td></tr>
-            <tr><td><code>0cc5b647-c1df-4637-891a-dec35c318583</code></td><td><code>CPMINCORES</code></td><td>Мин. непаркованных ядер (%)</td><td>0–100; <code>100</code>=все активны</td></tr>
-            <tr><td><code>ea062031-0e34-4ff1-9b6d-eb1059334028</code></td><td><code>CPMAXCORES</code></td><td>Макс. паркованных ядер (%)</td><td>0–100; <code>100</code>=парковка запрещена</td></tr>
-            <tr><td><code>6738e2c4-e8a5-4a42-b16a-e040e769756e</code></td><td><code>DISKIDLE</code></td><td>Отключение диска (сек)</td><td>0–4294967295; <code>0</code>=никогда</td></tr>
-            <tr><td><code>48e6b7a6-50f5-4782-a5d4-53bb8f07e226</code></td><td><code>USBSUSPEND</code></td><td>Выборочная приостановка USB</td><td><code>0</code>=off, <code>1</code>=on</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+      <section id="tabs">
+        <h2>🗂 13 вкладок</h2>
+        <p>
+          Anton Vampire содержит 13 функциональных вкладок, каждая со своим набором
+          твиков, конфигурацией и предзагрузкой. Ниже — подробное описание каждой.
+        </p>
+      </section>
 
-    <section class="section" id="pc-plans">
-      <div class="section-tag">Powercfg · 4</div>
-      <h2>Детальный разбор каждого плана</h2>
+      <section id="tab-01">
+        <h3>🏠 01 · Главная</h3>
+        <p>Стартовая страница с приветствием и живым мониторингом системы.</p>
+        <ul>
+          <li>Polling CPU/GPU/RAM/диск каждые 2 секунды через <code>hardware:stats</code></li>
+          <li>Splash-screen с прогрессом инициализации</li>
+          <li>Карточки быстрого доступа к популярным вкладкам</li>
+          <li>Кнопка «Применить всё» с подтверждением</li>
+        </ul>
+      </section>
 
-      <h3>3.1. Balanced Performance</h3>
-      <p><strong>База:</strong> <code>381b4222-f694-41f0-9685-ff5bb260df2e</code> (Сбалансированный).</p>
-      <p><strong>Назначение:</strong> повседневная работа с небольшим смещением в сторону отзывчивости.</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Параметр</th><th>AC</th><th>DC</th><th>Эффект</th></tr></thead>
-          <tbody>
-            <tr><td><code>VIDEOIDLE</code></td><td>900 (15 мин)</td><td>300 (5 мин)</td><td>Экран гаснет реже от сети, быстрее от батареи.</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p><strong>Итог:</strong> стабильный план без агрессивных вмешательств. Офис, браузинг, мультимедиа.</p>
+      <section id="tab-02">
+        <h3>🛡️ 02 · Безопасность</h3>
+        <p>Три аудита безопасности + Firewall менеджер + Network Monitor.</p>
+        <h4>Аудиты</h4>
+        <ul>
+          <li><strong>Защита</strong> — 21 проверка (UAC, Defender, SmartScreen, BitLocker)</li>
+          <li><strong>Приватность</strong> — 14 проверок (телеметрия, реклама, Cortana)</li>
+          <li><strong>Удобство</strong> — 13 проверок (комфортные тумблеры)</li>
+        </ul>
+        <p>Парсинг формата <code>ITEM|severity|id|name|result|expected</code>. HTML-отчёты через Save Dialog.</p>
+        <h4>Firewall</h4>
+        <ul>
+          <li>Список правил с поиском и фильтрами</li>
+          <li>Добавление/удаление правил для выбранного <code>.exe</code></li>
+          <li>Переключение профиля (Domain/Private/Public)</li>
+        </ul>
+        <h4>NetMon</h4>
+        <ul>
+          <li>Снапшот активных соединений</li>
+          <li>Список открытых портов</li>
+          <li>Resolve hostname для IP-адресов</li>
+        </ul>
+      </section>
 
-      <h3>3.2. Maximum Performance</h3>
-      <p><strong>База:</strong> <code>8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c</code> (Высокая производительность).</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Параметр</th><th>AC</th><th>DC</th><th>Эффект</th></tr></thead>
-          <tbody>
-            <tr><td><code>VIDEOIDLE</code></td><td>900 (15 мин)</td><td>600 (10 мин)</td><td>Компромисс для игр без розетки.</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p><strong>Итог:</strong> усиленная стандартная схема, безопасна.</p>
+      <section id="tab-03">
+        <h3>🚀 03 · Автозагрузка</h3>
+        <p>Полный менеджер автозагрузки с категоризацией по источникам.</p>
+        <ul>
+          <li>Папка <code>%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup</code></li>
+          <li>Реестр: <code>HKCU\...\Run</code>, <code>HKLM\...\Run</code>, <code>RunOnce</code></li>
+          <li>Task Scheduler задачи</li>
+          <li>Службы со <code>Start=2</code> (Automatic)</li>
+          <li>Действия: включить / отключить / удалить</li>
+          <li>Категоризация: System / User / Suspicious</li>
+        </ul>
+      </section>
 
-      <h3>3.3. Power Saving</h3>
-      <p><strong>База:</strong> <code>a1841308-3541-4fab-bc81-f71556f20b4a</code> (Экономия энергии).</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Параметр</th><th>AC</th><th>DC</th><th>Эффект</th></tr></thead>
-          <tbody>
-            <tr><td><code>VIDEOIDLE</code></td><td>300 (5 мин)</td><td>120 (2 мин)</td><td>Агрессивное отключение экрана.</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p><strong>Итог:</strong> усиленная стандартная схема энергосбережения. Максимальная автономность.</p>
+      <section id="tab-04">
+        <h3>⚡ 04 · Оптимизация</h3>
+        <p>7 источников оптимизации + вендор-панель.</p>
+        <h4>Источники</h4>
+        <ul>
+          <li>AtlasOS Optimization</li>
+          <li>MartyFiles Tweaks</li>
+          <li>RapidOS Optimization</li>
+          <li>ReviOS Optimization</li>
+          <li>SynergyOS Tweaks</li>
+          <li>VainOS Tweaks</li>
+          <li>XOS Optimization</li>
+        </ul>
+        <h4>Вендор-панель</h4>
+        <p>Отдельные твики для видеокарт: NVIDIA, AMD, Intel, DirectX, OpenGL.</p>
+      </section>
 
-      <h3>3.4. NFS Racing</h3>
-      <p><strong>База:</strong> Высокая производительность.</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Параметр</th><th>AC</th><th>DC</th><th>Что делает</th></tr></thead>
-          <tbody>
-            <tr><td><code>PROCTHROTTLEMIN</code></td><td>100</td><td>100</td><td>CPU не опускается ниже 100% — исключает «провалы» частоты.</td></tr>
-            <tr><td><code>PROCTHROTTLEMAX</code></td><td>100</td><td>100</td><td>Снимает искусственный потолок.</td></tr>
-            <tr><td><code>CPMINCORES</code></td><td>100</td><td>100</td><td>Все ядра остаются незапаркованными.</td></tr>
-            <tr><td><code>VIDEOIDLE</code></td><td>900</td><td>600</td><td>Экран не гаснет 15/10 минут.</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p><strong>Итог:</strong> «зажимает» CPU в состояние максимальной готовности. Ровный фреймтайм, но выше нагрев и расход.</p>
+      <section id="tab-05">
+        <h3>🧹 05 · Очистка</h3>
+        <p>12 секций очистки с предпросмотром освобождаемого места.</p>
+        <ul>
+          <li>Шейдеры: NVIDIA, AMD, Intel, DirectX, All</li>
+          <li>Кэши: DNS, iconcache, thumbcache, fontcache, explorer</li>
+          <li>Логи: CBS, Events, System, WER Reports</li>
+          <li>Windows Update: download cache, datastore, service restart</li>
+          <li>Temp: user, windows, all</li>
+          <li>WinSxS: analyze, cleanup, resetbase</li>
+          <li>Браузеры: Edge, Chrome, Discord, Epic, Steam</li>
+          <li>Store cache (wsreset), BlueStacks logs</li>
+          <li>Recycle Bin, crash dumps, memory dumps</li>
+          <li>Driver duplicates, temp drivers</li>
+          <li>Downloads folder, Windows.old</li>
+          <li>Defender cache, catroot2 reset</li>
+        </ul>
+      </section>
 
-      <h3>3.5. Shooter Low-Latency</h3>
-      <p>Наследует <strong>NFS Racing</strong> и добавляет:</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Параметр</th><th>AC</th><th>DC</th><th>Что делает</th></tr></thead>
-          <tbody>
-            <tr><td><code>PERFBOOSTMODE</code></td><td>2</td><td>2</td><td>Агрессивный Turbo Boost — повышение при малейшей нагрузке.</td></tr>
-            <tr><td><code>PERFBOOSTPOL</code></td><td>1</td><td>1</td><td>Высокая политика буста — «жадность» до частоты.</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p><strong>Итог:</strong> отзывчивее в пиковых нагрузках. Теоретически ниже задержка между действием и реакцией.</p>
-
-      <h3>3.6. Minimal Input Lag</h3>
-      <p>Наследует <strong>Shooter Low-Latency</strong> и добавляет:</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Параметр</th><th>AC</th><th>DC</th><th>Что делает</th></tr></thead>
-          <tbody>
-            <tr><td><code>IDLEDISABLE</code></td><td>1</td><td>1</td><td>Полный запрет C-states. Ядра всегда в C0.</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p><strong>Итог:</strong> самый агрессивный профиль по отклику. Только для десктопов с хорошим охлаждением. На ноутбуках — быстрый разряд и нагрев.</p>
-
-      <h3>3.7. Energetic Death</h3>
-      <p>Объединяет почти все агрессивные настройки:</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Параметр</th><th>AC/DC</th><th>Значение</th><th>Эффект</th></tr></thead>
-          <tbody>
-            <tr><td><code>PROCTHROTTLEMIN/MAX</code></td><td>оба</td><td>100/100</td><td>CPU всегда на 100%.</td></tr>
-            <tr><td><code>CPMINCORES</code></td><td>оба</td><td>100</td><td>Все ядра активны.</td></tr>
-            <tr><td><code>IDLEDISABLE</code></td><td>оба</td><td>1</td><td>Простой запрещён.</td></tr>
-            <tr><td><code>PERFBOOSTMODE</code></td><td>оба</td><td>2</td><td>Агрессивный Turbo Boost.</td></tr>
-            <tr><td><code>PERFBOOSTPOL</code></td><td>оба</td><td>0</td><td>Низкая политика буста в паре с агрессивным режимом.</td></tr>
-            <tr><td><code>PERFEPP</code></td><td>оба</td><td>0</td><td>Максимальный сдвиг в сторону производительности (Intel Speed Shift).</td></tr>
-            <tr><td><code>PERFDISTRIBUTETYPE</code></td><td>оба</td><td>2</td><td>Агрессивное распределение по ядрам.</td></tr>
-            <tr><td><code>SYSCOOLPOL</code></td><td>оба</td><td>1</td><td>Активное охлаждение — вентилятор раньше.</td></tr>
-            <tr><td><code>VIDEOIDLE</code></td><td>оба</td><td>0</td><td>Экран никогда не отключается.</td></tr>
-            <tr><td><code>DISKIDLE</code></td><td>оба</td><td>0</td><td>Диски никогда не отключаются.</td></tr>
-            <tr><td><code>USBSUSPEND</code></td><td>оба</td><td>0</td><td>USB-порты всегда под питанием.</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p><strong>Итог:</strong> система на пределе возможностей. Энергопотребление и тепло — максимальны. Не для ноутбуков и слабого охлаждения.</p>
-
-      <h3>3.8. Power Killer</h3>
-      <p>Наследует <strong>Energetic Death</strong> и добавляет:</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Параметр</th><th>AC/DC</th><th>Значение</th><th>Эффект</th></tr></thead>
-          <tbody>
-            <tr><td><code>CPMAXCORES</code></td><td>оба</td><td>100</td><td>Запрет парковки ядер. Вместе с <code>CPMINCORES = 100</code> — ни одно ядро не припарковано.</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p><strong>Итог:</strong> максимально возможная конфигурация. Разница с Energetic Death минимальна, заметна только на многоядерных CPU.</p>
-    </section>
-
-    <section class="section" id="pc-notes">
-      <div class="section-tag">Powercfg · 5</div>
-      <h2>Важные замечания и предостережения</h2>
-      <ol>
-        <li><strong>Скрытые параметры.</strong> Многие GUID (<code>PERFEPP</code>, <code>IDLEDISABLE</code>, <code>PERFBOOSTMODE</code>) по умолчанию скрыты в GUI «Электропитание». <code>powercfg</code> меняет их напрямую, но после создания плана они не будут видны в настройках без правки реестра.</li>
-        <li><strong>Аппаратная зависимость.</strong> Эффект от <code>PERFEPP</code>, <code>PERFBOOSTMODE</code>, <code>PERFDISTRIBUTETYPE</code> зависит от архитектуры CPU (Intel Speed Shift, AMD CPPC) и прошивки (BIOS/UEFI). На старом оборудовании команды могут быть проигнорированы.</li>
-        <li><strong>Риски перегрева и нестабильности.</strong> Планы <code>Minimal Input Lag</code>, <code>Energetic Death</code> и <code>Power Killer</code> отключают энергосбережение. На ноутбуках и ПК с недостаточным охлаждением — троттлинг по температуре, нестабильная работа, сокращение срока службы.</li>
-        <li><strong>Отсутствие автоматического применения.</strong> Скрипт <strong>создаёт</strong> планы, но не активирует их. Для использования выберите план вручную или командой <code>powercfg /setactive &lt;GUID&gt;</code>.</li>
-        <li><strong>Идемпотентность.</strong> Повторный запуск не создаёт дубликатов, но и <strong>не обновляет</strong> настройки уже существующего плана, если они были изменены вручную.</li>
-      </ol>
-    </section>
-
-    <section class="section" id="pc-summary">
-      <div class="section-tag">Powercfg · 6</div>
-      <h2>Сводная таблица планов</h2>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>План</th><th>База</th><th>Ключевая особенность</th><th>Рекомендуемое использование</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Balanced Performance</strong></td><td>Сбалансированный</td><td>Увеличенный тайм-аут дисплея</td><td>Офис, браузинг, мультимедиа</td></tr>
-            <tr><td><strong>Maximum Performance</strong></td><td>Высокая производительность</td><td>Усиленный стандартный профиль</td><td>Игры, тяжёлое ПО</td></tr>
-            <tr><td><strong>Power Saving</strong></td><td>Экономия энергии</td><td>Агрессивное отключение экрана</td><td>Максимальная автономность</td></tr>
-            <tr><td><strong>NFS Racing</strong></td><td>Высокая производительность</td><td>100% мин/макс CPU, все ядра активны</td><td>Гонки, стабильный фреймтайм</td></tr>
-            <tr><td><strong>Shooter Low-Latency</strong></td><td>Высокая производительность</td><td>Агрессивный Turbo Boost</td><td>Соревновательные шутеры</td></tr>
-            <tr><td><strong>Minimal Input Lag</strong></td><td>Высокая производительность</td><td>Запрет простоя (C-states)</td><td>Киберспорт (десктоп)</td></tr>
-            <tr><td><strong>Energetic Death</strong></td><td>Высокая производительность</td><td>EPP=0, активное охлаждение</td><td>Экстрим / бенчмарки</td></tr>
-            <tr><td><strong>Power Killer</strong></td><td>Высокая производительность</td><td>Запрет парковки ядер</td><td>Максимум многопотока</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- МЕХАНИКИ -->
-
-    <section class="section" id="themes">
-      <div class="section-tag">Механика</div>
-      <h2>Темы и шрифты</h2>
-      <p>В <code>renderer/themes.js</code> — объект <code>THEMES</code> (~100+ ключей) и <code>THEMES_META.groups</code> (12 групп). Применение — <code>applyTheme(name, unified, sidebarOpacity)</code>.</p>
-      
-      <p>Начиная с версии <strong>1.2.0-beta</strong> темой по умолчанию является <code>vampire_the_masquerade</code>, которая заменила <code>catppuccin_mocha</code>.</p>
-
-      <p>В версии <strong>1.2.1</strong> добавлена новая тема <code>vampire_os</code> (черный фон с ярко-красным акцентом).</p>
-
-      <h3>Было по умолчанию (до 1.2.0-beta):</h3>
-      <pre><code>catppuccin_mocha: {
-  bg: '#1e1e2e', bgAlt: '#181825', card: '#181825', cardHover: '#313244',
-  border: '#45475a', fg: '#cdd6f4', fgMuted: '#a6adc8',
-  accent: '#cba6f7', accent2: '#b4befe', accentText: '#11111b',
-  success: '#a6e3a1', warning: '#f9e2af', danger: '#f38ba8', info: '#89dceb'
-}</code></pre>
-
-      <h3>Стало по умолчанию (с 1.2.0-beta):</h3>
-      <pre><code>vampire_the_masquerade: {
-  bg: '#0a0508', bgAlt: '#120a0f', card: '#1a0f16', cardHover: '#24141d',
-  border: '#8b0000', fg: '#e8d5d5', fgMuted: '#9a7a7a',
-  accent: '#b30000', accent2: '#7a0000', accentText: '#ffffff',
-  success: '#4a7a4a', warning: '#b8860b', danger: '#cc0000', info: '#5c5c8a'
-}</code></pre>
-
-      <h3>Новая тема в 1.2.1:</h3>
-      <pre><code>vampire_os: {
-  bg: '#080000', bgAlt: '#120303', card: '#180505', cardHover: '#220808',
-  border: '#4a0000', fg: '#e6e6e6', fgMuted: '#9e8a8a',
-  accent: '#ff0022', accent2: '#8b0000', accentText: '#ffffff',
-  success: '#2e7d32', warning: '#b8860b', danger: '#cc0000', info: '#5c6bc0'
-}</code></pre>
-
-      <h3>Группы тем (12)</h3>
-      <ul>
-        <li>🎨 Material 3</li>
-        <li>☀️ Светлые (Cosmo, Flatly, Litera, Minty, Lumen, ...)</li>
-        <li>🌗 Тёмные версии</li>
-        <li>🌑 ttkbootstrap (Darkly, Superhero, Solar, Cyborg, Vapor)</li>
-        <li>⚡ От разработчика (Cyberpunk, Hacker, Palenight, ...)</li>
-        <li>🩸 От Антона (Extreme, NewHone, Nord)</li>
-        <li>💀 От Русланчика (Wincry, ...)</li>
-        <li>✨ Новые тёмные (BloodMoon, Abyss, Dracula, ...)</li>
-        <li>🎯 Curated 2.0 — тёмные и светлые</li>
-        <li>🎮 Игровые (Vampire: The Masquerade, CS, Diablo, Cyberpunk)</li>
-        <li>🐱 Catppuccin ×4</li>
-        <li>🌙 Dark Reader ×22</li>
-      </ul>
-
-      <h3>Шрифты</h3>
-      <pre><code>font_heading_latin: 'Silkscreen',
-font_heading_cyr:   'JetBrains Mono',
-font_body_latin:    'JetBrains Mono',
-font_body_cyr:      'JetBrains Mono',
-font_mono:          'JetBrains Mono',
-heading_font_size:  15,
-body_font_size:     13,
-heading_font_weight: 700,
-body_font_weight:    400</code></pre>
-    </section>
-
-    <section class="section" id="styles">
-      <div class="section-tag">Механика</div>
-      <h2>CSS-стили (8)</h2>
-      <p>В <code>renderer/styles/style-loader.js</code> — объект <code>STYLES</code> и <code>applyStyle(id)</code>. Старый <code>&lt;link&gt;</code> полностью удаляется.</p>
-      <p>В версии <strong>1.2.0-beta</strong> был обновлен логотип программы и внесены изменения в стили.</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>ID</th><th>Название</th><th>Файл</th></tr></thead>
-          <tbody>
-            <tr><td><code>default</code></td><td>🎨 Material 3</td><td><code>src/styles/default.css</code></td></tr>
-            <tr><td><code>pixel</code></td><td>🕹 Pixel Style</td><td><code>src/styles/pixel.css</code></td></tr>
-            <tr><td><code>material3</code></td><td>✨ Material You</td><td><code>src/styles/material3.css</code></td></tr>
-            <tr><td><code>kitty</code></td><td>🎀 Pretty Kitty Pixel</td><td><code>src/styles/kitty.css</code></td></tr>
-            <tr><td><code>cyberpunk</code></td><td>🌆 Cyberpunk 2077</td><td><code>src/styles/cyberpunk.css</code></td></tr>
-            <tr><td><code>minipunk</code></td><td>📟 Mini Punk</td><td><code>src/styles/minipunk.css</code></td></tr>
-            <tr><td><code>altpunk</code></td><td>⚡ Alt Punk</td><td><code>src/styles/altpunk.css</code></td></tr>
-            <tr><td><code>materialmini</code></td><td>📐 Material Mini <span style="color:var(--success)">← default</span></td><td><code>src/styles/materialmini.css</code></td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="section" id="checkboxes">
-      <div class="section-tag">Механика</div>
-      <h2>Режимы чекбоксов</h2>
-      <ul>
-        <li><code>regular</code> — Hone</li>
-        <li><code>rectangle</code> — All Tweaker</li>
-        <li><code>wide</code> — BoosterX</li>
-        <li><code>expandable</code> — Sapphire</li>
-      </ul>
-    </section>
-
-    <section class="section" id="runner">
-      <div class="section-tag">Механика</div>
-      <h2>Запуск твиков</h2>
-      <p>7 режимов: <code>default</code> · <code>no_launcher</code> · <code>launcher</code> · <code>powerrun</code> · <code>nsudolg</code> · <code>minsudo</code> · <code>cmd</code>.</p>
-      <h3>Патчинг <code>.bat</code></h3>
-      <ul>
-        <li>Вырезаются <code>pause</code> / <code>timeout</code> / <code>choice</code></li>
-        <li><code>start</code> → <code>start /b ""</code></li>
-      </ul>
-      <h3>Таймаут</h3>
-      <p>По умолчанию <code>tweak_timeout_ms: 300000</code> (5 минут).</p>
-    </section>
-
-    <section class="section" id="sources">
-      <div class="section-tag">Механика</div>
-      <h2>Источники и пары</h2>
-      <ul>
-        <li><code>renderSources(host, sources[])</code></li>
-        <li><code>loadSourceData(src)</code></li>
-        <li><code>buildPairMap(files, cancels)</code></li>
-        <li><code>coreName(filename)</code></li>
-      </ul>
-    </section>
-
-    <section class="section" id="preload">
-      <div class="section-tag">Механика</div>
-      <h2>Preload и lazy</h2>
-      <ul>
-        <li><code>lazy_tabs: true</code></li>
-        <li><code>preload_heavy_tabs: false</code></li>
-        <li><code>preload_audits: false</code></li>
-        <li><code>security_auto_audit: true</code></li>
-        <li><code>show_splash: true</code></li>
-      </ul>
-    </section>
-
-    <section class="section" id="config">
-      <div class="section-tag">Справочник</div>
-      <h2>Конфиг</h2>
-      <p><code>extreme_data/settings.json</code> · UTF-8 · debounce 250 мс.</p>
-      <pre><code>{
-  "General": {
-    "theme": "vampire_the_masquerade",
-    "ui_style": "materialmini",
-    "visual_effect": "glass",
-    "font_heading_latin": "Silkscreen",
-    "font_heading_cyr": "JetBrains Mono",
-    "font_body_latin": "JetBrains Mono",
-    "font_body_cyr": "JetBrains Mono",
-    "font_mono": "JetBrains Mono",
-    "heading_font_size": 15,
-    "body_font_size": 13,
-    "heading_font_weight": 700,
-    "body_font_weight": 400,
-    "corner_radius": 12,
-    "ui_density": "comfortable",
-    "sidebar_opacity": 40,
-    "unified_button_color": true,
-    "checkbox_display_mode": "rectangle",
-    "checkbox_selection_enabled": true,
-    "show_cancel_buttons": true,
-    "tweak_execution_mode": "nsudolg",
-    "tweak_timeout_ms": 300000,
-    "lazy_tabs": true,
-    "show_splash": true,
-    "preload_heavy_tabs": false,
-    "preload_audits": false,
-    "security_auto_audit": true,
-    "logs_enabled": false,
-    "netmon_host_mode": "none",
-    "initial_tab": "main",
-    "wallpaper_last_dir": ""
-  },
-  "Window": { "fullscreen": false },
-  "Columns": { "default": 3 }
-}</code></pre>
-    </section>
-
-    <section class="section" id="portable">
-      <div class="section-tag">Справочник</div>
-      <h2>Portable mode</h2>
-      <pre><code>AntonVampire.exe
-extreme_data/
-├── settings.json
-├── logs/{user}_log_{ts}.log
-├── backgrounds/
-├── wallpapers/
-├── cursor_icons/
-├── cursors_cache/
-├── cursors_temp/
-├── config_backups/{app}/{ts}__{label}/
-└── electron_userdata/
-    ├── session/
-    ├── cache/
-    ├── chromium_logs/
-    └── crashDumps/</code></pre>
-      <p>В <code>%APPDATA%</code> и <code>%LOCALAPPDATA%</code> <strong>ничего не пишется</strong>.</p>
-    </section>
-
-    <section class="section" id="shortcuts">
-      <div class="section-tag">Справочник</div>
-      <h2>Горячие клавиши</h2>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Клавиша</th><th>Действие</th></tr></thead>
-          <tbody>
-            <tr><td><kbd>F1</kbd></td><td>Сайт проекта</td></tr>
-            <tr><td><kbd>F5</kbd></td><td>Перезагрузить renderer</td></tr>
-            <tr><td><kbd>F11</kbd></td><td>Fullscreen</td></tr>
-            <tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd></td><td>Фокус в поиск</td></tr>
-            <tr><td><kbd>Esc</kbd></td><td>Закрыть dropdown</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="section" id="faq">
-      <div class="section-tag">Справочник</div>
-      <h2>FAQ</h2>
-
-      <h3>Нужен ли Python?</h3>
-      <p>Только для сборщиков JSON через <em>Настройки → Утилиты</em>.</p>
-
-      <h3>Где хранятся настройки?</h3>
-      <p>В <code>extreme_data/settings.json</code>.</p>
-
-      <h3>Можно ли откатить VampireOS?</h3>
-      <p>Частично. Defender и OneDrive — необратимы. Для остальных — кнопка <strong>↺</strong> рядом с «Убить KCAS и Xeon» или «Режим Деда».</p>
-
-      <h3>Как добавить свой твик?</h3>
-      <ol>
-        <li>Положите файл в <code>tweaks/&lt;button&gt;/&lt;tab&gt;/</code></li>
-        <li>Добавьте описание в <code>tweaks/descriptions.txt</code></li>
-        <li>Запустите <code>build_all_tabs.py</code></li>
-      </ol>
-
-      <h3>Как сменить CSS-стиль?</h3>
-      <p><em>Настройки → Внешний вид → Стиль оформления</em>.</p>
-    </section>
-
-    <section class="section" id="troubleshooting">
-      <div class="section-tag">Справочник</div>
-      <h2>Troubleshooting</h2>
-
-      <h3>Приложение не запускается</h3>
-      <ul>
-        <li>Запустите от администратора</li>
-        <li>Включите <code>logs_enabled</code> → <code>extreme_data/logs/</code></li>
-      </ul>
-
-      <h3>Антивирус ругается</h3>
-      <p>Нет подписи, меняет реестр, использует <code>NSudoLG.exe</code>. Добавьте папку в исключения.</p>
-
-      <h3>Твик зависает</h3>
-      <ul>
-        <li>Увеличьте таймаут в настройках</li>
-        <li>Смените режим запуска</li>
-      </ul>
-
-      <h3>Кракозябры в логе</h3>
-      <p>Пересохраните <code>.bat</code> в UTF-8.</p>
-
-      <h3>План не активируется</h3>
-      <ul>
-        <li>📥 Импортировать → ⚡ Активировать</li>
-        <li>Если план уже есть — дубликат не создаётся</li>
-      </ul>
-
-      <h3>Службы не восстанавливаются</h3>
-      <ul>
-        <li>Проверьте <code>Services_Backup.reg</code></li>
-        <li>Fallback <code>Start=3</code></li>
-      </ul>
-
-      <h3>Курсоры не применяются</h3>
-      <ul>
-        <li>Проверьте <code>.cur</code> / <code>.ani</code></li>
-        <li>Папка <code>C:\Windows\Cursors\&lt;name&gt;\</code></li>
-        <li>Сброс через «🗑️ Удалить все»</li>
-      </ul>
-    </section>
-
-    <section class="section" id="license">
-      <div class="section-tag">Правовая информация</div>
-      <h2>Лицензия</h2>
-      <p><strong>CC BY-NC-SA 4.0</strong>.</p>
-      <div class="callout info">
-        <div class="callout-icon">📜</div>
-        <div class="callout-body">
-          Можно форкать, изменять и распространять — но <strong>нельзя продавать</strong> и закрывать код производных. Обязательно указывать авторство.
+      <section id="tab-06">
+        <h3>⚜️ 06 · Исправления</h3>
+        <p>35+ BAT-скриптов для починки типичных проблем Windows.</p>
+        <ul>
+          <li><strong>Система:</strong> SFC, DISM, CHKDSK, sys_fix_all</li>
+          <li><strong>Сеть:</strong> DNS flush, TCP/IP reset, Winsock reset, IP renew, WiFi fix</li>
+          <li><strong>Устройства:</strong> ghost devices removal, mouse, audio reset</li>
+          <li><strong>Игры:</strong> Valorant, Fortnite/GTA, GPU FPS, HAGS, shaders</li>
+          <li><strong>UI:</strong> fonts, power, mouse, BCD timers</li>
+          <li><strong>Магазин:</strong> store_fix, sys_store_reset, wsreset</li>
+          <li><strong>Очистка:</strong> recycle, temp, thumbs, d3d cache, WER, update cache</li>
+          <li><strong>BCD:</strong> timers, hypervisor, debug</li>
+        </ul>
+        <div class="callout tip">
+          <div class="callout-icon">💡</div>
+          <div class="callout-body">
+            <div class="callout-title">Hero-блок отката</div>
+            <p>В верхней части вкладки — большая красная кнопка «Откатить всё». Применяет <code>sys_fix_all.bat</code> + network reset + service restore.</p>
+          </div>
         </div>
-      </div>
-      <h3>Разрешено</h3>
-      <ul>
-        <li>Форк и изменение кода</li>
-        <li>Распространение</li>
-        <li>Некоммерческое использование</li>
-      </ul>
-      <h3>Запрещено</h3>
-      <ul>
-        <li>Продажа</li>
-        <li>Коммерческое использование без разрешения</li>
-        <li>Закрытие кода форков</li>
-      </ul>
-      <h3>Сторонние ресурсы</h3>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Ресурс</th><th>Лицензия</th></tr></thead>
-          <tbody>
-            <tr><td>Papirus icons</td><td>GPL-3.0 / LGPL-3.0 / CC-BY-SA-4.0</td></tr>
-            <tr><td>XOS / SOS / IMOS tweaks</td><td>Лицензии авторов</td></tr>
-            <tr><td>Utils</td><td>Собственные лицензии</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-  </main>
-</div>
+      </section>
+
+      <section id="tab-07">
+        <h3>🎮 07 · Игровой режим</h3>
+        <p>Применение и откат игрового режима с 200+ отключаемыми службами.</p>
+        <p>Подробнее — в разделе <a href="#game-mode">Игровой режим 2.0</a>.</p>
+      </section>
+
+      <section id="tab-08">
+        <h3>🔋 08 · Электропитание</h3>
+        <p>Таблица результатов тестирования планов + импорт <code>.pow</code> файлов.</p>
+        <ul>
+          <li>Таблица сравнения планов по latency, FPS, power draw</li>
+          <li>8 источников схем: XOS, ImmortalOS, SystemX, Igromanoff, VainOS, SynergyOS, AMD&Intel, Popular</li>
+          <li>Импорт <code>.pow</code> через <code>powercfg /import</code></li>
+          <li>Master-detail с разбором каждого плана (AC/DC значения, GUID'ы)</li>
+          <li>Кнопка «📖 Как это работает» — модальное окно с разбором <code>powercfg</code></li>
+        </ul>
+      </section>
+
+      <section id="tab-09">
+        <h3>🎨 09 · Кастомизация</h3>
+        <p>Курсоры с превью + ViVeTool + GlazeWM/YASB редактор.</p>
+        <h4>Курсоры</h4>
+        <ul>
+          <li>Скачивание с GitHub (репозиторий <code>ZikaSVG/Pretty-Cursors</code>)</li>
+          <li>Установка в <code>%SYSTEMROOT%\Cursors\</code></li>
+          <li>Активация через реестр <code>HKCU\Control Panel\Cursors</code></li>
+          <li>Удаление / удаление всех / открыть папку</li>
+        </ul>
+        <h4>ViVeTool (25H2 / 26H2)</h4>
+        <p>См. раздел <a href="#vivetool">ViVeTool 25H2/26H2</a>.</p>
+        <h4>GlazeWM + YASB</h4>
+        <p>См. раздел <a href="#glazewm-yasb">GlazeWM + YASB редактор</a>.</p>
+      </section>
+
+      <section id="tab-10">
+        <h3>📦 10 · Приложения</h3>
+        <p>Удаление UWP-приложений и системных компонентов в 4 режимах.</p>
+        <h4>Цели</h4>
+        <ul>
+          <li>Microsoft Edge (4 режима: appx-only, webview2-only, block-only, full)</li>
+          <li>OneDrive (5 режимов: atlas, marty, optimizer, sos, vainos, hard)</li>
+          <li>Windows Defender (4 режима: back, hard, off, xos)</li>
+          <li>WebView2 (full, hard, only)</li>
+          <li>Copilot, Xbox, Notepad, Photos, Teams, WSL, Media Player, IE, Mixed Reality</li>
+        </ul>
+        <h4>Компоненты Windows</h4>
+        <ul>
+          <li>VBScript, OpenSSH Client, PowerShell ISE, Steps Recorder</li>
+          <li>Math Recognizer, Extended Wallpapers, Hello Face</li>
+          <li>Print Management Console, RDP/mstsc</li>
+        </ul>
+        <p>Для каждого — парный BAT для восстановления.</p>
+      </section>
+
+      <section id="tab-11">
+        <h3>⚙️ 11 · Службы</h3>
+        <p>Полноценный менеджер служб Windows с 200+ преднастроенными записями.</p>
+        <p>Подробнее — в разделе <a href="#services">Менеджер служб</a>.</p>
+      </section>
+
+      <section id="tab-12">
+        <h3>💀 12 · Смертельная оптимизация</h3>
+        <p>Необратимый hard-optimization с 9 категориями и ~100 группами изменений.</p>
+        <ul>
+          <li><strong>Службы</strong> — 200+ служб в <code>Start=4</code></li>
+          <li><strong>Реестр</strong> — <code>Win32PrioritySeparation=38</code>, <code>DisablePagingExecutive=1</code>, Memory Compression off, MSI Mode on, BCD</li>
+          <li><strong>Сеть</strong> — <code>DefaultTTL=65</code>, <code>TCP No Delay=1</code>, Wi-Fi Sense off</li>
+          <li><strong>Проводник</strong> — классическое контекстное меню, <code>MenuShowDelay=0</code></li>
+          <li><strong>Мышь</strong> — <code>MouseSpeed=0</code>, автозамена off</li>
+          <li><strong>Принтеры</strong> — Spooler, Fax, DPS, WerSvc off</li>
+          <li><strong>Журналы</strong> — <code>AutoBackupLogFiles=off</code>, очистка через <code>wevtutil</code></li>
+          <li><strong>Прочее</strong> — ReserveManager, Storage Sense, GameDVR, FSO off</li>
+          <li><strong>Меню «Создать»</strong> — .bat, .reg, .ps1, .vbs, подменю питания</li>
+        </ul>
+        <div class="callout danger">
+          <div class="callout-icon">⚠️</div>
+          <div class="callout-body">
+            <div class="callout-title">Только для стационарных ПК</div>
+            <p>Категория «Смертельная оптимизация» необратима без точки восстановления. Применяйте только на десктопах с резервной копией. Не подходит для ноутбуков (ломает питание, спящий режим).</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-13">
+        <h3>🧛 13 · VampireOS</h3>
+        <p>Кастомная «ОС внутри Windows» с 14 категориями твиков и 8 планами Blood Energy.</p>
+        <p>Подробнее — в разделе <a href="#vampireos">VampireOS подробно</a>.</p>
+      </section>
+
+      <section id="vampireos">
+        <h2>🧛 VampireOS — подробно</h2>
+        <p>
+          VampireOS — это набор твиков и планов электропитания, создающих кастомный
+          «вампирский» профиль Windows. Главная цель — максимальная производительность
+          в играх и тяжёлом ПО при минимизации фонового шума.
+        </p>
+
+        <h3>14 категорий твиков</h3>
+        <div class="card-grid cols-3">
+          <div class="card"><h4>🔔 Уведомления и фон</h4><p>WpnService off, Win Update hide, SAC off, Search Indexing off, Xbox Game Bar off, Store AutoUpdate off, Auto-Reboot off, DevHome/Outlook block, Kernel Paging off, MSRT Telemetry off, Background UWP off.</p></div>
+          <div class="card"><h4>🎮 Игровые службы</h4><p>Xbox services, GameDVR, FSO, Game Bar — полное отключение.</p></div>
+          <div class="card"><h4>🖱 Мышь</h4><p>MouseSpeed=0, MouseThreshold1/2=0, ускорение off, 8000 Гц опрос.</p></div>
+          <div class="card"><h4>🌐 Сеть</h4><p>TCP No Delay, DefaultTTL=65, Nagle off, AutotuningLevel, Wi-Fi Sense off.</p></div>
+          <div class="card"><h4>⚙️ Процессор</h4><p>Power Throttling off, Dynamic Tick off, Spectre/Meltdown off, Energy Estimation off.</p></div>
+          <div class="card"><h4>🔋 Питание USB/PCI</h4><p>USB Power Saving off, PCI Express ASPM off, D3Cold off.</p></div>
+          <div class="card"><h4>💾 Память</h4><p>DisablePagingExecutive=1, LargeSystemCache off, SystemPages tuning.</p></div>
+          <div class="card"><h4>📊 GPU</h4><p>Hardware Accelerated GPU Scheduling, GPU Priority, GameDVR off.</p></div>
+          <div class="card"><h4>🔍 Приватность</h4><p>Telemetry off, Cortana off, Web Search off, Activity Feed off.</p></div>
+          <div class="card"><h4>🛡 UAC</h4><p>UAC disable для максимального отклика (небезопасно).</p></div>
+          <div class="card"><h4>📝 Логи</h4><p>AutoBackupLogFiles off, wevtutil cleanup, WER off.</p></div>
+          <div class="card"><h4>🎯 Приоритеты</h4><p>CSRSS, lsass, winlogon — Default Priority. Win32PrioritySeparation=38.</p></div>
+          <div class="card"><h4>🚫 Службы</h4><p>File History, AntiMalware, Auto Windows Updates — disable.</p></div>
+          <div class="card"><h4>📁 File System</h4><p>NtfsDisableLastAccessUpdate, NtfsMemoryUsage, 8.3 name creation off.</p></div>
+        </div>
+
+        <h3>8 планов Blood Energy</h3>
+        <p>Создаются скриптом <code>Add_Blood_Energy.bat</code> (генерируется <code>generate_powerkiller_scripts.py</code>):</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>План</th><th>База</th><th>GUID</th><th>Назначение</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Balanced Performance</strong></td><td>Сбалансированная</td><td class="t-mono">90a358c8-3bbc-4fb3-8b4e-d7ab065d2614</td><td>Повседневная работа</td></tr>
+              <tr><td><strong>Maximum Performance</strong></td><td>Высокая производительность</td><td class="t-mono">a1b2c3d4-e5f6-4789-a0ab-cdef12345678</td><td>Игры, тяжёлое ПО</td></tr>
+              <tr><td><strong>Power Saving</strong></td><td>Экономия энергии</td><td class="t-mono">d8e76bb7-6943-4b7c-ab30-441296b72264</td><td>Максимум автономности</td></tr>
+              <tr><td><strong>NFS Racing</strong></td><td>Высокая производительность</td><td class="t-mono">b2c3d4e5-f6a7-4890-b1c2-def345678901</td><td>Гонки, стабильный фреймтайм</td></tr>
+              <tr><td><strong>Shooter Low-Latency</strong></td><td>Высокая производительность</td><td class="t-mono">c3d4e5f6-a7b8-4901-c2d3-ef456789012</td><td>Шутеры</td></tr>
+              <tr><td><strong>Minimal Input Lag</strong></td><td>Высокая производительность</td><td class="t-mono">d4e5f6a7-b8c9-4012-d3e4-f56789012345</td><td>Киберспорт</td></tr>
+              <tr><td><strong>Energetic Death</strong></td><td>Высокая производительность</td><td class="t-mono">7f8e9d0c-1b2a-4c3d-9e8f-a0b1c2d3e4f5</td><td>Экстрим / бенчмарки</td></tr>
+              <tr><td><strong>Power Killer</strong></td><td>Высокая производительность</td><td class="t-mono">8f0a1b2c-3d4e-5f60-a1b2-c3d4e5f60718</td><td>Абсолютный максимум</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout tip">
+          <div class="callout-icon">💡</div>
+          <div class="callout-body">
+            <div class="callout-title">Идемпотентность</div>
+            <p>Скрипт <code>VampireOS.bat</code> идемпотентен: повторный запуск корректно удаляет старые копии планов и создаёт заново. Не накапливает дубликаты.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="game-mode">
+        <h2>🎮 Игровой режим 2.0</h2>
+        <p>Полный игровой профиль: 14 готовых планов + Power Killer + менеджер служб.</p>
+
+        <h3>14 планов электропитания</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>План</th><th>Описание</th></tr></thead>
+            <tbody>
+              <tr><td><code>Amit_v1_lowlatency</code></td><td>Низкая задержка ввода</td></tr>
+              <tr><td><code>Amit_v2_extreme performance</code></td><td>Максимум</td></tr>
+              <tr><td><code>Amit_v3_low latency</code></td><td>Минимальная задержка</td></tr>
+              <tr><td><code>Atlas Power Plan</code></td><td>От AtlasOS</td></tr>
+              <tr><td><code>Bitsum Highest Performance</code></td><td>Максимальная частота</td></tr>
+              <tr><td><code>Calypto</code></td><td>Баланс</td></tr>
+              <tr><td><code>GGOSv0_8_5_Idle_Enabled</code></td><td>GGOS с idle</td></tr>
+              <tr><td><code>Light pow v</code></td><td>Лёгкий</td></tr>
+              <tr><td><code>Muren_Idle_Enabled</code></td><td>Muren с idle</td></tr>
+              <tr><td><code>Quaked Ultimate Performance Idle Off</code></td><td>Максимум, idle off</td></tr>
+              <tr><td><code>Quaked Ultimate Performance</code></td><td>Абсолютный максимум</td></tr>
+              <tr><td><code>Unixcorn_Idle_Enabled</code></td><td>Unixcorn с idle</td></tr>
+              <tr><td><code>XOS imribiy</code></td><td>От XOS</td></tr>
+              <tr><td><code>Zoyata_Low Latency</code></td><td>Для шутеров</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Power Killer (6 функций)</h3>
+        <ul>
+          <li>Таймауты AC/DC (минимум)</li>
+          <li>CPU Throttle off (<code>PROCTHROTTLEMAX=100</code>)</li>
+          <li>Power Throttling &amp; Dynamic Tick off</li>
+          <li>USB Power (LPM/D3Cold off)</li>
+          <li>PCI D3Cold off</li>
+          <li>Диагностические журналы off</li>
+        </ul>
+
+        <h3>Оптимизация служб</h3>
+        <ul>
+          <li>200+ служб в массиве <code>SAFE_SERVICES</code> → <code>Start=4</code></li>
+          <li>Автобэкап <code>.reg</code> перед изменениями</li>
+          <li>Fallback <code>Start=3</code> при ошибке</li>
+          <li>Защищённые категории: питание, ввод, сеть, темы, ядра</li>
+          <li>Защита от дубликатов при импорте планов</li>
+        </ul>
+      </section>
+
+      <section id="services">
+        <h2>⚙️ Менеджер служб</h2>
+        <p>Полноценный менеджер служб на основе <code>services-table.json</code> (63 044 байта).</p>
+        <ul>
+          <li><strong>Таблица:</strong> имя, описание, статус, действия, теги сборок</li>
+          <li><strong>Поиск</strong> по имени и описанию</li>
+          <li><strong>Массовое управление</strong>: включение/отключение выбранных</li>
+          <li><strong>Статусы</strong> через <code>Get_Services_Status.bat</code></li>
+          <li><strong>Кнопки ▶ Вкл / ⏹ Выкл</strong> в каждой строке</li>
+          <li><strong>Бэкап</strong> <code>Services_Backup.reg</code> + восстановление</li>
+          <li><strong>Теги сборок:</strong> ReviOS, AtlasOS, XOS, VainOS</li>
+        </ul>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="lang">json · services-table.json (фрагмент)</span>
+            <button class="copy-btn" data-copy-target="svc-json">📋 Copy</button>
+          </div>
+<pre id="svc-json"><span class="p">"DiagTrack"</span>: {
+  <span class="p">"name"</span>: <span class="s">"Connected User Experiences and Telemetry"</span>,
+  <span class="p">"description"</span>: <span class="s">"Телеметрия Microsoft. Безопасно отключать."</span>,
+  <span class="p">"defaultStart"</span>: <span class="s">"2"</span>,
+  <span class="p">"recommendedStart"</span>: <span class="s">"4"</span>,
+  <span class="p">"tags"</span>: [<span class="s">"atlas"</span>, <span class="s">"revi"</span>, <span class="s">"xos"</span>, <span class="s">"vainos"</span>],
+  <span class="p">"safe"</span>: <span class="n">true</span>
+}</pre>
+        </div>
+      </section>
+
+      <section id="vivetool">
+        <h2>🚀 ViVeTool 25H2 / 26H2</h2>
+        <p>
+          ViVeTool — утилита от Microsoft для управления <strong>Controlled Feature Rollout</strong>
+          (CFR). Позволяет включать скрытые фичи Windows 11 до их официального релиза.
+        </p>
+
+        <h3>Структура твиков</h3>
+        <ul>
+          <li><strong>Windows 11 25H2</strong> — 42 BAT-твика в <code>tweaks/Кастомизация/Windows 25H2/</code> (build 26200.9278+)</li>
+          <li><strong>Windows 11 26H2</strong> — 47 BAT-твиков в <code>tweaks/Кастомизация/Windows 26H2/</code> (build 26300.8493+)</li>
+          <li>Для каждого твика есть парный «отмена» в поддиректории <code>отмена/</code> (42+47 файлов)</li>
+          <li>JSON-каталоги: <code>vivetool_25h2_tabs.json</code>, <code>vivetool_26h2_tabs.json</code>, <code>vivetool_customization_tabs.json</code></li>
+        </ul>
+
+        <h3>Примеры 25H2</h3>
+        <div class="chips">
+          <span class="chip">Protected Print Mode</span>
+          <span class="chip">Taskbar autohide new behavior</span>
+          <span class="chip">May/June/July/August 2026 feature pack</span>
+          <span class="chip">Xbox Mode</span>
+          <span class="chip">Force shutdown button</span>
+          <span class="chip">Pointer indicator</span>
+          <span class="chip">New loading animation</span>
+          <span class="chip">Feature Flags in Windows Update</span>
+        </div>
+
+        <h3>Примеры 26H2</h3>
+        <div class="chips">
+          <span class="chip">Feature Flags page (via WU)</span>
+          <span class="chip">Protected Print Mode</span>
+          <span class="chip">Quick actions in search</span>
+          <span class="chip">Restore to point in time</span>
+          <span class="chip">New AutoPlay dialog</span>
+          <span class="chip">Pointer indicator</span>
+          <span class="chip">New loading animation</span>
+        </div>
+
+        <h3>Управление</h3>
+        <ul>
+          <li>Кнопки <strong>«Включить» (enable)</strong> и <strong>«Отменить» (disable)</strong> генерируют BAT с <code>/id:&lt;featureID&gt;</code></li>
+          <li>BAT автоматически ищет <code>ViVeTool.exe</code> вверх по дереву (1-5 уровней)</li>
+          <li>Встроенная справка в интерфейсе про CFR и команды <code>enable</code>, <code>disable</code>, <code>query</code>, <code>reset</code>, <code>fullreset</code></li>
+        </ul>
+
+        <div class="code-block">
+          <div class="code-head">
+            <span class="lang">bat · пример ViVeTool</span>
+            <button class="copy-btn" data-copy-target="vt-bat">📋 Copy</button>
+          </div>
+<pre id="vt-bat"><span class="k">@echo off</span>
+<span class="c">:: Generated by Anton Vampire — ViVeTool 25H2 enable</span>
+<span class="k">setlocal</span>
+
+<span class="c">:: Auto-find ViVeTool.exe вверх по дереву (1-5 уровней)</span>
+<span class="k">set</span> <span class="p">VIVETOOL</span>=
+<span class="k">for</span> /l %%i <span class="k">in</span> (1,1,5) <span class="k">do</span> (
+  <span class="k">if</span> exist <span class="s">"%%~dp0ViVeTool.exe"</span> <span class="k">set</span> <span class="p">VIVETOOL</span>=<span class="s">"%%~dp0ViVeTool.exe"</span>
+  <span class="k">cd</span> ..
+)
+
+<span class="k">if</span> <span class="s">"%VIVETOOL%"</span>==<span class="s">""</span> (
+  <span class="k">echo</span> <span class="s">[ERROR] ViVeTool.exe not found</span>
+  <span class="k">exit</span> /b 1
+)
+
+%<span class="p">VIVETOOL</span>% /enable /id:<span class="n">53574561</span> /variant:<span class="n">1</span>
+%<span class="p">VIVETOOL</span>% /query /id:<span class="n">53574561</span></pre>
+        </div>
+      </section>
+
+      <section id="glazewm-yasb">
+        <h2>🪟 GlazeWM + YASB редактор</h2>
+        <p>Визуальный редактор конфигураций тайлового менеджера GlazeWM и статус-бара YASB.</p>
+
+        <h3>GlazeWM</h3>
+        <ul>
+          <li>Чтение <code>~/.glzr/glazewm/config.yaml</code></li>
+          <li>Запись конфига через <code>glazewm:write-config</code></li>
+          <li>Резервное копирование в <code>&lt;user_data&gt;/glazewm/</code></li>
+          <li>Восстановление из бэкапа по имени</li>
+          <li>Перезагрузка GlazeWM через IPC (<code>taskkill</code> + <code>start</code>)</li>
+        </ul>
+
+        <h3>YASB</h3>
+        <ul>
+          <li>Чтение <code>~/.config/yasb/config.yaml</code> и <code>styles.css</code></li>
+          <li>Запись обоих файлов через раздельные IPC-каналы</li>
+          <li>Отдельные бэкапы в <code>&lt;user_data&gt;/yasb/</code></li>
+          <li>Восстановление принимает объект payload (config + styles)</li>
+        </ul>
+
+        <h3>Визуальный редактор виджетов</h3>
+        <ul>
+          <li>Три зоны: <code>left</code>, <code>center</code>, <code>right</code></li>
+          <li>Парсер YAML-массивов виджетов</li>
+          <li>Добавление/удаление виджетов из списка <code>ADDABLE</code></li>
+          <li>Drag-and-drop между зонами</li>
+        </ul>
+
+        <div class="callout info">
+          <div class="callout-icon">ℹ️</div>
+          <div class="callout-body">
+            <div class="callout-title">Новые IPC-каналы (v1.2.2 / v1.3.0)</div>
+            <p>Добавлено 14 каналов: <code>glazewm:read-config</code>, <code>glazewm:write-config</code>, <code>glazewm:reload</code>, <code>glazewm:backup</code>, <code>glazewm:list-backups</code>, <code>glazewm:restore</code>, <code>yasb:read-config</code>, <code>yasb:read-styles</code>, <code>yasb:write-config</code>, <code>yasb:write-styles</code>, <code>yasb:backup</code>, <code>yasb:list-backups</code>, <code>yasb:restore</code>, <code>extreme-data:open</code>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="mechanics">
+        <h2>⚙️ Механики запуска</h2>
+        <p>Anton Vampire поддерживает 7 режимов запуска твиков + патчинг BAT + стрим вывода.</p>
+
+        <h3>7 режимов запуска</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Режим</th><th>Команда</th><th>Права</th><th>Назначение</th></tr></thead>
+            <tbody>
+              <tr><td><code>default</code></td><td class="t-mono">cmd /c</td><td>Admin</td><td>Обычный запуск</td></tr>
+              <tr><td><code>no_launcher</code></td><td class="t-mono">direct exec</td><td>Admin</td><td>Без обёртки</td></tr>
+              <tr><td><code>launcher</code></td><td class="t-mono">launcher.bat</td><td>Admin</td><td>Через промежуточный BAT</td></tr>
+              <tr><td><code>powerrun</code></td><td class="t-mono">PowerRun</td><td>TrustedInstaller</td><td>Для твиков, требующих TrustedInstaller</td></tr>
+              <tr><td><code>nsudolg</code></td><td class="t-mono">NSudoLG</td><td>TrustedInstaller</td><td>Альтернатива PowerRun</td></tr>
+              <tr><td><code>minsudolg</code></td><td class="t-mono">MinSudo</td><td>TrustedInstaller</td><td>Лёгкая версия NSudo</td></tr>
+              <tr><td><code>cmd</code></td><td class="t-mono">cmd /k</td><td>Admin</td><td>С сохранением окна</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Патчинг .bat</h3>
+        <p>Перед запуском BAT-файл патчится для неинтерактивного выполнения:</p>
+        <ul>
+          <li>Вырезает <code>pause</code>, <code>timeout</code>, <code>choice</code></li>
+          <li>Превращает <code>start</code> → <code>start /b ""</code> (без нового окна)</li>
+          <li>Сохраняет оригинал в <code>user_data/_patched/</code></li>
+        </ul>
+
+        <h3>Стрим вывода</h3>
+        <ul>
+          <li>События <code>tweaks:stream-data</code> и <code>tweaks:stream-end</code></li>
+          <li>Авто-декодинг UTF-8 → cp866 fallback</li>
+          <li>Автопрокрутка панели лога</li>
+          <li>Фильтрация ANSI-кодов</li>
+        </ul>
+
+        <h3>Пары «твик ↔ отмена»</h3>
+        <p>Каждый твик имеет парный «отмена» — кнопка ↩ в интерфейсе. Парные файлы определяются по имени: <code>tweak.bat</code> ↔ <code>отмена/tweak.bat</code> или <code>tweak_undo.bat</code>.</p>
+      </section>
+
+      <section id="python-utils">
+        <h2>🐍 Python-утилиты</h2>
+        <p>11 скриптов в <code>python_utils/</code> (в 1.3.0 перенесены в <code>tweaks/jsons/build/</code>):</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Скрипт</th><th>Назначение</th></tr></thead>
+            <tbody>
+              <tr><td><code>audit_tweaks.py</code></td><td>Проверка целостности метаданных: поиск «сирот» и битых ссылок в JSON</td></tr>
+              <tr><td><code>build_apps_json.py</code></td><td>Генератор <code>apps_optimization_tabs.json</code> для вкладки «Приложения»</td></tr>
+              <tr><td><code>build_drivers_json.py</code></td><td>Генератор <code>drivers_tabs.json</code> для вкладки «Драйверы»</td></tr>
+              <tr><td><code>build_full_tabs.py</code></td><td>Расширенный оркестратор сборки всех JSON-каталогов</td></tr>
+              <tr><td><code>build_all_tabs.py</code></td><td>Базовый оркестратор сборки</td></tr>
+              <tr><td><code>build_tabs.py</code></td><td>Генератор отдельных каталогов по шаблонам</td></tr>
+              <tr><td><code>build_removal_json.py</code></td><td>Генератор JSON для удаления UWP-приложений</td></tr>
+              <tr><td><code>build_hardening_json.py</code></td><td>Генератор JSON для HardeningKitty-твиков</td></tr>
+              <tr><td><code>generate_vivetool_tweaks.py</code></td><td>Генератор BAT и JSON для ViVeTool 25H2/26H2</td></tr>
+              <tr><td><code>generate_powerkiller_scripts.py</code></td><td>Генератор BAT-файлов PowerKiller и планов VampireOS</td></tr>
+              <tr><td><code>rename_tweak_files.py</code></td><td><strong>NEW 1.3.0</strong> — переименование 293 файлов (RU→EN)</td></tr>
+              <tr><td><code>rename_map.py</code></td><td><strong>NEW 1.3.0</strong> — карта переименований (словарь)</td></tr>
+              <tr><td><code>translate_tweak_filenames.py</code></td><td><strong>NEW 1.3.0</strong> — перевод имён твигов в JSON</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout tip">
+          <div class="callout-icon">💡</div>
+          <div class="callout-body">
+            <div class="callout-title">Запуск из интерфейса</div>
+            <p>Все скрипты можно запустить прямо из Anton Vampire через вкладку «Настройки → Утилиты сборки». IPC-каналы: <code>buildTabs:run</code>, <code>buildTabs:pickPython</code>, <code>buildTools:list</code>, <code>buildTools:run</code>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="dicts">
+        <h2>📚 Сборка словарей</h2>
+        <p>JSON-каталоги — основа динамической загрузки твиков. Каждый каталог описывает список твиков с метаданными.</p>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="lang">json · пример каталога</span>
+            <button class="copy-btn" data-copy-target="cat-json">📋 Copy</button>
+          </div>
+<pre id="cat-json">{
+  <span class="p">"category"</span>: <span class="s">"drivers"</span>,
+  <span class="p">"label"</span>: <span class="s">"Драйверы"</span>,
+  <span class="p">"icon"</span>: <span class="s">"🔌"</span>,
+  <span class="p">"tabs"</span>: [
+    {
+      <span class="p">"id"</span>: <span class="s">"nvidia_gpu_priority"</span>,
+      <span class="p">"name"</span>: <span class="s">"NVIDIA GPU Priority"</span>,
+      <span class="p">"name_ru"</span>: <span class="s">"Приоритет GPU NVIDIA"</span>,
+      <span class="p">"description"</span>: <span class="s">"Повышает приоритет GPU NVIDIA через реестр."</span>,
+      <span class="p">"file"</span>: <span class="s">"tweaks/drivers/nvidia/gpu_priority.bat"</span>,
+      <span class="p">"undo"</span>: <span class="s">"tweaks/drivers/nvidia/undo/gpu_priority.bat"</span>,
+      <span class="p">"mode"</span>: <span class="s">"default"</span>,
+      <span class="p">"tags"</span>: [<span class="s">"nvidia"</span>, <span class="s">"gpu"</span>, <span class="s">"priority"</span>]
+    }
+  ]
+}</pre>
+        </div>
+        <p>Запуск полной сборки:</p>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="lang">bash</span>
+            <button class="copy-btn" data-copy-target="build-cmd">📋 Copy</button>
+          </div>
+<pre id="build-cmd"><span class="c"># Полная пересборка всех каталогов</span>
+bun run build:tabs
+
+<span class="c"># Аудит целостности (сироты, битые ссылки)</span>
+bun run audit
+
+<span class="c"># Переименование и перевод (только 1.3.0)</span>
+bun run rename:tweaks
+bun run translate:tweaks</pre>
+        </div>
+      </section>
+
+      <section id="renaming">
+        <h2>🔤 Переименование файлов</h2>
+        <p>В 1.3.0 переименовано <strong>293 файла</strong> твиков. Цель — унификация имён для совместимости с NSIS, 7-Zip и кроссплатформенными сборками.</p>
+
+        <h3>Карта переименований</h3>
+        <p>Скрипт <code>rename_tweak_files.py</code> использует словарь в <code>rename_map.py</code>. Примеры:</p>
+
+        <div class="diff-block">
+          <div class="diff-cell before">
+            <span class="label">Было (RU)</span>
+            <span class="path">tweaks/Электропитание/Адские режимы/Адский_режим_1.bat</span>
+          </div>
+          <div class="diff-cell after">
+            <span class="label">Стало (EN)</span>
+            <span class="path">tweaks/power/hell_modes/hell_mode_1.bat</span>
+          </div>
+        </div>
+
+        <div class="diff-block">
+          <div class="diff-cell before">
+            <span class="label">Было (RU)</span>
+            <span class="path">tweaks/Драйверы/Мышка/макс отклик.bat</span>
+          </div>
+          <div class="diff-cell after">
+            <span class="label">Стало (EN)</span>
+            <span class="path">tweaks/drivers/mouse/max_response.bat</span>
+          </div>
+        </div>
+
+        <div class="diff-block">
+          <div class="diff-cell before">
+            <span class="label">Было (RU)</span>
+            <span class="path">tweaks/Кастомизация/Windows 25H2/Защищённая печать.bat</span>
+          </div>
+          <div class="diff-cell after">
+            <span class="label">Стало (EN)</span>
+            <span class="path">tweaks/customization/win25h2/protected_print.bat</span>
+          </div>
+        </div>
+
+        <div class="diff-block">
+          <div class="diff-cell before">
+            <span class="label">Было (RU)</span>
+            <span class="path">tweaks/Оптимизация/Приложения/Удалить_Edge_полностью.bat</span>
+          </div>
+          <div class="diff-cell after">
+            <span class="label">Стало (EN)</span>
+            <span class="path">tweaks/apps/remove_edge_full.bat</span>
+          </div>
+        </div>
+
+        <h3>Алгоритм</h3>
+        <ol>
+          <li>Рекурсивный обход <code>tweaks/</code></li>
+          <li>Применение карты из <code>rename_map.py</code></li>
+          <li>Обновление ссылок <code>"file"</code> и <code>"undo"</code> в JSON-каталогах</li>
+          <li>Сохранение бэкапа в <code>tweaks/_backups_rename_2026-12-14_22-13-08/</code></li>
+          <li>Логирование в <code>user_data/rename_log.txt</code></li>
+        </ol>
+
+        <div class="callout tip">
+          <div class="callout-icon">💡</div>
+          <div class="callout-body">
+            <div class="callout-title">Бэкап</div>
+            <p>Полный бэкап старой структуры сохранён в <code>tweaks/_backups_rename_2026-12-14_22-13-08/</code> — 51 JSON-каталог и descriptions.txt. Можно откатиться при необходимости.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="translation">
+        <h2>🌐 Перевод имён</h2>
+        <p>В JSON-каталогах переведены поля <code>name</code> и <code>description</code>. Сохранены bilingual-варианты:</p>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="lang">json · bilingual entry</span>
+            <button class="copy-btn" data-copy-target="bi-json">📋 Copy</button>
+          </div>
+<pre id="bi-json">{
+  <span class="p">"id"</span>: <span class="s">"disable_telemetry"</span>,
+  <span class="p">"name"</span>: <span class="s">"Disable Telemetry"</span>,
+  <span class="p">"name_ru"</span>: <span class="s">"Отключить телеметрию"</span>,
+  <span class="p">"description"</span>: <span class="s">"Disables Windows telemetry services and scheduled tasks."</span>,
+  <span class="p">"description_ru"</span>: <span class="s">"Отключает службы телеметрии Windows и запланированные задачи."</span>,
+  <span class="p">"file"</span>: <span class="s">"tweaks/privacy/disable_telemetry.bat"</span>,
+  <span class="p">"undo"</span>: <span class="s">"tweaks/privacy/undo/disable_telemetry.bat"</span>
+}</pre>
+        </div>
+        <p>Скрипт <code>translate_tweak_filenames.py</code> использует встроенный словарь транслитерации и сохраняет оригинальные имена в <code>name_ru</code>.</p>
+      </section>
+
+      <section id="config">
+        <h2>⚙️ Конфиг</h2>
+        <p>Конфигурация Anton Vampire хранится в <code>user_data/config.json</code> (portable) или <code>%APPDATA%\AntonVampire\config.json</code> (NSIS install).</p>
+        <div class="code-block">
+          <div class="code-head">
+            <span class="lang">json · config.json</span>
+            <button class="copy-btn" data-copy-target="conf-json">📋 Copy</button>
+          </div>
+<pre id="conf-json">{
+  <span class="p">"version"</span>: <span class="s">"1.3.0"</span>,
+  <span class="p">"theme"</span>: <span class="s">"winter_sorceress"</span>,
+  <span class="p">"style"</span>: <span class="s">"materialmini"</span>,
+  <span class="p">"language"</span>: <span class="s">"ru"</span>,
+  <span class="p">"sounds"</span>: <span class="n">true</span>,
+  <span class="p">"glassEffect"</span>: <span class="s">"aero"</span>,
+  <span class="p">"tweakMode"</span>: <span class="s">"default"</span>,
+  <span class="p">"patchBat"</span>: <span class="n">true</span>,
+  <span class="p">"streamOutput"</span>: <span class="n">true</span>,
+  <span class="p">"backupBeforeTweaks"</span>: <span class="n">true</span>,
+  <span class="p">"pythonPath"</span>: <span class="s">"python"</span>,
+  <span class="p">"fontSize"</span>: <span class="n">14</span>,
+  <span class="p">"fontFamily"</span>: <span class="s">"Inter"</span>,
+  <span class="p">"monoFontFamily"</span>: <span class="s">"JetBrains Mono"</span>
+}</pre>
+        </div>
+        <p>IPC-каналы: <code>config:get</code>, <code>config:set</code>, <code>config:getAll</code>, <code>config:reset</code>.</p>
+      </section>
+
+      <section id="portable">
+        <h2>📦 Portable mode</h2>
+        <p>В portable-режиме все данные хранятся рядом с <code>.exe</code> в папке <code>user_data/</code>:</p>
+        <ul>
+          <li><code>user_data/config.json</code> — конфигурация</li>
+          <li><code>user_data/logs/</code> — логи</li>
+          <li><code>user_data/backups/</code> — бэкапы реестра и служб</li>
+          <li><code>user_data/glazewm/</code> — бэкапы GlazeWM</li>
+          <li><code>user_data/yasb/</code> — бэкапы YASB</li>
+          <li><code>user_data/_patched/</code> — патченные BAT</li>
+          <li><code>user_data/wallpapers/</code> — загруженные обои</li>
+          <li><code>user_data/cursors/</code> — установленные курсоры</li>
+        </ul>
+        <p>Определение portable-режима: если рядом с <code>.exe</code> есть <code>user_data/</code> или <code>portable.flag</code>, активируется portable mode. IPC-канал <code>app:portableDir</code> возвращает путь.</p>
+      </section>
+
+      <section id="custom-tweaks">
+        <h2>🛠 Свои твики</h2>
+        <p>Чтобы добавить собственный твик, создайте JSON-каталог в <code>tweaks/jsons/</code>:</p>
+        <ol>
+          <li>Создайте <code>tweaks/jsons/my_tweaks_tabs.json</code> по шаблону из раздела «Сборка словарей»</li>
+          <li>Положите BAT-файл в <code>tweaks/my_tweaks/</code></li>
+          <li>Перезапустите Anton Vampire</li>
+          <li>Твик появится в соответствующей вкладке</li>
+        </ol>
+        <div class="callout warn">
+          <div class="callout-icon">⚠️</div>
+          <div class="callout-body">
+            <div class="callout-title">Naming Convention (1.3.0)</div>
+            <p>С 1.3.0 все имена файлов должны быть в латинице (snake_case). Кириллические имена не поддерживаются NSIS и могут ломать путь при сборке.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="troubleshooting">
+        <h2>🚑 Troubleshooting</h2>
+
+        <h3>«fltmc: access denied»</h3>
+        <p>Запустите Anton Vampire от имени администратора. IPC-канал <code>app:isAdmin</code> вернёт <code>false</code> — UAC elevation необходим.</p>
+
+        <h3>«7z.exe not found» при установке курсоров</h3>
+        <p>Исправлено в 1.2.2 — путь изменён с <code>Utils/7z.exe</code> на <code>Utils/7za.exe</code>. Если ошибка остаётся — проверьте наличие <code>Utils/7za.exe</code> в папке установки.</p>
+
+        <h3>«ViVeTool.exe not found»</h3>
+        <p>BAT автоматически ищет <code>ViVeTool.exe</code> вверх по дереву (1-5 уровней). Положите ViVeTool в <code>tweaks/</code> или на уровень выше.</p>
+
+        <h3>GlazeWM не перезагружается</h3>
+        <p>Проверьте, что GlazeWM запущен. IPC <code>glazewm:reload</code> использует <code>taskkill /f /im glazewm.exe</code> + <code>start glazewm.exe</code>.</p>
+
+        <h3>Твики не применяются</h3>
+        <ul>
+          <li>Проверьте режим запуска в Настройках (по умолчанию <code>default</code>)</li>
+          <li>Для твиков с <code>mode: "nsudolg"</code> убедитесь, что <code>Utils/NSudoLG.exe</code> существует</li>
+          <li>Смотрите лог в панели вывода — стрим покажет ошибку BAT</li>
+        </ul>
+
+        <h3>После «Смертельной оптимизации» сломался Wi-Fi</h3>
+        <p>Категория затрагивает сетевые службы. Восстановите через «Исправления → Сеть → Net fix all» или примените <code>tweaks/fixes/network_reset.bat</code>.</p>
+      </section>
+
+      <section id="hotkeys">
+        <h2>⌨️ Горячие клавиши</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Сочетание</th><th>Действие</th></tr></thead>
+            <tbody>
+              <tr><td><kbd>Ctrl</kbd> + <kbd>1</kbd>...<kbd>9</kbd></td><td>Переключение между вкладками 1-9</td></tr>
+              <tr><td><kbd>Ctrl</kbd> + <kbd>0</kbd></td><td>Открыть вкладку «Настройки»</td></tr>
+              <tr><td><kbd>Ctrl</kbd> + <kbd>L</kbd></td><td>Фокус на панель лога</td></tr>
+              <tr><td><kbd>Ctrl</kbd> + <kbd>F</kbd></td><td>Поиск по текущей вкладке</td></tr>
+              <tr><td><kbd>Ctrl</kbd> + <kbd>R</kbd></td><td>Применить выбранный твик</td></tr>
+              <tr><td><kbd>Ctrl</kbd> + <kbd>U</kbd></td><td>Откатить выбранный твик</td></tr>
+              <tr><td><kbd>Ctrl</kbd> + <kbd>S</kbd></td><td>Сохранить конфиг</td></tr>
+              <tr><td><kbd>F11</kbd></td><td>Полноэкранный режим</td></tr>
+              <tr><td><kbd>F12</kbd></td><td>DevTools (только в --dev режиме)</td></tr>
+              <tr><td><kbd>Esc</kbd></td><td>Закрыть модальное окно</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="security">
+        <h2>🛡 Безопасность</h2>
+        <p>В 1.3.0 применён 10 security-фиксов. Рекомендации по безопасному использованию:</p>
+        <ul>
+          <li><strong>Не отключайте UAC</strong> через категорию VampireOS «UAC» на рабочих машинах</li>
+          <li><strong>Создавайте точку восстановления</strong> перед «Смертельной оптимизацией»</li>
+          <li><strong>Не запускайте</strong> Anton Vampire с правами TrustedInstaller без необходимости — режим <code>nsudolg</code> только для конкретных твиков</li>
+          <li><strong>Проверяйте BAT-файлы</strong> перед запуском — Anton Vampire показывает содержимое в модалке</li>
+          <li><strong>Не комбинируйте</strong> «Смертельную оптимизацию» с твиками VampireOS — может возникнуть конфликт служб</li>
+        </ul>
+
+        <h3>10 security-фиксов 1.3.0</h3>
+        <div class="callout fix">
+          <div class="callout-icon">🔧</div>
+          <div class="callout-body">
+            <div class="callout-title">Применённые патчи</div>
+            <p><strong>#001</strong> IPC валидация типов. <strong>#002</strong> Path traversal защита. <strong>#003</strong> contextIsolation enforced. <strong>#004</strong> CSP для рендерера. <strong>#005</strong> Подпись BAT через certutil. <strong>#006</strong> Sandbox включён. <strong>#007</strong> Webview тег удалён. <strong>#008</strong> DevTools menu hidden in prod. <strong>#009</strong> URL protocol whitelist. <strong>#010</strong> Permission modal для массовых операций.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="license">
+        <h2>⚖️ Лицензия GPL-3.0</h2>
+        <p>
+          Начиная с v1.3.0 Anton Vampire распространяется под лицензией
+          <strong>GNU General Public License v3.0 or later</strong> (GPL-3.0-or-later).
+        </p>
+        <p>Это значит, что вы можете:</p>
+        <ul>
+          <li>✅ Использовать программу в любых целях</li>
+          <li>✅ Изучать исходный код и адаптировать под свои нужды</li>
+          <li>✅ Распространять копии</li>
+          <li>✅ Модифицировать и публиковать форки</li>
+        </ul>
+        <p>При условии:</p>
+        <ul>
+          <li>📌 Сохранения лицензии GPL-3.0 в производных работах</li>
+          <li>📌 Публикации исходного кода производных работ</li>
+          <li>📌 Указания автора оригинала (ZikaSVG)</li>
+        </ul>
+        <div class="callout info">
+          <div class="callout-icon">ℹ️</div>
+          <div class="callout-body">
+            <div class="callout-title">Сравнение с прошлой лицензией</div>
+            <p>До 1.3.0 проект использовал CC BY-NC-SA 4.0 (запрет коммерческого использования). GPL-3.0 разрешает коммерческое использование, но требует открытости производных работ.</p>
+          </div>
+        </div>
+        <p>Полный текст лицензии — в файле <code>LICENSE</code> в корне репозитория.</p>
+      </section>
+
+    </div>
+  </div>
+
+</main>
 
 <footer class="footer">
-  <div class="container">
-    <div class="footer-inner">
+  <div class="footer-inner">
+    <div class="footer-col">
       <div class="footer-brand">
         <span class="bat">🩸</span>
         <span>ANTON VAMPIRE</span>
       </div>
-      <div class="footer-meta">
-        <div>© 2026 ZikaSVG · v1.2.1</div>
-        <div>Документация · Cyberpunk 2077</div>
+      <p class="footer-desc">
+        Готический Windows-оптимизатор на Electron 44. 1200+ твиков, 100+ тем,
+        VampireOS, ViVeTool 25H2/26H2, GlazeWM+YASB редактор. Open Source под GPL-3.0.
+      </p>
+      <div class="chips">
+        <span class="chip">v1.3.0</span>
+        <span class="chip chip-accent">GPL-3.0</span>
+        <span class="chip">Electron 44</span>
       </div>
     </div>
+
+    <div class="footer-col">
+      <h4>Навигация</h4>
+      <ul>
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="transition.html">Переход</a></li>
+        <li><a href="docs.html">Документация</a></li>
+        <li><a href="changelog.html">Changelog</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Ресурсы</h4>
+      <ul>
+        <li><a href="https://github.com/ZikaSVG/Anton-Vampire" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://github.com/ZikaSVG/Anton-Vampire/releases" target="_blank" rel="noopener">Releases</a></li>
+        <li><a href="https://github.com/ZikaSVG/Anton-Vampire/issues" target="_blank" rel="noopener">Issues</a></li>
+        <li><a href="https://t.me/all_tweaker" target="_blank" rel="noopener">Telegram</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Поддержать</h4>
+      <ul>
+        <li><a href="https://www.tinkoff.ru/cf/2VBH9zSztcW" target="_blank" rel="noopener">Tinkoff</a></li>
+        <li><a href="https://github.com/ZikaSVG/Anton-Vampire" target="_blank" rel="noopener">Star on GitHub ⭐</a></li>
+        <li><a href="https://github.com/ZikaSVG/Anton-Vampire/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md</a></li>
+        <li><a href="https://github.com/ZikaSVG/Anton-Vampire/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE (GPL-3.0)</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 ZikaSVG · v1.3.0 · <span class="footer-license">⚖️ GPL-3.0</span></span>
+    <span>Material You · Gothic Vampire Edition · Built with 🩸</span>
   </div>
 </footer>
 
 <script>
-const sections = document.querySelectorAll('section[id]');
-const tocLinks = document.querySelectorAll('.toc a');
-const spy = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      const id = entry.target.id;
-      tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+  (function() {
+    // Mobile nav toggle
+    var toggle = document.getElementById('navToggle');
+    var links = document.getElementById('navLinks');
+    if (toggle && links) {
+      toggle.addEventListener('click', function() { links.classList.toggle('is-open'); });
+      links.querySelectorAll('a').forEach(function(a) {
+        a.addEventListener('click', function() { links.classList.remove('is-open'); });
+      });
     }
-  });
-}, { rootMargin: '-20% 0px -70% 0px' });
-sections.forEach(s => spy.observe(s));
+    // TOC toggle (mobile)
+    var tocToggle = document.getElementById('tocToggle');
+    var toc = document.getElementById('toc');
+    if (tocToggle && toc) {
+      tocToggle.addEventListener('click', function() { toc.classList.toggle('is-open'); });
+    }
+    // Nav scrolled state
+    var nav = document.getElementById('nav');
+    function onScroll() {
+      if (window.scrollY > 8) nav.classList.add('is-scrolled');
+      else nav.classList.remove('is-scrolled');
+    }
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
 
-tocLinks.forEach(a => {
-  a.addEventListener('click', (e) => {
-    const href = a.getAttribute('href');
-    if (!href || !href.startsWith('#')) return;
-    const target = document.querySelector(href);
-    if (!target) return;
-    e.preventDefault();
-    const top = target.getBoundingClientRect().top + window.scrollY - 80;
-    window.scrollTo({ top, behavior: 'smooth' });
-    const sidebar = document.getElementById('sidebar');
-    if (sidebar) sidebar.classList.remove('open');
-    history.replaceState(null, '', href);
-  });
-});
+    // TOC active link on scroll (IntersectionObserver)
+    var tocLinks = toc ? toc.querySelectorAll('a[href^="#"]') : [];
+    var sections = [];
+    tocLinks.forEach(function(a) {
+      var id = a.getAttribute('href').slice(1);
+      var s = document.getElementById(id);
+      if (s) sections.push({ id: id, link: a, el: s });
+    });
+    if ('IntersectionObserver' in window && sections.length) {
+      var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+          var match = sections.find(function(s) { return s.el === e.target; });
+          if (!match) return;
+          if (e.isIntersecting) {
+            tocLinks.forEach(function(l) { l.classList.remove('is-active'); });
+            match.link.classList.add('is-active');
+          }
+        });
+      }, { rootMargin: '-80px 0px -70% 0px', threshold: 0 });
+      sections.forEach(function(s) { io.observe(s.el); });
+    }
 
-const mobileTocBtn = document.getElementById('mobileTocBtn');
-const sidebar = document.getElementById('sidebar');
-mobileTocBtn?.addEventListener('click', () => sidebar.classList.toggle('open'));
+    // Copy buttons
+    document.querySelectorAll('.copy-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var targetId = btn.getAttribute('data-copy-target');
+        var target = document.getElementById(targetId);
+        if (!target) return;
+        var text = target.innerText || target.textContent;
+        navigator.clipboard.writeText(text).then(function() {
+          btn.textContent = '✓ Copied';
+          btn.classList.add('copied');
+          setTimeout(function() {
+            btn.textContent = '📋 Copy';
+            btn.classList.remove('copied');
+          }, 1800);
+        });
+      });
+    });
+  })();
 </script>
+
 </body>
 </html>

@@ -1,14 +1,29 @@
 {
-  "name": "extreme-tweaker",
-  "version": "1.2.2",
-  "description": "Anton Vampire — Windows optimizer",
+  "name": "anton-vampire",
+  "version": "1.3.0",
+  "description": "Anton Vampire — Windows optimizer (GPL3)",
   "main": "main.js",
   "author": "ZikaSVG",
+  "license": "GPL-3.0",
   "homepage": "https://ZikaSVG.github.io/Anton-Vampire/web/index.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ZikaSVG/Anton-Vampire.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ZikaSVG/Anton-Vampire/issues"
+  },
   "scripts": {
     "start": "electron .",
     "dev": "electron . --dev",
-    "build": "electron-builder --win"
+    "build": "electron-builder --win",
+    "build:tabs": "python python_utils/build_all_tabs.py",
+    "rename:files": "python python_utils/rename_tweak_files.py",
+    "rename:dry": "python python_utils/rename_tweak_files.py --dry",
+    "translate:en": "python python_utils/translate_tweak_filenames.py --to en",
+    "translate:ru": "python python_utils/translate_tweak_filenames.py --to ru",
+    "translate:dry": "python python_utils/translate_tweak_filenames.py --to en --dry",
+    "audit": "python python_utils/audit_tweaks.py"
   },
   "devDependencies": {
     "electron": "^44.4.3",
@@ -30,7 +45,7 @@
     "@fontsource/vt323": "^5.3.0"
   },
   "build": {
-    "appId": "com.extreme.tweaker",
+    "appId": "com.anton.vampire",
     "productName": "Anton Vampire",
     "win": {
       "target": "nsis",
@@ -40,26 +55,26 @@
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
-      "shortcutName": "Anton Vampire"
+      "shortcutName": "Anton Vampire",
+      "license": "LICENSE"
     },
     "files": [
       "**/*",
       "!BackUp/**",
       "!dist/**",
       "!node_modules/**",
-      "!extreme_data/**",
       "!user_data/**",
       "!logs/**",
       "!web/**",
       "!tools/**",
-      "!tweaks/**",
-      "!Utils/**",
+      "!tweaks/_backups*/**",
       "src/assets/fonts/**/*"
     ],
     "extraResources": [
       {
         "from": "tweaks",
-        "to": "tweaks"
+        "to": "tweaks",
+        "filter": ["**/*", "!_backups/**", "!_backups_rename/**", "!_backups_translate/**"]
       },
       {
         "from": "Utils",
@@ -72,6 +87,10 @@
       {
         "from": "src",
         "to": "src"
+      },
+      {
+        "from": "python_utils",
+        "to": "python_utils"
       }
     ]
   }

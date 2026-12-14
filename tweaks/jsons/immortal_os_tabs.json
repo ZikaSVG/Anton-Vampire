@@ -4,7 +4,7 @@
       "Root": [
         "Отключить Copilot.bat",
         "Отключить Xbox Game Bar автозапуск.bat",
-        "Отключить обслуживание HDD_SSD.bat",
+        "Отключить обслуживание HDD и SSD.bat",
         "Очистить кэш DNS.bat",
         "Убрать ярлыки OneDrive.bat"
       ],
@@ -12,23 +12,23 @@
         "Вернуть ярлыки OneDrive.bat",
         "Включить Copilot.bat",
         "Включить Xbox Game Bar автозапуск.bat",
-        "Включить обслуживание HDD_SSD.bat",
+        "Включить обслуживание HDD и SSD.bat",
         "Восстановить кэш DNS.bat"
       ]
     },
     "Производительность": {
       "Root": [
-        "BCD отключить Dynamic Tick.bat",
-        "BCD отключить HPET.bat",
+        "BCD — отключить динамический таймер.bat",
+        "BCD — отключить HPET (высокоточный таймер).bat",
         "Включить Legacy меню загрузки.bat",
         "Включить TRIM (SSD).bat",
-        "Настроить MMCSS для игр.bat",
+        "Настроить MMCSS для игр (мультимедийный планировщик).bat",
         "Настроить Win32PrioritySeparation=38.bat",
         "Настроить таймауты процессов.bat",
         "Отключить Composite Bus Enumerator.bat",
         "Отключить Delayed ACK.bat",
         "Отключить Fault Tolerant Heap.bat",
-        "Отключить FSO (Fullscreen Optimizations).bat",
+        "Отключить оптимизацию полноэкранного режима (FSO).bat",
         "Отключить Game Bar (Nexus).bat",
         "Отключить Game Bar при старте.bat",
         "Отключить Game DVR (политика).bat",
@@ -56,14 +56,14 @@
         "Ускорить запуск программ.bat"
       ],
       "отмена": [
-        "BCD включить Dynamic Tick.bat",
-        "BCD включить HPET.bat",
+        "BCD — включить динамический таймер.bat",
+        "BCD — включить HPET (высокоточный таймер).bat",
         "Вернуть задержку запуска.bat",
         "Вернуть таймауты процессов.bat",
         "Включить Composite Bus Enumerator.bat",
         "Включить Delayed ACK.bat",
         "Включить Fault Tolerant Heap.bat",
-        "Включить FSO.bat",
+        "Включить оптимизацию полноэкранного режима (FSO).bat",
         "Включить Game Bar (Nexus).bat",
         "Включить Game Bar при старте.bat",
         "Включить Game DVR (политика).bat",
@@ -90,7 +90,7 @@
         "Включить запись Game DVR.bat",
         "Включить сжатие памяти.bat",
         "Отключить TRIM.bat",
-        "Сбросить MMCSS.bat",
+        "Сбросить MMCSS (мультимедийный планировщик).bat",
         "Сбросить Win32PrioritySeparation.bat"
       ]
     }

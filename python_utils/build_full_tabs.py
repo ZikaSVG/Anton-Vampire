@@ -41,7 +41,10 @@ from pathlib import Path
 # ------------------------------------------------------------------
 # Конфиг
 # ------------------------------------------------------------------
-TWEAKS_DIR = Path(__file__).parent / "../tweaks"
+ROOT = Path(__file__).resolve().parent.parent
+TWEAKS_DIR = ROOT / "tweaks"
+JSONS_DIR = ROOT / "tweaks" / "jsons"
+JSONS_DIR.mkdir(parents=True, exist_ok=True)
 
 # Секции: (имя_папки, слаг_для_--only, шаблон_выходного_файла)
 SECTIONS = [
@@ -307,7 +310,7 @@ def main() -> int:
                 continue
             seen_outputs.add(out_name)
 
-            write_json(TWEAKS_DIR / out_name, data, args.dry, kind)
+            write_json(JSONS_DIR / out_name, data, args.dry, kind)
             total_written += 1
 
     print(f"\n{'=' * 55}")

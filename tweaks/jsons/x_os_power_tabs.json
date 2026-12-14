@@ -2,9 +2,9 @@
   "tabs": {
     "Root": [
       "Импортировать XOS Power Plan.bat",
-      "Отключить CPU Throttle (десктоп).bat",
-      "Отключить Disable Idle sub_processor.bat",
-      "Отключить HDD Sleep Sub_Processor.bat",
+      "Отключить троттлинг процессора (десктоп).bat",
+      "Отключить запрет простоя подсистемы процессора.bat",
+      "Отключить сон HDD (подсистема процессора).bat",
       "Отключить HDD sleep.bat",
       "Отключить Hibernation.bat",
       "Отключить InsightsEnabled per-user.bat",
@@ -20,8 +20,8 @@
     "отмена": [
       "Вернуть таймауты AC.bat",
       "Вернуть таймауты DC.bat",
-      "Включить CPU Throttle.bat",
-      "Включить Enable Idle sub_processor.bat",
+      "Включить троттлинг процессора.bat",
+      "Включить простой подсистемы процессора.bat",
       "Включить HDD Sleep.bat",
       "Включить Hibernation.bat",
       "Включить InsightsEnabled.bat",

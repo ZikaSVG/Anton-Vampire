@@ -40,7 +40,7 @@ export async function renderSettings() {
     { id: 'fonts',      label: '🔤 Шрифты' },
     { id: 'interface', label: '🖥 Интерфейс' },
     { id: 'glazewm-yasb', label: '🪟 GlazeWM + YASB', render: renderGlazeYasbTab },
-    // { id: 'tools',      label: '🛠 Утилиты' },
+    { id: 'tools',      label: '🛠 Утилиты' },
     { id: 'wallpapers', label: '🖼 Обои' },
     { id: 'about',      label: 'ℹ О программе' }
   ];

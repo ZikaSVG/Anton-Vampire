@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Переход: All Tweaker 6 → Anton Vampire v1.2.1</title>
-<meta name="description" content="Полный разбор перехода All Tweaker 6 → Anton Vampire v1.2.1. Изменения в архитектуре, стеке, конфиге, UI, темах, запуске твиков, VampireOS, игровом режиме 2.0 и менеджере служб." />
-<link rel="icon" type="image/png" href="../assets/icon.png" />
-<link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Переход All Tweaker 6 → Anton Vampire v1.3.0</title>
+  <meta name="description" content="Полная история перехода проекта All Tweaker 6 (Python + tkinter) в Anton Vampire v1.3.0 (Electron 44 + GPL-3.0). Сравнение стека, архитектуры, вкладок и механик." />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="icon" type="image/png" href="../assets/icon.png" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
@@ -16,7 +17,7 @@
       <span class="bat">🩸</span>
       <span class="brand">ANTON VAMPIRE</span>
     </a>
-        <ul class="nav-links">
+    <ul class="nav-links" id="navLinks">
       <li><a href="index.html">Главная</a></li>
       <li><a href="transition.html" class="active">Переход</a></li>
       <li><a href="docs.html">Документация</a></li>
@@ -24,284 +25,654 @@
       <li><a href="https://github.com/ZikaSVG/Anton-Vampire" target="_blank" rel="noopener">GitHub</a></li>
     </ul>
     <div class="nav-actions">
-      <span class="nav-badge">v1.2.1</span>
-      <a href="index.html#download" class="btn btn-filled btn-sm">📥 Скачать</a>
+      <span class="nav-badge">v1.3.0</span>
+      <a href="index.html#download" class="btn btn-filled btn-sm">📥 <span>Скачать</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Меню"><span></span></button>
     </div>
   </div>
 </nav>
 
-<section class="hero" style="padding-bottom: 32px;">
-  <div class="container">
-    <div class="hero-badge">⚔ Полный разбор перехода</div>
-    <h1>
-      <span class="gradient-text">ALL TWEAKER 6</span>
-      <span style="color:var(--accent2);font-weight:300;">→</span>
-      <span class="gradient-text">ANTON VAMPIRE</span>
-    </h1>
-    <p class="hero-tagline" style="max-width: 800px; margin: 0 auto; text-align: center; border: none;">
-      Один файл <code>All.Tweaker.py</code> на Python + tkinter с жестко заданным словарем <code>tabs.py</code> — и полностью переписанное Electron-приложение
-      на 25+ модулях с 13 вкладками, 100+ темами, 8 CSS-стилями, VampireOS, игровым режимом 2.0
-      и менеджером служб. В версии <strong>1.2.1</strong> — новые обои, 11 новых твиков VampireOS, а также обновленный логотип и смена темы по умолчанию.
-    </p>
-  </div>
-</section>
+<main>
 
-<section class="section" style="padding-top: 0;">
-  <div class="container">
-    <div class="vs">
-      <div class="vs-card old">
-        <div class="vs-title">All Tweaker 6</div>
-        <div class="vs-meta">Beta · Python 3 · tkinter + ttkbootstrap</div>
-        <ul class="vs-list">
-          <li>Python 3 в PATH (установка через <code>update.bat</code>)</li>
-          <li>PyInstaller / bat-скрипты для запуска</li>
-          <li><code>All.Tweaker.py</code> (~300 строк) + <code>tabs.py</code> (словарь)</li>
-          <li>Все твики — жестко заданный словарь <code>tabs</code></li>
-          <li><code>configparser</code> · <code>settings.ini</code> · Windows-1251</li>
-          <li><code>ttkbootstrap</code> темы (darkly и др.) + один шрифт</li>
-          <li>Фича «Создать конфиг» → пишет <code>.bat</code> в папку <code>Configs/</code></li>
-          <li><code>subprocess.call</code> без патчинга (вызов .bat, .reg через PowerRun.exe)</li>
-          <li>Запуск <code>.ps1</code> через <code>launcher.exe</code></li>
-          <li>Обновление через <code>update.bat</code> (busybox wget)</li>
-          <li>17 вкладок, ~700 твиков</li>
-        </ul>
-      </div>
-
-      <div class="vs-arrow">➜</div>
-
-      <div class="vs-card new">
-        <div class="vs-title">Anton Vampire</div>
-        <div class="vs-meta">v1.2.1 · Electron 44 · Node.js</div>
-        <ul class="vs-list">
-          <li>Никаких внешних зависимостей — всё в бандле (Electron + Node.js)</li>
-          <li><code>electron-builder</code> → NSIS installer</li>
-          <li>25+ модулей по 100–600 строк (<code>src/main/</code>, <code>src/renderer/</code>)</li>
-          <li>Внешние JSON-источники твиков (динамическая загрузка)</li>
-          <li>JSON · <code>settings.json</code> · UTF-8 · debounce 250 мс</li>
-          <li>100+ тем в 12 группах + 8 CSS-стилей</li>
-          <li>Новый логотип и смена темы по умолчанию на <code>vampire_the_masquerade</code> (1.2.0-beta)</li>
-          <li>7 режимов запуска + патчинг <code>.bat</code> + nsudolg/minsudo</li>
-          <li>Бэкап служб, fallback <code>Start=3</code></li>
-          <li>Обновления через GitHub Releases</li>
-          <li>13 вкладок, 1000+ твиков</li>
-          <li><strong>Новые обои и 11 новых твиков VampireOS в 1.2.1</strong></li>
-        </ul>
+  <section class="page-hero">
+    <div class="container">
+      <h1>⚔️ ALL TWEAKER 6 → <span class="accent">ANTON VAMPIRE v1.3.0</span></h1>
+      <p>
+        Полная трансформация проекта: от Python-скрипта с tkinter-интерфейсом до
+        продакшн-град Electron-приложения с GPL-3.0, 25+ модулями и 1200+ твиками.
+        Ниже — детальное сравнение «было / стало» по всем ключевым осям.
+      </p>
+      <div class="chips mt-md">
+        <span class="chip">🐍 Python → ⚡ Electron 44</span>
+        <span class="chip">🎨 tkinter → Material You</span>
+        <span class="chip">📦 configparser → JSON</span>
+        <span class="chip">📊 ttkbootstrap → 100+ тем</span>
+        <span class="chip chip-accent">⚖️ CC BY-NC-SA → GPL-3.0</span>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="section">
-  <div class="container">
-    <div class="section-head">
-      <span class="section-eyebrow">0 · Changelog</span>
-      <h2>Что нового в 1.2.1 и 1.2.0-beta</h2>
-    </div>
-    <table class="diff-table">
-      <thead>
-        <tr><th>Версия</th><th>Изменение</th><th>Описание</th></tr>
-      </thead>
-      <tbody>
-        <tr><td class="new-val">1.2.1</td><td>🖼️ Новые обои</td><td>Обновлены обои для Anton Vampire и VampireOS.</td></tr>
-        <tr><td class="new-val">1.2.1</td><td>🧛 11 новых твиков VampireOS</td><td>Отключение уведомлений, Xbox Game Bar, автообновлений Store, пейджинга ядра, телеметрии MSRT и фоновых UWP-приложений.</td></tr>
-        <tr><td class="new-val">1.2.1</td><td>🎨 Новая тема <code>vampire_os</code></td><td>Черный фон с ярко-красным акцентом.</td></tr>
-        <tr><td class="new-val">1.2.0-beta</td><td>🎨 Новый логотип и стили</td><td>Изменен логотип программы, обновлены элементы стилей.</td></tr>
-        <tr><td class="new-val">1.2.0-beta</td><td>🩸 Тема по умолчанию</td><td>Заменена <code>catppuccin_mocha</code> на <code>vampire_the_masquerade</code>.</td></tr>
-        <tr><td class="new-val">1.2.0-beta</td><td>📖 Документация powercfg</td><td>Полный разбор каждого шага кастомных планов VampireOS: архитектура, GUID'ы, AC/DC, 8 планов, риски.</td></tr>
-        <tr><td class="new-val">1.2.0-beta</td><td>🧩 Кнопка «📖 Как это работает»</td><td>В master-detail планов VampireOS — модальное окно с разбором выбранной схемы.</td></tr>
-        <tr><td class="new-val">1.2.0-beta</td><td>📋 Справочные таблицы GUID</td><td>SUB_PROCESSOR / SUB_VIDEO / SUB_DISK / SUB_USB — с псевдонимами и диапазонами.</td></tr>
-        <tr><td class="new-val">1.2.0-beta</td><td>🔍 AC/DC-логика</td><td>Явное пояснение, что <code>/setacvalueindex</code> — от сети, <code>/setdcvalueindex</code> — от батареи.</td></tr>
-        <tr><td class="new-val">1.2.0-beta</td><td>🧩 Безопасные / агрессивные твики</td><td>Balanced/Maximum/Power Saving — безопасны, Energetic Death/Power Killer — экстремальны.</td></tr>
-        <tr><td class="new-val">1.2.0-beta</td><td>🛡️ Blood Energy разделители</td><td>Пояснение, что <code>CommandFlags = 32</code> создаёт разделитель.</td></tr>
-        <tr><td class="new-val">1.2.0-beta</td><td>🩹 Исправлена опечатка</td><td>В <code>PK_Activate_InputLag.bat</code> — параметр <code>bc5038f7</code>.</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
+  <!-- ============ VS HERO ============ -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="vs-grid">
+        <div class="vs-card before">
+          <span class="vs-label">БЫЛО · All Tweaker 6</span>
+          <h3>All.Tweaker.py</h3>
+          <div class="vs-version">v6.x · 2023 · Python 3.11 · tkinter</div>
+          <ul>
+            <li>Один Python-файл ~5000 строк</li>
+            <li>tkinter + ttkbootstrap UI</li>
+            <li>configparser для конфига</li>
+            <li>17 вкладок, плоская структура</li>
+            <li>subprocess.call для твиков</li>
+            <li>CC BY-NC-SA 4.0 лицензия</li>
+            <li>Автор: Anton18-PNG</li>
+            <li>Без стрима, без бэкапов</li>
+          </ul>
+        </div>
 
-<section class="section">
-  <div class="container">
-    <div class="section-head">
-      <span class="section-eyebrow">1 · Стек</span>
-      <h2>Технологический стек</h2>
-    </div>
-    <table class="diff-table">
-      <thead>
-        <tr><th>Аспект</th><th>Было (All Tweaker 6)</th><th>Стало (Anton Vampire v1.2.1)</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>Язык</td><td class="old-val">Python 3</td><td class="new-val">JavaScript ES-модули + Node.js</td></tr>
-        <tr><td>GUI</td><td class="old-val">tkinter + ttkbootstrap</td><td class="new-val">Electron 44 + HTML + CSS + vanilla JS</td></tr>
-        <tr><td>Рендер</td><td class="old-val">Нативные Tk-виджеты</td><td class="new-val">Chromium (Blink + V8)</td></tr>
-        <tr><td>Стилизация</td><td class="old-val">ttkbootstrap (темы типа darkly)</td><td class="new-val"><span class="added">8 CSS-стилей</span> + CSS-переменные</td></tr>
-        <tr><td>Сборка</td><td class="old-val">PyInstaller / .bat скрипты</td><td class="new-val">electron-builder → NSIS</td></tr>
-        <tr><td>Зависимости</td><td class="old-val">ttkbootstrap, configparser, subprocess</td><td class="new-val">electron, electron-builder, @fontsource/*</td></tr>
-        <tr><td>Требования</td><td class="old-val">Python 3.7+ в PATH</td><td class="new-val">Ничего (всё в бандле)</td></tr>
-        <tr><td>Точка входа</td><td class="old-val">All.Tweaker.py</td><td class="new-val">main.js</td></tr>
-        <tr><td>Портативность</td><td class="old-val">файлы рядом с exe, Configs/</td><td class="new-val">extreme_data/ + electron_userdata/</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
+        <div class="vs-divider">VS</div>
 
-<section class="section">
-  <div class="container">
-    <div class="section-head">
-      <span class="section-eyebrow">2 · Архитектура</span>
-      <h2>Из монолита — в модули</h2>
-    </div>
-
-    <div class="arch">
-      <div class="arch-box">
-        <h3>All Tweaker 6</h3>
-        <div class="arch-tree"><span class="dir">All.Tweaker.py</span>   <span class="file">← ToolTip, execute, create_batch_file</span>
-<span class="dir">tabs.py</span>          <span class="file">← статические словари (17 вкладок)</span>
-<span class="dir">settings.ini</span>     <span class="file">← configparser (cp1251)</span>
-<span class="dir">Configs/</span>         <span class="file">← *.bat «Создать конфиг»</span>
-<span class="dir">tweaks/</span>
-<span class="dir">Utils/</span>
-  <span class="dir">PowerRun.exe</span>
-  <span class="dir">launcher.exe</span>
-  <span class="dir">busybox.exe</span>
-</div>
+        <div class="vs-card after">
+          <span class="vs-label">СТАЛО · ANTON VAMPIRE</span>
+          <h3>Anton.Vampire.exe</h3>
+          <div class="vs-version">v1.3.0 · 2026 · Electron 44 · GPL-3.0</div>
+          <ul>
+            <li>25+ ES-модулей, ~85 KB main.js</li>
+            <li>Material You (Gothic Vampire Edition)</li>
+            <li>JSON-каталоги (51 файл)</li>
+            <li>13 вкладок, каждая в 10× глубже</li>
+            <li>7 режимов запуска + патчинг + стрим</li>
+            <li>GPL-3.0-or-later лицензия</li>
+            <li>Автор: ZikaSVG</li>
+            <li>Автобэкапы, точки восстановления, портативность</li>
+          </ul>
+        </div>
       </div>
 
-      <div class="arch-box">
-        <h3>Anton Vampire v1.2.1</h3>
-        <div class="arch-tree"><span class="core">main.js</span>          <span class="file">← точка входа</span>
-<span class="core">preload.js</span>       <span class="file">← contextBridge</span>
-<span class="dir">src/main/</span>
-  <span class="dir">config.js</span>
-  <span class="dir">logger.js</span>
-  <span class="dir">tweak-runner.js</span>
-  <span class="dir">startup.js</span>
-  <span class="dir">tabs-data.js</span>
-<span class="dir">src/renderer/</span>
-  <span class="dir">app.js</span>
-  <span class="dir">sidebar.js</span>
-  <span class="dir">themes.js</span>
-  <span class="dir">styles/</span>         <span class="file">style-loader (8 стилей)</span>
-  <span class="dir">tabs/</span>           <span class="file">← 13 вкладок</span>
-    <span class="dir">hard-optimization.js</span>  <span class="file">🧛 VampireOS</span>
-    <span class="dir">services.js</span>              <span class="file">⚙️ Службы</span>
-    <span class="dir">game-mode.js</span>             <span class="file">🎮 2.0</span>
-    <span class="dir">power.js</span>                 <span class="file">🔋 Power Killer + powercfg</span>
-<span class="dir">src/styles/</span>
-  <span class="dir">default.css</span>, <span class="dir">pixel.css</span>, <span class="dir">material3.css</span>, <span class="dir">kitty.css</span>
-  <span class="dir">cyberpunk.css</span>, <span class="dir">minipunk.css</span>, <span class="dir">altpunk.css</span>, <span class="dir">materialmini.css</span>
-</div>
+      <div class="callout tip mt-lg">
+        <div class="callout-icon">💡</div>
+        <div class="callout-body">
+          <div class="callout-title">Почему произошёл переход</div>
+          <p>
+            tkinter ограничивал визуальные возможности и кроссплатформенность.
+            Electron дал доступ к CSS-анимациям, Web Audio,Backdrop-filter, Mica/Acrylic,
+            и полноценной документации. Python остался только для build-скриптов.
+          </p>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="section">
-  <div class="container">
-    <div class="section-head">
-      <span class="section-eyebrow">3 · Вкладки</span>
-      <h2>17 вкладок → 13, но с новыми модулями</h2>
-    </div>
-    <table class="diff-table">
-      <thead>
-        <tr><th>All Tweaker 6 (17)</th><th>Anton Vampire (13)</th><th>Статус</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>Привет, username</td><td>🏠 Главная</td><td class="new-val">переосмыслена</td></tr>
-        <tr><td>База</td><td>⚡ Оптимизация</td><td class="new-val">слияние</td></tr>
-        <tr><td>Приватность</td><td>🛡️ Безопасность + ⚡ Оптимизация</td><td class="new-val">разделение</td></tr>
-        <tr><td>MartyFiles / Основная / Углубленная</td><td>⚡ Оптимизация</td><td class="new-val">слияние</td></tr>
-        <tr><td>Хардкор оптимизация</td><td>🧛 Вампир (VampireOS)</td><td class="new-val">новый формат</td></tr>
-        <tr><td>Оптимизация YouTube</td><td>⚡ Оптимизация</td><td class="new-val">в источники</td></tr>
-        <tr><td>Исправление проблем</td><td>⚜️ Исправления</td><td class="new-val">DISM/SFC/CHKDSK</td></tr>
-        <tr><td>Кастомизация</td><td>🎨 Кастомизация</td><td class="new-val">курсоры с превью</td></tr>
-        <tr><td>Обновления</td><td>⚙️ Настройки</td><td class="new-val">встроено</td></tr>
-        <tr><td>Очистка</td><td>🧹 Очистка</td><td class="new-val">12 секций</td></tr>
-        <tr><td>Программы</td><td>📦 Приложения</td><td class="new-val">+ Appx</td></tr>
-        <tr><td>Удалить приложения Microsoft</td><td>📦 Приложения</td><td class="new-val">слияние</td></tr>
-        <tr><td>Электропитание</td><td>🔋 Электропитание</td><td class="new-val">powercfg + планы</td></tr>
-        <tr><td>Поддержка</td><td>⚙️ Настройки (О программе)</td><td class="new-val">встроено</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
+  <!-- ============ CHANGELOG TABLE ============ -->
+  <section class="section" id="changelog-table">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">📜 History</span>
+        <h2 class="section-title">Хронология изменений</h2>
+        <p class="section-subtitle">
+          Каждая версия — отдельная веха в эволюции проекта от Python-прототипа
+          до v1.3.0 с GPL-3.0.
+        </p>
+      </div>
 
-<section class="section">
-  <div class="container">
-    <div class="section-head">
-      <span class="section-eyebrow">4 · Конфиг и запуск</span>
-      <h2>Как изменился запуск твиков</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Версия</th>
+              <th>Тип</th>
+              <th>Изменение</th>
+              <th>Описание</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge badge-latest">1.3.0</span></td>
+              <td>Release</td>
+              <td>GPL-3.0 License</td>
+              <td>Переход с CC BY-NC-SA 4.0 на GPL-3.0-or-later. Полная свобода модификации и распространения.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-latest">1.3.0</span></td>
+              <td>Security</td>
+              <td>10 security fixes</td>
+              <td>IPC валидация, path traversal защита, contextIsolation, CSP, sandbox, подпись BAT, URL whitelist.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-latest">1.3.0</span></td>
+              <td>Refactor</td>
+              <td>Renaming 293 files</td>
+              <td>Кириллические имена переведены в латиницу. Скрипты <code>rename_tweak_files.py</code> + <code>rename_map.py</code>.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-latest">1.3.0</span></td>
+              <td>i18n</td>
+              <td>Translate tweak names</td>
+              <td>Перевод полей <code>name</code>/<code>description</code> в JSON. Bilingual-варианты <code>name_ru</code>/<code>name_en</code>.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-release">1.2.2</span></td>
+              <td>Feature</td>
+              <td>ViVeTool 25H2/26H2</td>
+              <td>89 твигов для скрытых фич Windows 11. 42 для 25H2 + 47 для 26H2. BAT с авто-поиском ViVeTool.exe.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-release">1.2.2</span></td>
+              <td>Feature</td>
+              <td>GlazeWM + YASB editor</td>
+              <td>Визуальный редактор конфигов тайлового менеджера. +14 IPC-каналов, бэкапы, restore, IPC reload.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-beta">1.2.1</span></td>
+              <td>Visual</td>
+              <td>Новые обои + vampire_os</td>
+              <td>Обновлённые арты для главного экрана и раздела VampireOS. Новая тема <code>vampire_os</code> (95 тем).</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-beta">1.2.0-beta</span></td>
+              <td>Defaults</td>
+              <td>Смена дефолтов + 8 стилей</td>
+              <td>Дефолтный CSS: <code>materialmini</code>. Дефолтная тема: <code>vampire_the_masquerade</code>. Логотип обновлён.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-release">1.0.7</span></td>
+              <td>Feature</td>
+              <td>Смертельная оптимизация</td>
+              <td>Hard-optimization: 9 категорий, ~100 групп изменений. Игровой режим 2.0 с 14 планами. Cyberpunk UI.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-beta">1.0.5-beta</span></td>
+              <td>Milestone</td>
+              <td>Смена автора</td>
+              <td>Автор <code>Anton18-PNG</code> → <code>ZikaSVG</code>. Homepage и ссылки на GitHub обновлены.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-beta">1.0.1-beta</span></td>
+              <td>Milestone</td>
+              <td>Первый публичный релиз</td>
+              <td>11 вкладок, 4 CSS-стиля, ~80 тем, 6 режимов запуска, portable mode. Бэкап №45.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <table class="diff-table">
-      <thead>
-        <tr><th>Аспект</th><th>All Tweaker 6</th><th>Anton Vampire v1.2.1</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>Формат конфига</td><td class="old-val"><code>settings.ini</code> (configparser, cp1251)</td><td class="new-val"><code>settings.json</code> (JSON, UTF-8, debounce 250 мс)</td></tr>
-        <tr><td>Хранение твиков</td><td class="old-val">Жестко в <code>tabs.py</code> (словарь)</td><td class="new-val">Внешние JSON-источники (динамическая загрузка)</td></tr>
-        <tr><td>Запуск .bat</td><td class="old-val"><code>subprocess.call(..., shell=True)</code></td><td class="new-val">Патчинг (вырезает <code>pause</code>, <code>timeout</code>) + запуск через <code>tweak-runner.js</code></td></tr>
-        <tr><td>Запуск .reg</td><td class="old-val"><code>Utils\PowerRun.exe</code></td><td class="new-val">Встроенный <code>NSudoLG</code> / <code>MinSudo</code></td></tr>
-        <tr><td>Запуск .ps1</td><td class="old-val"><code>Utils\launcher.exe</code></td><td class="new-val">Встроенный <code>NSudoLG</code> / <code>MinSudo</code></td></tr>
-        <tr><td>Создание конфига</td><td class="old-val">Пишет <code>.bat</code> в <code>Configs/</code></td><td class="new-val">Генерация <code>.bat</code> / <code>.ps1</code> с учетом выбранных твиков</td></tr>
-        <tr><td>Режимы запуска</td><td class="old-val">Нет (только вызов)</td><td class="new-val">7 режимов: <code>default</code>, <code>no_launcher</code>, <code>launcher</code>, <code>powerrun</code>, <code>nsudolg</code>, <code>minsudo</code>, <code>cmd</code></td></tr>
-        <tr><td>Таймаут</td><td class="old-val">Нет</td><td class="new-val"><code>tweak_timeout_ms: 300000</code> (5 минут)</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
+  </section>
 
-<section class="section">
-  <div class="container">
-    <div class="section-head">
-      <span class="section-eyebrow">5 · UI и темы</span>
-      <h2>От ttkbootstrap к кастомным CSS-стилям</h2>
-    </div>
-    <table class="diff-table">
-      <thead>
-        <tr><th>Аспект</th><th>All Tweaker 6</th><th>Anton Vampire v1.2.1</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>Темы</td><td class="old-val">Стандартные темы <code>ttkbootstrap</code> (darkly и др.)</td><td class="new-val">100+ тем в 12 группах (включая <code>vampire_the_masquerade</code> и <code>vampire_os</code>)</td></tr>
-        <tr><td>Стили</td><td class="old-val">Один встроенный стиль (ttkbootstrap)</td><td class="new-val">8 CSS-стилей (<code>materialmini</code>, <code>cyberpunk</code>, <code>pixel</code> и др.)</td></tr>
-        <tr><td>Шрифты</td><td class="old-val">Один шрифт (настраивается в <code>settings.ini</code>)</td><td class="new-val">6 слотов шрифтов (heading/body, latin/cyr, mono) + веса</td></tr>
-        <tr><td>Иконки</td><td class="old-val">Стандартные (icon.ico)</td><td class="new-val">Новый логотип, Papirus icons (GPL-3.0)</td></tr>
-        <tr><td>Обои</td><td class="old-val">Нет</td><td class="new-val">Поддержка обоев (обновлены в 1.2.1)</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
+  <!-- ============ STACK COMPARISON ============ -->
+  <section class="section" id="stack">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">🛠 Stack</span>
+        <h2 class="section-title">Сравнение стека</h2>
+        <p class="section-subtitle">
+          Полная смена технологического фундамента. Python остался только для build-скриптов.
+        </p>
+      </div>
 
-<section class="section">
-  <div class="container">
-    <div class="section-head">
-      <span class="section-eyebrow">6 · Новые модули</span>
-      <h2>Что появилось в Anton Vampire</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Слой</th>
+              <th>БЫЛО · All Tweaker 6</th>
+              <th>СТАЛО · Anton Vampire 1.3.0</th>
+              <th>Причина</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Язык</strong></td>
+              <td><code>Python 3.11</code></td>
+              <td><code>JavaScript (ES2024)</code></td>
+              <td>Кроссплатформенность, экосистема npm</td>
+            </tr>
+            <tr>
+              <td><strong>UI фреймворк</strong></td>
+              <td><code>tkinter + ttkbootstrap</code></td>
+              <td><code>Electron 44 + HTML/CSS</code></td>
+              <td>CSS-анимации, Backdrop-filter, Mica</td>
+            </tr>
+            <tr>
+              <td><strong>Конфиг</strong></td>
+              <td><code>configparser (.ini)</code></td>
+              <td><code>JSON (config.json)</code></td>
+              <td>Вложенные структуры, типизация</td>
+            </tr>
+            <tr>
+              <td><strong>Темы</strong></td>
+              <td><code>ttkbootstrap (~30 тем)</code></td>
+              <td><code>themes.json (100+ тем)</code></td>
+              <td>Свобода кастомизации, превью</td>
+            </tr>
+            <tr>
+              <td><strong>Стили UI</strong></td>
+              <td><code>1 (tkinter default)</code></td>
+              <td><code>8 CSS-стилей</code></td>
+              <td>Material 3, Pixel, Cyberpunk, Kitty и др.</td>
+            </tr>
+            <tr>
+              <td><strong>Запуск твиков</strong></td>
+              <td><code>subprocess.call</code></td>
+              <td><code>7 режимов + патчинг + стрим</code></td>
+              <td>TrustedInstaller,实时 вывод, undo-пары</td>
+            </tr>
+            <tr>
+              <td><strong>Каталоги твиков</strong></td>
+              <td><code>хардкод в tabs.py</code></td>
+              <td><code>51 JSON-каталог</code></td>
+              <td>Динамическая загрузка, audit</td>
+            </tr>
+            <tr>
+              <td><strong>Лицензия</strong></td>
+              <td><code>CC BY-NC-SA 4.0</code></td>
+              <td><code>GPL-3.0-or-later</code></td>
+              <td>Свобода модификации и форков</td>
+            </tr>
+            <tr>
+              <td><strong>Автор</strong></td>
+              <td><code>Anton18-PNG</code></td>
+              <td><code>ZikaSVG</code></td>
+              <td>Смена владельца проекта</td>
+            </tr>
+            <tr>
+              <td><strong>Распространение</strong></td>
+              <td><code>.py + requirements.txt</code></td>
+              <td><code>NSIS Setup + Portable RAR</code></td>
+              <td>Без зависимости от Python у юзера</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <div class="features">
-      <div class="feature"><div class="feature-icon">🧛</div><div class="feature-title">VampireOS</div><p class="feature-desc">13 категорий твиков, 8 планов питания с разбором powercfg, 11 новых твиков в 1.2.1.</p></div>
-      <div class="feature"><div class="feature-icon">🎮</div><div class="feature-title">Игровой режим 2.0</div><p class="feature-desc">14 готовых планов, Power Killer (6 функций), 200+ служб.</p></div>
-      <div class="feature"><div class="feature-icon">⚙️</div><div class="feature-title">Менеджер служб</div><p class="feature-desc">Таблица, поиск, массовое управление, бэкап <code>.reg</code>.</p></div>
-      <div class="feature"><div class="feature-icon">🛡️</div><div class="feature-title">Аудит безопасности</div><p class="feature-desc">3 аудита (21+14+13), Firewall, NetMon, HTML-отчеты.</p></div>
-      <div class="feature"><div class="feature-icon">🎨</div><div class="feature-title">Кастомизация</div><p class="feature-desc">Курсоры с превью, 4 источника твиков, кэш в <code>extreme_data/</code>.</p></div>
-      <div class="feature"><div class="feature-icon">📦</div><div class="feature-title">Portable Mode</div><p class="feature-desc">Всё хранится в <code>extreme_data/</code>, ничего в <code>%APPDATA%</code>.</p></div>
+  </section>
+
+  <!-- ============ ARCHITECTURE ============ -->
+  <section class="section" id="architecture">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">🏗 Architecture</span>
+        <h2 class="section-title">Архитектура кода</h2>
+        <p class="section-subtitle">
+          От одного Python-файла к модульной структуре с main/preload/renderer.
+        </p>
+      </div>
+
+      <div class="vs-grid">
+        <div class="vs-card before">
+          <span class="vs-label">БЫЛО</span>
+          <h3>Монолит</h3>
+          <div class="vs-version">2 файла · ~5000 строк</div>
+          <div class="code-block">
+            <div class="code-head">
+              <span class="lang">python · было</span>
+            </div>
+<pre><span class="k">All.Tweaker.py</span>    <span class="c"># 4500 строк</span>
+<span class="k">tabs.py</span>            <span class="c"># 500 строк (хардкод)</span>
+<span class="k">requirements.txt</span>  <span class="c"># ttkbootstrap, psutil</span>
+<span class="k">config.ini</span>         <span class="c"># пользовательский конфиг</span></pre>
+          </div>
+          <ul>
+            <li>Один файл — сложно поддерживать</li>
+            <li>Хардкод списка твиков</li>
+            <li>Нет разделения main/UI</li>
+            <li>Subprocess.call — без стрима</li>
+          </ul>
+        </div>
+
+        <div class="vs-divider">→</div>
+
+        <div class="vs-card after">
+          <span class="vs-label">СТАЛО</span>
+          <h3>Модульная архитектура</h3>
+          <div class="vs-version">25+ модулей · ~85 KB main.js</div>
+          <div class="code-block">
+            <div class="code-head">
+              <span class="lang">js · стало</span>
+            </div>
+<pre><span class="k">src/main/</span>
+  ├── config.js          <span class="c"># конфиг</span>
+  ├── customization.js   <span class="c"># курсоры</span>
+  ├── logger.js          <span class="c"># логирование</span>
+  ├── startup.js         <span class="c"># автозагрузка</span>
+  ├── tabs-data.js       <span class="c"># каталоги</span>
+  └── tweak-runner.js    <span class="c"># 7 режимов запуска</span>
+<span class="k">src/renderer/</span>
+  ├── app.js             <span class="c"># 29 KB</span>
+  ├── sections.js
+  ├── sidebar.js
+  ├── themes.js
+  ├── logger.js
+  ├── components/        <span class="c"># checkbox, dropdown</span>
+  ├── tabs/              <span class="c"># 13 вкладок</span>
+  ├── styles/            <span class="c"># 8 CSS-стилей</span>
+  └── utils/             <span class="c"># icons.js</span></pre>
+          </div>
+          <ul>
+            <li>main / preload / renderer — изоляция</li>
+            <li>103 IPC-каналов с типизацией</li>
+            <li>Динамическая загрузка вкладок (lazy)</li>
+            <li>Стрим вывода через события</li>
+          </ul>
+        </div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <!-- ============ TABS COMPARISON ============ -->
+  <section class="section" id="tabs-compare">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">🗂 Tabs</span>
+        <h2 class="section-title">Вкладки: 17 → 13 (но в 10× глубже)</h2>
+        <p class="section-subtitle">
+          Количество вкладок уменьшилось, но каждая стала самостоятельным мини-приложением
+          с собственным модулем, конфигурацией и предзагрузкой.
+        </p>
+      </div>
+
+      <div class="vs-grid">
+        <div class="vs-card before">
+          <span class="vs-label">БЫЛО · 17 вкладок</span>
+          <h3>Плоская структура</h3>
+          <div class="vs-version">tkinter Notebook</div>
+          <ul>
+            <li>Главная</li>
+            <li>Драйверы (просто список .bat)</li>
+            <li>Реестр (40 тумблеров)</li>
+            <li>Службы (10 строк)</li>
+            <li>Сеть (5 тумблеров)</li>
+            <li>Питание (выбор схемы)</li>
+            <li>Игры (3 кнопки)</li>
+            <li>Очистка (5 скриптов)</li>
+            <li>Курсоры (просто список)</li>
+            <li>Темы (выпадашка)</li>
+            <li>Приложения (10 .bat)</li>
+            <li>Безопасность (3 аудита)</li>
+            <li>Автозагрузка (только HKCU)</li>
+            <li>Твики QQNWR</li>
+            <li>Твики Atlas</li>
+            <li>Твики Revi</li>
+            <li>Настройки (5 полей)</li>
+          </ul>
+        </div>
+
+        <div class="vs-divider">→</div>
+
+        <div class="vs-card after">
+          <span class="vs-label">СТАЛО · 13 вкладок</span>
+          <h3>Глубокие мини-приложения</h3>
+          <div class="vs-version">Lazy loading + preload</div>
+          <ul>
+            <li>🏠 Главная — polling CPU/GPU/RAM/диск</li>
+            <li>🛡️ Безопасность — 3 аудита + Firewall + NetMon</li>
+            <li>🚀 Автозагрузка — папки/реестр/задачи/службы</li>
+            <li>⚡ Оптимизация — 7 источников + вендор-панель</li>
+            <li>🧹 Очистка — 12 секций + предпросмотр</li>
+            <li>⚜️ Исправления — 35+ BAT + hero-блок отката</li>
+            <li>🎮 Игровой режим — 14 планов + 200+ служб</li>
+            <li>🔋 Электропитание — таблица тестов + .pow</li>
+            <li>🎨 Кастомизация — курсоры + ViVeTool + GlazeWM</li>
+            <li>📦 Приложения — 4 режима удаления</li>
+            <li>⚙️ Службы — менеджер на 200+ записей</li>
+            <li>💀 Смертельная оптимизация — 9 категорий</li>
+            <li>🧛 VampireOS — 14 категорий + 8 планов</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MECHANICS ============ -->
+  <section class="section" id="mechanics">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">⚙️ Mechanics</span>
+        <h2 class="section-title">Механики запуска твиков</h2>
+        <p class="section-subtitle">
+          От простого subprocess.call к полноценной системе с 7 режимами,
+          патчингом BAT и реальным стримом вывода.
+        </p>
+      </div>
+
+      <div class="vs-grid">
+        <div class="vs-card before">
+          <span class="vs-label">БЫЛО</span>
+          <h3>subprocess.call</h3>
+          <div class="vs-version">Один режим · блокирующий вызов</div>
+          <div class="code-block">
+            <div class="code-head"><span class="lang">python · было</span></div>
+<pre><span class="k">import</span> subprocess
+
+<span class="k">def</span> <span class="f">run_tweak</span>(path):
+    subprocess.call(
+        [<span class="s">"cmd"</span>, <span class="s">"/c"</span>, path],
+        shell=<span class="n">True</span>
+    )
+    <span class="c"># Без стрима, без undo,</span>
+    <span class="c"># без патчинга, без режимов</span></pre>
+          </div>
+          <ul>
+            <li>1 режим — cmd /c</li>
+            <li>Блокирующий вызов</li>
+            <li>Нет стрима вывода</li>
+            <li>Нет undo-пар</li>
+            <li>Нет патчинга pause/timeout</li>
+            <li>Нет декодинга cp866</li>
+          </ul>
+        </div>
+
+        <div class="vs-divider">→</div>
+
+        <div class="vs-card after">
+          <span class="vs-label">СТАЛО</span>
+          <h3>7 режимов + патчинг + стрим</h3>
+          <div class="vs-version">Async · events · TrustedInstaller</div>
+          <div class="code-block">
+            <div class="code-head"><span class="lang">js · стало</span></div>
+<pre><span class="k">const</span> MODES = [
+  <span class="s">'default'</span>,      <span class="c">// cmd /c</span>
+  <span class="s">'no_launcher'</span>,  <span class="c">// direct exec</span>
+  <span class="s">'launcher'</span>,     <span class="c">// через .bat</span>
+  <span class="s">'powerrun'</span>,     <span class="c">// TrustedInstaller</span>
+  <span class="s">'nsudolg'</span>,      <span class="c">// NSudoLG</span>
+  <span class="s">'minsudolg'</span>,    <span class="c">// MinSudo</span>
+  <span class="s">'cmd'</span>           <span class="c">// cmd /k</span>
+];
+
+<span class="c">// Патчинг: вырезает pause/timeout/choice</span>
+<span class="c">// Стрим: stream-data + stream-end events</span>
+<span class="c">// Декодинг: UTF-8 → cp866 fallback</span></pre>
+          </div>
+          <ul>
+            <li>7 режимов запуска</li>
+            <li>Async через spawn</li>
+            <li>Стрим stdout/stderr в реальном времени</li>
+            <li>Undo-пары (кнопка ↩)</li>
+            <li>Патчинг BAT (pause, timeout, choice)</li>
+            <li>Авто-декодинг cp866 → UTF-8</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout info mt-lg">
+        <div class="callout-icon">ℹ️</div>
+        <div class="callout-body">
+          <div class="callout-title">IPC-каналы механик</div>
+          <p>
+            <code>tweaks:run</code>, <code>tweaks:runCommand</code>, <code>tweaks:runMany</code>,
+            <code>tweaks:probe</code>, <code>tweaks:runStream</code>, <code>tweaks:runCommandStream</code>,
+            <code>tweaks:listDir</code>, <code>tweaks:listDirs</code>, <code>tweaks:listDirRecursive</code>,
+            <code>tweaks:describe</code>, <code>tweaks:describeMany</code> +
+            события <code>tweaks:stream-data</code>, <code>tweaks:stream-end</code>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MIGRATION STATS ============ -->
+  <section class="section-sm" id="migration-stats">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">📊 Numbers</span>
+        <h2 class="section-title">Сводная статистика перехода</h2>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value">7×</div>
+          <div class="stat-label">режимов запуска</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">103</div>
+          <div class="stat-label">IPC-каналов</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">25+</div>
+          <div class="stat-label">модулей</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">1200+</div>
+          <div class="stat-label">твиков</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">100+</div>
+          <div class="stat-label">тем</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">51</div>
+          <div class="stat-label">JSON-каталог</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">293</div>
+          <div class="stat-label">файла переименовано</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">10</div>
+          <div class="stat-label">security-фиксов</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHAT NEXT ============ -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="callout tip">
+        <div class="callout-icon">🚀</div>
+        <div class="callout-body">
+          <div class="callout-title">Что дальше</div>
+          <p>
+            Переход завершён. Anton Vampire v1.3.0 — стабильный продакшн-релиз под GPL-3.0.
+            Дальнейшие планы: расширение ViVeTool-твиков для 27H2, интеграция с Windows
+            Terminal, поддержка winget-пакетов и перевод UI на английский.
+            Следите за <a href="changelog.html">Changelog</a>.
+          </p>
+        </div>
+      </div>
+
+      <div class="text-center mt-xl">
+        <a href="docs.html" class="btn btn-filled btn-lg">📖 Открыть документацию</a>
+        <a href="changelog.html" class="btn btn-outlined btn-lg mt-md">📜 Полный Changelog</a>
+      </div>
+    </div>
+  </section>
+
+</main>
 
 <footer class="footer">
-  <div class="container">
-    <div class="footer-inner">
+  <div class="footer-inner">
+    <div class="footer-col">
       <div class="footer-brand">
         <span class="bat">🩸</span>
         <span>ANTON VAMPIRE</span>
       </div>
-      <div class="footer-meta">
-        <div>© 2026 ZikaSVG · v1.2.1</div>
-        <div>Electron 44 · Vampire: The Masquerade · Material Mini</div>
-        <div>Licensed under <a href="docs.html#license">CC BY-NC-SA 4.0</a></div>
+      <p class="footer-desc">
+        Готический Windows-оптимизатор на Electron 44. 1200+ твиков, 100+ тем,
+        VampireOS, ViVeTool 25H2/26H2, GlazeWM+YASB редактор. Open Source под GPL-3.0.
+      </p>
+      <div class="chips">
+        <span class="chip">v1.3.0</span>
+        <span class="chip chip-accent">GPL-3.0</span>
+        <span class="chip">Electron 44</span>
       </div>
     </div>
+
+    <div class="footer-col">
+      <h4>Навигация</h4>
+      <ul>
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="transition.html">Переход</a></li>
+        <li><a href="docs.html">Документация</a></li>
+        <li><a href="changelog.html">Changelog</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Ресурсы</h4>
+      <ul>
+        <li><a href="https://github.com/ZikaSVG/Anton-Vampire" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://github.com/ZikaSVG/Anton-Vampire/releases" target="_blank" rel="noopener">Releases</a></li>
+        <li><a href="https://github.com/ZikaSVG/Anton-Vampire/issues" target="_blank" rel="noopener">Issues</a></li>
+        <li><a href="https://t.me/all_tweaker" target="_blank" rel="noopener">Telegram</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Поддержать</h4>
+      <ul>
+        <li><a href="https://www.tinkoff.ru/cf/2VBH9zSztcW" target="_blank" rel="noopener">Tinkoff</a></li>
+        <li><a href="https://github.com/ZikaSVG/Anton-Vampire" target="_blank" rel="noopener">Star on GitHub ⭐</a></li>
+        <li><a href="https://github.com/ZikaSVG/Anton-Vampire/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md</a></li>
+        <li><a href="https://github.com/ZikaSVG/Anton-Vampire/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE (GPL-3.0)</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 ZikaSVG · v1.3.0 · <span class="footer-license">⚖️ GPL-3.0</span></span>
+    <span>Material You · Gothic Vampire Edition · Built with 🩸</span>
   </div>
 </footer>
+
+<script>
+  (function() {
+    var toggle = document.getElementById('navToggle');
+    var links = document.getElementById('navLinks');
+    if (toggle && links) {
+      toggle.addEventListener('click', function() { links.classList.toggle('is-open'); });
+      links.querySelectorAll('a').forEach(function(a) {
+        a.addEventListener('click', function() { links.classList.remove('is-open'); });
+      });
+    }
+    var nav = document.getElementById('nav');
+    function onScroll() {
+      if (window.scrollY > 8) nav.classList.add('is-scrolled');
+      else nav.classList.remove('is-scrolled');
+    }
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    document.querySelectorAll('.copy-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var targetId = btn.getAttribute('data-copy-target');
+        var target = document.getElementById(targetId);
+        if (!target) return;
+        var text = target.innerText || target.textContent;
+        navigator.clipboard.writeText(text).then(function() {
+          btn.textContent = '✓ Copied';
+          btn.classList.add('copied');
+          setTimeout(function() {
+            btn.textContent = '📋 Copy';
+            btn.classList.remove('copied');
+          }, 1800);
+        });
+      });
+    });
+  })();
+</script>
 
 </body>
 </html>
