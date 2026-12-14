@@ -3,13 +3,13 @@
     "Root": [
       "Отключить Defender.bat",
       "Отключить Mitigations.bat",
-      "Отключить MMCSS.bat",
+      "Отключить MMCSS (мультимедийный планировщик).bat",
       "Отключить SmartScreen.bat"
     ],
     "отмена": [
       "Включить Defender.bat",
       "Включить Mitigations.bat",
-      "Включить MMCSS.bat",
+      "Включить MMCSS (мультимедийный планировщик).bat",
       "Включить SmartScreen.bat"
     ]
   }

@@ -2,66 +2,18 @@
 setlocal EnableExtensions EnableDelayedExpansion
 chcp 65001 >nul
 title Определение статусов служб
+
+REM v1.3.0: resolve user_data dir relative to this bat file
+REM %~dp0 = tweaks/Службы/ -> go up 2 levels for project root
+set "PROJECT_ROOT=%~dp0..\.."
+set "USER_DATA=%PROJECT_ROOT%\user_data"
+if not exist "%USER_DATA%" mkdir "%USER_DATA%"
 net session >nul 2>&1 || (
     echo [!] Запустите от имени администратора.
-    exit /b 1
+    pause & exit /b 1
 )
 
-REM === Куда сохраняем статусы ===
-REM Разрешаем ..\..\extreme_data в абсолютный путь через for
-set "STATUS_DIR=%~dp0..\..\extreme_data"
-for %%I in ("%STATUS_DIR%") do set "STATUS_DIR=%%~fI"
-set "STATUS_FILE=%STATUS_DIR%\services_status.json"
-
-if not exist "%STATUS_DIR%" (
-    mkdir "%STATUS_DIR%" 2>nul
-    if not exist "%STATUS_DIR%" (
-        echo [ERROR] Не удалось создать папку: %STATUS_DIR%
-        exit /b 1
-    )
-)
-
-echo { > "%STATUS_FILE%"
-if not exist "%STATUS_FILE%" (
-    echo [ERROR] Не удалось записать: %STATUS_FILE%
-    exit /b 1
-)
-
-REM Проверка службы dam
-for /f "tokens=3" %%a in ('reg query "HKLM\SYSTEM\CurrentControlSet\Services\dam" /v Start 2^>nul ^| findstr /i "Start"') do (
-    set "START_VAL=%%a"
-)
-if defined START_VAL (
-    if "!START_VAL!"=="0x0" set "STATUS_dam=boot"
-    if "!START_VAL!"=="0x1" set "STATUS_dam=system"
-    if "!START_VAL!"=="0x2" set "STATUS_dam=auto"
-    if "!START_VAL!"=="0x3" set "STATUS_dam=manual"
-    if "!START_VAL!"=="0x4" set "STATUS_dam=disabled"
-    if not defined STATUS_dam set "STATUS_dam=unknown"
-) else (
-    set "STATUS_dam=notfound"
-)
-echo   "dam": "!STATUS_dam!", >> "%STATUS_FILE%"
-set "START_VAL="
-set "STATUS_dam="
-
-REM Проверка службы tcpipreg
-for /f "tokens=3" %%a in ('reg query "HKLM\SYSTEM\CurrentControlSet\Services\tcpipreg" /v Start 2^>nul ^| findstr /i "Start"') do (
-    set "START_VAL=%%a"
-)
-if defined START_VAL (
-    if "!START_VAL!"=="0x0" set "STATUS_tcpipreg=boot"
-    if "!START_VAL!"=="0x1" set "STATUS_tcpipreg=system"
-    if "!START_VAL!"=="0x2" set "STATUS_tcpipreg=auto"
-    if "!START_VAL!"=="0x3" set "STATUS_tcpipreg=manual"
-    if "!START_VAL!"=="0x4" set "STATUS_tcpipreg=disabled"
-    if not defined STATUS_tcpipreg set "STATUS_tcpipreg=unknown"
-) else (
-    set "STATUS_tcpipreg=notfound"
-)
-echo   "tcpipreg": "!STATUS_tcpipreg!", >> "%STATUS_FILE%"
-set "START_VAL="
-set "STATUS_tcpipreg="
+echo { > "%USER_DATA%\services_status.json"
 
 REM Проверка службы DiagTrack
 for /f "tokens=3" %%a in ('reg query "HKLM\SYSTEM\CurrentControlSet\Services\DiagTrack" /v Start 2^>nul ^| findstr /i "Start"') do (
@@ -77,7 +29,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_DiagTrack=notfound"
 )
-echo   "DiagTrack": "!STATUS_DiagTrack!", >> "%STATUS_FILE%"
+echo   "DiagTrack": "!STATUS_DiagTrack!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_DiagTrack="
 
@@ -95,7 +47,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_dmwappushservice=notfound"
 )
-echo   "dmwappushservice": "!STATUS_dmwappushservice!", >> "%STATUS_FILE%"
+echo   "dmwappushservice": "!STATUS_dmwappushservice!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_dmwappushservice="
 
@@ -113,7 +65,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_diagnosticshub.standardcollector.service=notfound"
 )
-echo   "diagnosticshub.standardcollector.service": "!STATUS_diagnosticshub.standardcollector.service!", >> "%STATUS_FILE%"
+echo   "diagnosticshub.standardcollector.service": "!STATUS_diagnosticshub.standardcollector.service!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_diagnosticshub.standardcollector.service="
 
@@ -131,7 +83,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_NvTelemetryContainer=notfound"
 )
-echo   "NvTelemetryContainer": "!STATUS_NvTelemetryContainer!", >> "%STATUS_FILE%"
+echo   "NvTelemetryContainer": "!STATUS_NvTelemetryContainer!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_NvTelemetryContainer="
 
@@ -149,7 +101,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_Telemetry=notfound"
 )
-echo   "Telemetry": "!STATUS_Telemetry!", >> "%STATUS_FILE%"
+echo   "Telemetry": "!STATUS_Telemetry!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_Telemetry="
 
@@ -167,7 +119,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_WdiServiceHost=notfound"
 )
-echo   "WdiServiceHost": "!STATUS_WdiServiceHost!", >> "%STATUS_FILE%"
+echo   "WdiServiceHost": "!STATUS_WdiServiceHost!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_WdiServiceHost="
 
@@ -185,7 +137,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_WdiSystemHost=notfound"
 )
-echo   "WdiSystemHost": "!STATUS_WdiSystemHost!", >> "%STATUS_FILE%"
+echo   "WdiSystemHost": "!STATUS_WdiSystemHost!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_WdiSystemHost="
 
@@ -203,7 +155,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_WerSvc=notfound"
 )
-echo   "WerSvc": "!STATUS_WerSvc!", >> "%STATUS_FILE%"
+echo   "WerSvc": "!STATUS_WerSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_WerSvc="
 
@@ -221,7 +173,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_wercplsupport=notfound"
 )
-echo   "wercplsupport": "!STATUS_wercplsupport!", >> "%STATUS_FILE%"
+echo   "wercplsupport": "!STATUS_wercplsupport!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_wercplsupport="
 
@@ -239,7 +191,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_Wecsvc=notfound"
 )
-echo   "Wecsvc": "!STATUS_Wecsvc!", >> "%STATUS_FILE%"
+echo   "Wecsvc": "!STATUS_Wecsvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_Wecsvc="
 
@@ -257,7 +209,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_TroubleshootingSvc=notfound"
 )
-echo   "TroubleshootingSvc": "!STATUS_TroubleshootingSvc!", >> "%STATUS_FILE%"
+echo   "TroubleshootingSvc": "!STATUS_TroubleshootingSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_TroubleshootingSvc="
 
@@ -275,7 +227,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_PcaSvc=notfound"
 )
-echo   "PcaSvc": "!STATUS_PcaSvc!", >> "%STATUS_FILE%"
+echo   "PcaSvc": "!STATUS_PcaSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_PcaSvc="
 
@@ -293,7 +245,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_pla=notfound"
 )
-echo   "pla": "!STATUS_pla!", >> "%STATUS_FILE%"
+echo   "pla": "!STATUS_pla!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_pla="
 
@@ -311,7 +263,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_DPS=notfound"
 )
-echo   "DPS": "!STATUS_DPS!", >> "%STATUS_FILE%"
+echo   "DPS": "!STATUS_DPS!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_DPS="
 
@@ -329,7 +281,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_WSearch=notfound"
 )
-echo   "WSearch": "!STATUS_WSearch!", >> "%STATUS_FILE%"
+echo   "WSearch": "!STATUS_WSearch!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_WSearch="
 
@@ -347,7 +299,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_SysMain=notfound"
 )
-echo   "SysMain": "!STATUS_SysMain!", >> "%STATUS_FILE%"
+echo   "SysMain": "!STATUS_SysMain!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_SysMain="
 
@@ -365,7 +317,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_WpnService=notfound"
 )
-echo   "WpnService": "!STATUS_WpnService!", >> "%STATUS_FILE%"
+echo   "WpnService": "!STATUS_WpnService!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_WpnService="
 
@@ -383,7 +335,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_WpnUserService=notfound"
 )
-echo   "WpnUserService": "!STATUS_WpnUserService!", >> "%STATUS_FILE%"
+echo   "WpnUserService": "!STATUS_WpnUserService!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_WpnUserService="
 
@@ -401,7 +353,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_XblAuthManager=notfound"
 )
-echo   "XblAuthManager": "!STATUS_XblAuthManager!", >> "%STATUS_FILE%"
+echo   "XblAuthManager": "!STATUS_XblAuthManager!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_XblAuthManager="
 
@@ -419,7 +371,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_XblGameSave=notfound"
 )
-echo   "XblGameSave": "!STATUS_XblGameSave!", >> "%STATUS_FILE%"
+echo   "XblGameSave": "!STATUS_XblGameSave!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_XblGameSave="
 
@@ -437,7 +389,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_XboxNetApiSvc=notfound"
 )
-echo   "XboxNetApiSvc": "!STATUS_XboxNetApiSvc!", >> "%STATUS_FILE%"
+echo   "XboxNetApiSvc": "!STATUS_XboxNetApiSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_XboxNetApiSvc="
 
@@ -455,7 +407,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_XboxGipSvc=notfound"
 )
-echo   "XboxGipSvc": "!STATUS_XboxGipSvc!", >> "%STATUS_FILE%"
+echo   "XboxGipSvc": "!STATUS_XboxGipSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_XboxGipSvc="
 
@@ -473,7 +425,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_Spooler=notfound"
 )
-echo   "Spooler": "!STATUS_Spooler!", >> "%STATUS_FILE%"
+echo   "Spooler": "!STATUS_Spooler!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_Spooler="
 
@@ -491,7 +443,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_PrintNotify=notfound"
 )
-echo   "PrintNotify": "!STATUS_PrintNotify!", >> "%STATUS_FILE%"
+echo   "PrintNotify": "!STATUS_PrintNotify!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_PrintNotify="
 
@@ -509,7 +461,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_PrintWorkflowUserSvc=notfound"
 )
-echo   "PrintWorkflowUserSvc": "!STATUS_PrintWorkflowUserSvc!", >> "%STATUS_FILE%"
+echo   "PrintWorkflowUserSvc": "!STATUS_PrintWorkflowUserSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_PrintWorkflowUserSvc="
 
@@ -527,7 +479,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_stisvc=notfound"
 )
-echo   "stisvc": "!STATUS_stisvc!", >> "%STATUS_FILE%"
+echo   "stisvc": "!STATUS_stisvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_stisvc="
 
@@ -545,7 +497,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_WiaRpc=notfound"
 )
-echo   "WiaRpc": "!STATUS_WiaRpc!", >> "%STATUS_FILE%"
+echo   "WiaRpc": "!STATUS_WiaRpc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_WiaRpc="
 
@@ -563,7 +515,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_MapsBroker=notfound"
 )
-echo   "MapsBroker": "!STATUS_MapsBroker!", >> "%STATUS_FILE%"
+echo   "MapsBroker": "!STATUS_MapsBroker!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_MapsBroker="
 
@@ -581,7 +533,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_lfsvc=notfound"
 )
-echo   "lfsvc": "!STATUS_lfsvc!", >> "%STATUS_FILE%"
+echo   "lfsvc": "!STATUS_lfsvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_lfsvc="
 
@@ -599,7 +551,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_SensorService=notfound"
 )
-echo   "SensorService": "!STATUS_SensorService!", >> "%STATUS_FILE%"
+echo   "SensorService": "!STATUS_SensorService!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_SensorService="
 
@@ -617,7 +569,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_SensrSvc=notfound"
 )
-echo   "SensrSvc": "!STATUS_SensrSvc!", >> "%STATUS_FILE%"
+echo   "SensrSvc": "!STATUS_SensrSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_SensrSvc="
 
@@ -635,7 +587,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_SensorDataService=notfound"
 )
-echo   "SensorDataService": "!STATUS_SensorDataService!", >> "%STATUS_FILE%"
+echo   "SensorDataService": "!STATUS_SensorDataService!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_SensorDataService="
 
@@ -653,7 +605,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_RemoteRegistry=notfound"
 )
-echo   "RemoteRegistry": "!STATUS_RemoteRegistry!", >> "%STATUS_FILE%"
+echo   "RemoteRegistry": "!STATUS_RemoteRegistry!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_RemoteRegistry="
 
@@ -671,7 +623,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_RemoteAccess=notfound"
 )
-echo   "RemoteAccess": "!STATUS_RemoteAccess!", >> "%STATUS_FILE%"
+echo   "RemoteAccess": "!STATUS_RemoteAccess!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_RemoteAccess="
 
@@ -689,7 +641,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_NetTcpPortSharing=notfound"
 )
-echo   "NetTcpPortSharing": "!STATUS_NetTcpPortSharing!", >> "%STATUS_FILE%"
+echo   "NetTcpPortSharing": "!STATUS_NetTcpPortSharing!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_NetTcpPortSharing="
 
@@ -707,7 +659,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_SSDPSRV=notfound"
 )
-echo   "SSDPSRV": "!STATUS_SSDPSRV!", >> "%STATUS_FILE%"
+echo   "SSDPSRV": "!STATUS_SSDPSRV!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_SSDPSRV="
 
@@ -725,7 +677,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_upnphost=notfound"
 )
-echo   "upnphost": "!STATUS_upnphost!", >> "%STATUS_FILE%"
+echo   "upnphost": "!STATUS_upnphost!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_upnphost="
 
@@ -743,7 +695,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_lltdsvc=notfound"
 )
-echo   "lltdsvc": "!STATUS_lltdsvc!", >> "%STATUS_FILE%"
+echo   "lltdsvc": "!STATUS_lltdsvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_lltdsvc="
 
@@ -761,7 +713,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_lmhosts=notfound"
 )
-echo   "lmhosts": "!STATUS_lmhosts!", >> "%STATUS_FILE%"
+echo   "lmhosts": "!STATUS_lmhosts!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_lmhosts="
 
@@ -779,7 +731,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_WebClient=notfound"
 )
-echo   "WebClient": "!STATUS_WebClient!", >> "%STATUS_FILE%"
+echo   "WebClient": "!STATUS_WebClient!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_WebClient="
 
@@ -797,7 +749,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_WinRM=notfound"
 )
-echo   "WinRM": "!STATUS_WinRM!", >> "%STATUS_FILE%"
+echo   "WinRM": "!STATUS_WinRM!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_WinRM="
 
@@ -815,7 +767,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_NetBT=notfound"
 )
-echo   "NetBT": "!STATUS_NetBT!", >> "%STATUS_FILE%"
+echo   "NetBT": "!STATUS_NetBT!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_NetBT="
 
@@ -833,7 +785,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_icssvc=notfound"
 )
-echo   "icssvc": "!STATUS_icssvc!", >> "%STATUS_FILE%"
+echo   "icssvc": "!STATUS_icssvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_icssvc="
 
@@ -851,7 +803,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_iphlpsvc=notfound"
 )
-echo   "iphlpsvc": "!STATUS_iphlpsvc!", >> "%STATUS_FILE%"
+echo   "iphlpsvc": "!STATUS_iphlpsvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_iphlpsvc="
 
@@ -869,7 +821,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_IpxlatCfgSvc=notfound"
 )
-echo   "IpxlatCfgSvc": "!STATUS_IpxlatCfgSvc!", >> "%STATUS_FILE%"
+echo   "IpxlatCfgSvc": "!STATUS_IpxlatCfgSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_IpxlatCfgSvc="
 
@@ -887,7 +839,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_NcaSvc=notfound"
 )
-echo   "NcaSvc": "!STATUS_NcaSvc!", >> "%STATUS_FILE%"
+echo   "NcaSvc": "!STATUS_NcaSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_NcaSvc="
 
@@ -905,7 +857,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_NcbService=notfound"
 )
-echo   "NcbService": "!STATUS_NcbService!", >> "%STATUS_FILE%"
+echo   "NcbService": "!STATUS_NcbService!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_NcbService="
 
@@ -923,7 +875,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_NcdAutoSetup=notfound"
 )
-echo   "NcdAutoSetup": "!STATUS_NcdAutoSetup!", >> "%STATUS_FILE%"
+echo   "NcdAutoSetup": "!STATUS_NcdAutoSetup!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_NcdAutoSetup="
 
@@ -941,7 +893,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_Netlogon=notfound"
 )
-echo   "Netlogon": "!STATUS_Netlogon!", >> "%STATUS_FILE%"
+echo   "Netlogon": "!STATUS_Netlogon!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_Netlogon="
 
@@ -959,7 +911,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_p2pimsvc=notfound"
 )
-echo   "p2pimsvc": "!STATUS_p2pimsvc!", >> "%STATUS_FILE%"
+echo   "p2pimsvc": "!STATUS_p2pimsvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_p2pimsvc="
 
@@ -977,7 +929,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_p2psvc=notfound"
 )
-echo   "p2psvc": "!STATUS_p2psvc!", >> "%STATUS_FILE%"
+echo   "p2psvc": "!STATUS_p2psvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_p2psvc="
 
@@ -995,7 +947,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_PNRPAutoReg=notfound"
 )
-echo   "PNRPAutoReg": "!STATUS_PNRPAutoReg!", >> "%STATUS_FILE%"
+echo   "PNRPAutoReg": "!STATUS_PNRPAutoReg!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_PNRPAutoReg="
 
@@ -1013,7 +965,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_PNRPsvc=notfound"
 )
-echo   "PNRPsvc": "!STATUS_PNRPsvc!", >> "%STATUS_FILE%"
+echo   "PNRPsvc": "!STATUS_PNRPsvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_PNRPsvc="
 
@@ -1031,7 +983,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_PolicyAgent=notfound"
 )
-echo   "PolicyAgent": "!STATUS_PolicyAgent!", >> "%STATUS_FILE%"
+echo   "PolicyAgent": "!STATUS_PolicyAgent!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_PolicyAgent="
 
@@ -1049,7 +1001,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_SstpSvc=notfound"
 )
-echo   "SstpSvc": "!STATUS_SstpSvc!", >> "%STATUS_FILE%"
+echo   "SstpSvc": "!STATUS_SstpSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_SstpSvc="
 
@@ -1067,7 +1019,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_RasAuto=notfound"
 )
-echo   "RasAuto": "!STATUS_RasAuto!", >> "%STATUS_FILE%"
+echo   "RasAuto": "!STATUS_RasAuto!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_RasAuto="
 
@@ -1085,7 +1037,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_RasMan=notfound"
 )
-echo   "RasMan": "!STATUS_RasMan!", >> "%STATUS_FILE%"
+echo   "RasMan": "!STATUS_RasMan!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_RasMan="
 
@@ -1103,7 +1055,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_SNMPTRAP=notfound"
 )
-echo   "SNMPTRAP": "!STATUS_SNMPTRAP!", >> "%STATUS_FILE%"
+echo   "SNMPTRAP": "!STATUS_SNMPTRAP!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_SNMPTRAP="
 
@@ -1121,7 +1073,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_WFDSConMgrSvc=notfound"
 )
-echo   "WFDSConMgrSvc": "!STATUS_WFDSConMgrSvc!", >> "%STATUS_FILE%"
+echo   "WFDSConMgrSvc": "!STATUS_WFDSConMgrSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_WFDSConMgrSvc="
 
@@ -1139,7 +1091,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_WMPNetworkSvc=notfound"
 )
-echo   "WMPNetworkSvc": "!STATUS_WMPNetworkSvc!", >> "%STATUS_FILE%"
+echo   "WMPNetworkSvc": "!STATUS_WMPNetworkSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_WMPNetworkSvc="
 
@@ -1157,7 +1109,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_bthserv=notfound"
 )
-echo   "bthserv": "!STATUS_bthserv!", >> "%STATUS_FILE%"
+echo   "bthserv": "!STATUS_bthserv!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_bthserv="
 
@@ -1175,7 +1127,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_BTAGService=notfound"
 )
-echo   "BTAGService": "!STATUS_BTAGService!", >> "%STATUS_FILE%"
+echo   "BTAGService": "!STATUS_BTAGService!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_BTAGService="
 
@@ -1193,7 +1145,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_BthAvctpSvc=notfound"
 )
-echo   "BthAvctpSvc": "!STATUS_BthAvctpSvc!", >> "%STATUS_FILE%"
+echo   "BthAvctpSvc": "!STATUS_BthAvctpSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_BthAvctpSvc="
 
@@ -1211,7 +1163,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_BluetoothUserService=notfound"
 )
-echo   "BluetoothUserService": "!STATUS_BluetoothUserService!", >> "%STATUS_FILE%"
+echo   "BluetoothUserService": "!STATUS_BluetoothUserService!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_BluetoothUserService="
 
@@ -1229,7 +1181,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_ShellHWDetection=notfound"
 )
-echo   "ShellHWDetection": "!STATUS_ShellHWDetection!", >> "%STATUS_FILE%"
+echo   "ShellHWDetection": "!STATUS_ShellHWDetection!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_ShellHWDetection="
 
@@ -1247,7 +1199,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_WPDBusEnum=notfound"
 )
-echo   "WPDBusEnum": "!STATUS_WPDBusEnum!", >> "%STATUS_FILE%"
+echo   "WPDBusEnum": "!STATUS_WPDBusEnum!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_WPDBusEnum="
 
@@ -1265,7 +1217,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_ScDeviceEnum=notfound"
 )
-echo   "ScDeviceEnum": "!STATUS_ScDeviceEnum!", >> "%STATUS_FILE%"
+echo   "ScDeviceEnum": "!STATUS_ScDeviceEnum!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_ScDeviceEnum="
 
@@ -1283,7 +1235,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_SCardSvr=notfound"
 )
-echo   "SCardSvr": "!STATUS_SCardSvr!", >> "%STATUS_FILE%"
+echo   "SCardSvr": "!STATUS_SCardSvr!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_SCardSvr="
 
@@ -1301,7 +1253,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_SCPolicySvc=notfound"
 )
-echo   "SCPolicySvc": "!STATUS_SCPolicySvc!", >> "%STATUS_FILE%"
+echo   "SCPolicySvc": "!STATUS_SCPolicySvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_SCPolicySvc="
 
@@ -1319,7 +1271,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_DevicePickerUserSvc=notfound"
 )
-echo   "DevicePickerUserSvc": "!STATUS_DevicePickerUserSvc!", >> "%STATUS_FILE%"
+echo   "DevicePickerUserSvc": "!STATUS_DevicePickerUserSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_DevicePickerUserSvc="
 
@@ -1337,7 +1289,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_DevicesFlowUserSvc=notfound"
 )
-echo   "DevicesFlowUserSvc": "!STATUS_DevicesFlowUserSvc!", >> "%STATUS_FILE%"
+echo   "DevicesFlowUserSvc": "!STATUS_DevicesFlowUserSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_DevicesFlowUserSvc="
 
@@ -1355,7 +1307,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_DevQueryBroker=notfound"
 )
-echo   "DevQueryBroker": "!STATUS_DevQueryBroker!", >> "%STATUS_FILE%"
+echo   "DevQueryBroker": "!STATUS_DevQueryBroker!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_DevQueryBroker="
 
@@ -1373,7 +1325,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_DisplayEnhancementService=notfound"
 )
-echo   "DisplayEnhancementService": "!STATUS_DisplayEnhancementService!", >> "%STATUS_FILE%"
+echo   "DisplayEnhancementService": "!STATUS_DisplayEnhancementService!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_DisplayEnhancementService="
 
@@ -1391,7 +1343,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_fhsvc=notfound"
 )
-echo   "fhsvc": "!STATUS_fhsvc!", >> "%STATUS_FILE%"
+echo   "fhsvc": "!STATUS_fhsvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_fhsvc="
 
@@ -1409,7 +1361,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_SDRSVC=notfound"
 )
-echo   "SDRSVC": "!STATUS_SDRSVC!", >> "%STATUS_FILE%"
+echo   "SDRSVC": "!STATUS_SDRSVC!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_SDRSVC="
 
@@ -1427,7 +1379,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_swprv=notfound"
 )
-echo   "swprv": "!STATUS_swprv!", >> "%STATUS_FILE%"
+echo   "swprv": "!STATUS_swprv!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_swprv="
 
@@ -1445,7 +1397,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_VSS=notfound"
 )
-echo   "VSS": "!STATUS_VSS!", >> "%STATUS_FILE%"
+echo   "VSS": "!STATUS_VSS!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_VSS="
 
@@ -1463,7 +1415,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_wbengine=notfound"
 )
-echo   "wbengine": "!STATUS_wbengine!", >> "%STATUS_FILE%"
+echo   "wbengine": "!STATUS_wbengine!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_wbengine="
 
@@ -1481,7 +1433,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_TieringEngineService=notfound"
 )
-echo   "TieringEngineService": "!STATUS_TieringEngineService!", >> "%STATUS_FILE%"
+echo   "TieringEngineService": "!STATUS_TieringEngineService!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_TieringEngineService="
 
@@ -1499,7 +1451,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_UsoSvc=notfound"
 )
-echo   "UsoSvc": "!STATUS_UsoSvc!", >> "%STATUS_FILE%"
+echo   "UsoSvc": "!STATUS_UsoSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_UsoSvc="
 
@@ -1517,7 +1469,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_WaaSMedicSvc=notfound"
 )
-echo   "WaaSMedicSvc": "!STATUS_WaaSMedicSvc!", >> "%STATUS_FILE%"
+echo   "WaaSMedicSvc": "!STATUS_WaaSMedicSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_WaaSMedicSvc="
 
@@ -1535,7 +1487,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_wuauserv=notfound"
 )
-echo   "wuauserv": "!STATUS_wuauserv!", >> "%STATUS_FILE%"
+echo   "wuauserv": "!STATUS_wuauserv!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_wuauserv="
 
@@ -1553,7 +1505,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_DoSvc=notfound"
 )
-echo   "DoSvc": "!STATUS_DoSvc!", >> "%STATUS_FILE%"
+echo   "DoSvc": "!STATUS_DoSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_DoSvc="
 
@@ -1571,7 +1523,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_PushToInstall=notfound"
 )
-echo   "PushToInstall": "!STATUS_PushToInstall!", >> "%STATUS_FILE%"
+echo   "PushToInstall": "!STATUS_PushToInstall!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_PushToInstall="
 
@@ -1589,7 +1541,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_vmicguestinterface=notfound"
 )
-echo   "vmicguestinterface": "!STATUS_vmicguestinterface!", >> "%STATUS_FILE%"
+echo   "vmicguestinterface": "!STATUS_vmicguestinterface!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_vmicguestinterface="
 
@@ -1607,7 +1559,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_vmicheartbeat=notfound"
 )
-echo   "vmicheartbeat": "!STATUS_vmicheartbeat!", >> "%STATUS_FILE%"
+echo   "vmicheartbeat": "!STATUS_vmicheartbeat!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_vmicheartbeat="
 
@@ -1625,7 +1577,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_vmickvpexchange=notfound"
 )
-echo   "vmickvpexchange": "!STATUS_vmickvpexchange!", >> "%STATUS_FILE%"
+echo   "vmickvpexchange": "!STATUS_vmickvpexchange!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_vmickvpexchange="
 
@@ -1643,7 +1595,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_vmicrdv=notfound"
 )
-echo   "vmicrdv": "!STATUS_vmicrdv!", >> "%STATUS_FILE%"
+echo   "vmicrdv": "!STATUS_vmicrdv!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_vmicrdv="
 
@@ -1661,7 +1613,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_vmicshutdown=notfound"
 )
-echo   "vmicshutdown": "!STATUS_vmicshutdown!", >> "%STATUS_FILE%"
+echo   "vmicshutdown": "!STATUS_vmicshutdown!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_vmicshutdown="
 
@@ -1679,7 +1631,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_vmictimesync=notfound"
 )
-echo   "vmictimesync": "!STATUS_vmictimesync!", >> "%STATUS_FILE%"
+echo   "vmictimesync": "!STATUS_vmictimesync!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_vmictimesync="
 
@@ -1697,7 +1649,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_vmicvmsession=notfound"
 )
-echo   "vmicvmsession": "!STATUS_vmicvmsession!", >> "%STATUS_FILE%"
+echo   "vmicvmsession": "!STATUS_vmicvmsession!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_vmicvmsession="
 
@@ -1715,7 +1667,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_vmicvss=notfound"
 )
-echo   "vmicvss": "!STATUS_vmicvss!", >> "%STATUS_FILE%"
+echo   "vmicvss": "!STATUS_vmicvss!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_vmicvss="
 
@@ -1733,7 +1685,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_HvHost=notfound"
 )
-echo   "HvHost": "!STATUS_HvHost!", >> "%STATUS_FILE%"
+echo   "HvHost": "!STATUS_HvHost!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_HvHost="
 
@@ -1751,7 +1703,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_RetailDemo=notfound"
 )
-echo   "RetailDemo": "!STATUS_RetailDemo!", >> "%STATUS_FILE%"
+echo   "RetailDemo": "!STATUS_RetailDemo!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_RetailDemo="
 
@@ -1769,7 +1721,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_PhoneSvc=notfound"
 )
-echo   "PhoneSvc": "!STATUS_PhoneSvc!", >> "%STATUS_FILE%"
+echo   "PhoneSvc": "!STATUS_PhoneSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_PhoneSvc="
 
@@ -1787,7 +1739,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_MessagingService=notfound"
 )
-echo   "MessagingService": "!STATUS_MessagingService!", >> "%STATUS_FILE%"
+echo   "MessagingService": "!STATUS_MessagingService!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_MessagingService="
 
@@ -1805,7 +1757,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_SmsRouter=notfound"
 )
-echo   "SmsRouter": "!STATUS_SmsRouter!", >> "%STATUS_FILE%"
+echo   "SmsRouter": "!STATUS_SmsRouter!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_SmsRouter="
 
@@ -1823,7 +1775,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_Fax=notfound"
 )
-echo   "Fax": "!STATUS_Fax!", >> "%STATUS_FILE%"
+echo   "Fax": "!STATUS_Fax!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_Fax="
 
@@ -1841,7 +1793,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_TabletInputService=notfound"
 )
-echo   "TabletInputService": "!STATUS_TabletInputService!", >> "%STATUS_FILE%"
+echo   "TabletInputService": "!STATUS_TabletInputService!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_TabletInputService="
 
@@ -1859,7 +1811,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_WbioSrvc=notfound"
 )
-echo   "WbioSrvc": "!STATUS_WbioSrvc!", >> "%STATUS_FILE%"
+echo   "WbioSrvc": "!STATUS_WbioSrvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_WbioSrvc="
 
@@ -1877,7 +1829,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_SEMgrSvc=notfound"
 )
-echo   "SEMgrSvc": "!STATUS_SEMgrSvc!", >> "%STATUS_FILE%"
+echo   "SEMgrSvc": "!STATUS_SEMgrSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_SEMgrSvc="
 
@@ -1895,7 +1847,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_WalletService=notfound"
 )
-echo   "WalletService": "!STATUS_WalletService!", >> "%STATUS_FILE%"
+echo   "WalletService": "!STATUS_WalletService!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_WalletService="
 
@@ -1913,7 +1865,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_wisvc=notfound"
 )
-echo   "wisvc": "!STATUS_wisvc!", >> "%STATUS_FILE%"
+echo   "wisvc": "!STATUS_wisvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_wisvc="
 
@@ -1931,7 +1883,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_NaturalAuthentication=notfound"
 )
-echo   "NaturalAuthentication": "!STATUS_NaturalAuthentication!", >> "%STATUS_FILE%"
+echo   "NaturalAuthentication": "!STATUS_NaturalAuthentication!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_NaturalAuthentication="
 
@@ -1949,7 +1901,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_OneSyncSvc=notfound"
 )
-echo   "OneSyncSvc": "!STATUS_OneSyncSvc!", >> "%STATUS_FILE%"
+echo   "OneSyncSvc": "!STATUS_OneSyncSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_OneSyncSvc="
 
@@ -1967,7 +1919,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_CDPUserSvc=notfound"
 )
-echo   "CDPUserSvc": "!STATUS_CDPUserSvc!", >> "%STATUS_FILE%"
+echo   "CDPUserSvc": "!STATUS_CDPUserSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_CDPUserSvc="
 
@@ -1985,7 +1937,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_CDPSvc=notfound"
 )
-echo   "CDPSvc": "!STATUS_CDPSvc!", >> "%STATUS_FILE%"
+echo   "CDPSvc": "!STATUS_CDPSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_CDPSvc="
 
@@ -2003,7 +1955,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_BcastDVRUserService=notfound"
 )
-echo   "BcastDVRUserService": "!STATUS_BcastDVRUserService!", >> "%STATUS_FILE%"
+echo   "BcastDVRUserService": "!STATUS_BcastDVRUserService!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_BcastDVRUserService="
 
@@ -2021,7 +1973,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_CaptureService=notfound"
 )
-echo   "CaptureService": "!STATUS_CaptureService!", >> "%STATUS_FILE%"
+echo   "CaptureService": "!STATUS_CaptureService!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_CaptureService="
 
@@ -2039,7 +1991,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_cbdhsvc=notfound"
 )
-echo   "cbdhsvc": "!STATUS_cbdhsvc!", >> "%STATUS_FILE%"
+echo   "cbdhsvc": "!STATUS_cbdhsvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_cbdhsvc="
 
@@ -2057,7 +2009,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_ConsentUxUserSvc=notfound"
 )
-echo   "ConsentUxUserSvc": "!STATUS_ConsentUxUserSvc!", >> "%STATUS_FILE%"
+echo   "ConsentUxUserSvc": "!STATUS_ConsentUxUserSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_ConsentUxUserSvc="
 
@@ -2075,7 +2027,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_SharedRealitySvc=notfound"
 )
-echo   "SharedRealitySvc": "!STATUS_SharedRealitySvc!", >> "%STATUS_FILE%"
+echo   "SharedRealitySvc": "!STATUS_SharedRealitySvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_SharedRealitySvc="
 
@@ -2093,7 +2045,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_MixedRealityOpenXRSvc=notfound"
 )
-echo   "MixedRealityOpenXRSvc": "!STATUS_MixedRealityOpenXRSvc!", >> "%STATUS_FILE%"
+echo   "MixedRealityOpenXRSvc": "!STATUS_MixedRealityOpenXRSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_MixedRealityOpenXRSvc="
 
@@ -2111,7 +2063,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_spectrum=notfound"
 )
-echo   "spectrum": "!STATUS_spectrum!", >> "%STATUS_FILE%"
+echo   "spectrum": "!STATUS_spectrum!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_spectrum="
 
@@ -2129,7 +2081,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_perceptionsimulation=notfound"
 )
-echo   "perceptionsimulation": "!STATUS_perceptionsimulation!", >> "%STATUS_FILE%"
+echo   "perceptionsimulation": "!STATUS_perceptionsimulation!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_perceptionsimulation="
 
@@ -2147,7 +2099,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_UevAgentService=notfound"
 )
-echo   "UevAgentService": "!STATUS_UevAgentService!", >> "%STATUS_FILE%"
+echo   "UevAgentService": "!STATUS_UevAgentService!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_UevAgentService="
 
@@ -2165,7 +2117,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_UmRdpService=notfound"
 )
-echo   "UmRdpService": "!STATUS_UmRdpService!", >> "%STATUS_FILE%"
+echo   "UmRdpService": "!STATUS_UmRdpService!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_UmRdpService="
 
@@ -2183,7 +2135,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_TermService=notfound"
 )
-echo   "TermService": "!STATUS_TermService!", >> "%STATUS_FILE%"
+echo   "TermService": "!STATUS_TermService!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_TermService="
 
@@ -2201,7 +2153,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_SessionEnv=notfound"
 )
-echo   "SessionEnv": "!STATUS_SessionEnv!", >> "%STATUS_FILE%"
+echo   "SessionEnv": "!STATUS_SessionEnv!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_SessionEnv="
 
@@ -2219,7 +2171,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_shpamsvc=notfound"
 )
-echo   "shpamsvc": "!STATUS_shpamsvc!", >> "%STATUS_FILE%"
+echo   "shpamsvc": "!STATUS_shpamsvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_shpamsvc="
 
@@ -2237,7 +2189,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_smphost=notfound"
 )
-echo   "smphost": "!STATUS_smphost!", >> "%STATUS_FILE%"
+echo   "smphost": "!STATUS_smphost!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_smphost="
 
@@ -2255,7 +2207,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_svsvc=notfound"
 )
-echo   "svsvc": "!STATUS_svsvc!", >> "%STATUS_FILE%"
+echo   "svsvc": "!STATUS_svsvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_svsvc="
 
@@ -2273,7 +2225,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_TapiSrv=notfound"
 )
-echo   "TapiSrv": "!STATUS_TapiSrv!", >> "%STATUS_FILE%"
+echo   "TapiSrv": "!STATUS_TapiSrv!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_TapiSrv="
 
@@ -2291,7 +2243,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_TimeBrokerSvc=notfound"
 )
-echo   "TimeBrokerSvc": "!STATUS_TimeBrokerSvc!", >> "%STATUS_FILE%"
+echo   "TimeBrokerSvc": "!STATUS_TimeBrokerSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_TimeBrokerSvc="
 
@@ -2309,7 +2261,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_TokenBroker=notfound"
 )
-echo   "TokenBroker": "!STATUS_TokenBroker!", >> "%STATUS_FILE%"
+echo   "TokenBroker": "!STATUS_TokenBroker!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_TokenBroker="
 
@@ -2327,7 +2279,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_TrkWks=notfound"
 )
-echo   "TrkWks": "!STATUS_TrkWks!", >> "%STATUS_FILE%"
+echo   "TrkWks": "!STATUS_TrkWks!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_TrkWks="
 
@@ -2345,7 +2297,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_tzautoupdate=notfound"
 )
-echo   "tzautoupdate": "!STATUS_tzautoupdate!", >> "%STATUS_FILE%"
+echo   "tzautoupdate": "!STATUS_tzautoupdate!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_tzautoupdate="
 
@@ -2363,7 +2315,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_UserDataSvc=notfound"
 )
-echo   "UserDataSvc": "!STATUS_UserDataSvc!", >> "%STATUS_FILE%"
+echo   "UserDataSvc": "!STATUS_UserDataSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_UserDataSvc="
 
@@ -2381,7 +2333,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_UnistoreSvc=notfound"
 )
-echo   "UnistoreSvc": "!STATUS_UnistoreSvc!", >> "%STATUS_FILE%"
+echo   "UnistoreSvc": "!STATUS_UnistoreSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_UnistoreSvc="
 
@@ -2399,7 +2351,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_VacSvc=notfound"
 )
-echo   "VacSvc": "!STATUS_VacSvc!", >> "%STATUS_FILE%"
+echo   "VacSvc": "!STATUS_VacSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_VacSvc="
 
@@ -2417,7 +2369,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_VaultSvc=notfound"
 )
-echo   "VaultSvc": "!STATUS_VaultSvc!", >> "%STATUS_FILE%"
+echo   "VaultSvc": "!STATUS_VaultSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_VaultSvc="
 
@@ -2435,7 +2387,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_vds=notfound"
 )
-echo   "vds": "!STATUS_vds!", >> "%STATUS_FILE%"
+echo   "vds": "!STATUS_vds!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_vds="
 
@@ -2453,7 +2405,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_W32Time=notfound"
 )
-echo   "W32Time": "!STATUS_W32Time!", >> "%STATUS_FILE%"
+echo   "W32Time": "!STATUS_W32Time!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_W32Time="
 
@@ -2471,7 +2423,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_WarpJITSvc=notfound"
 )
-echo   "WarpJITSvc": "!STATUS_WarpJITSvc!", >> "%STATUS_FILE%"
+echo   "WarpJITSvc": "!STATUS_WarpJITSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_WarpJITSvc="
 
@@ -2489,7 +2441,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_WEPHOSTSVC=notfound"
 )
-echo   "WEPHOSTSVC": "!STATUS_WEPHOSTSVC!", >> "%STATUS_FILE%"
+echo   "WEPHOSTSVC": "!STATUS_WEPHOSTSVC!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_WEPHOSTSVC="
 
@@ -2507,7 +2459,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_WpcMonSvc=notfound"
 )
-echo   "WpcMonSvc": "!STATUS_WpcMonSvc!", >> "%STATUS_FILE%"
+echo   "WpcMonSvc": "!STATUS_WpcMonSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_WpcMonSvc="
 
@@ -2525,7 +2477,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_edgeupdate=notfound"
 )
-echo   "edgeupdate": "!STATUS_edgeupdate!", >> "%STATUS_FILE%"
+echo   "edgeupdate": "!STATUS_edgeupdate!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_edgeupdate="
 
@@ -2543,7 +2495,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_edgeupdatem=notfound"
 )
-echo   "edgeupdatem": "!STATUS_edgeupdatem!", >> "%STATUS_FILE%"
+echo   "edgeupdatem": "!STATUS_edgeupdatem!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_edgeupdatem="
 
@@ -2561,7 +2513,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_MicrosoftEdgeElevationService=notfound"
 )
-echo   "MicrosoftEdgeElevationService": "!STATUS_MicrosoftEdgeElevationService!", >> "%STATUS_FILE%"
+echo   "MicrosoftEdgeElevationService": "!STATUS_MicrosoftEdgeElevationService!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_MicrosoftEdgeElevationService="
 
@@ -2579,7 +2531,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_GpuEnergyDrv=notfound"
 )
-echo   "GpuEnergyDrv": "!STATUS_GpuEnergyDrv!", >> "%STATUS_FILE%"
+echo   "GpuEnergyDrv": "!STATUS_GpuEnergyDrv!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_GpuEnergyDrv="
 
@@ -2597,7 +2549,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_GraphicsPerfSvc=notfound"
 )
-echo   "GraphicsPerfSvc": "!STATUS_GraphicsPerfSvc!", >> "%STATUS_FILE%"
+echo   "GraphicsPerfSvc": "!STATUS_GraphicsPerfSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_GraphicsPerfSvc="
 
@@ -2615,7 +2567,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_AppMgmt=notfound"
 )
-echo   "AppMgmt": "!STATUS_AppMgmt!", >> "%STATUS_FILE%"
+echo   "AppMgmt": "!STATUS_AppMgmt!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_AppMgmt="
 
@@ -2633,7 +2585,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_AppReadiness=notfound"
 )
-echo   "AppReadiness": "!STATUS_AppReadiness!", >> "%STATUS_FILE%"
+echo   "AppReadiness": "!STATUS_AppReadiness!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_AppReadiness="
 
@@ -2651,7 +2603,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_AssignedAccessManagerSvc=notfound"
 )
-echo   "AssignedAccessManagerSvc": "!STATUS_AssignedAccessManagerSvc!", >> "%STATUS_FILE%"
+echo   "AssignedAccessManagerSvc": "!STATUS_AssignedAccessManagerSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_AssignedAccessManagerSvc="
 
@@ -2669,7 +2621,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_AxInstSV=notfound"
 )
-echo   "AxInstSV": "!STATUS_AxInstSV!", >> "%STATUS_FILE%"
+echo   "AxInstSV": "!STATUS_AxInstSV!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_AxInstSV="
 
@@ -2687,7 +2639,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_COMSysApp=notfound"
 )
-echo   "COMSysApp": "!STATUS_COMSysApp!", >> "%STATUS_FILE%"
+echo   "COMSysApp": "!STATUS_COMSysApp!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_COMSysApp="
 
@@ -2705,7 +2657,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_CscService=notfound"
 )
-echo   "CscService": "!STATUS_CscService!", >> "%STATUS_FILE%"
+echo   "CscService": "!STATUS_CscService!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_CscService="
 
@@ -2723,7 +2675,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_defragsvc=notfound"
 )
-echo   "defragsvc": "!STATUS_defragsvc!", >> "%STATUS_FILE%"
+echo   "defragsvc": "!STATUS_defragsvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_defragsvc="
 
@@ -2741,7 +2693,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_DmEnrollmentSvc=notfound"
 )
-echo   "DmEnrollmentSvc": "!STATUS_DmEnrollmentSvc!", >> "%STATUS_FILE%"
+echo   "DmEnrollmentSvc": "!STATUS_DmEnrollmentSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_DmEnrollmentSvc="
 
@@ -2759,7 +2711,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_DsmSvc=notfound"
 )
-echo   "DsmSvc": "!STATUS_DsmSvc!", >> "%STATUS_FILE%"
+echo   "DsmSvc": "!STATUS_DsmSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_DsmSvc="
 
@@ -2777,7 +2729,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_DsSvc=notfound"
 )
-echo   "DsSvc": "!STATUS_DsSvc!", >> "%STATUS_FILE%"
+echo   "DsSvc": "!STATUS_DsSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_DsSvc="
 
@@ -2795,7 +2747,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_DusmSvc=notfound"
 )
-echo   "DusmSvc": "!STATUS_DusmSvc!", >> "%STATUS_FILE%"
+echo   "DusmSvc": "!STATUS_DusmSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_DusmSvc="
 
@@ -2813,7 +2765,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_Eaphost=notfound"
 )
-echo   "Eaphost": "!STATUS_Eaphost!", >> "%STATUS_FILE%"
+echo   "Eaphost": "!STATUS_Eaphost!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_Eaphost="
 
@@ -2831,7 +2783,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_embeddedmode=notfound"
 )
-echo   "embeddedmode": "!STATUS_embeddedmode!", >> "%STATUS_FILE%"
+echo   "embeddedmode": "!STATUS_embeddedmode!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_embeddedmode="
 
@@ -2849,7 +2801,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_EntAppSvc=notfound"
 )
-echo   "EntAppSvc": "!STATUS_EntAppSvc!", >> "%STATUS_FILE%"
+echo   "EntAppSvc": "!STATUS_EntAppSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_EntAppSvc="
 
@@ -2867,7 +2819,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_fdPHost=notfound"
 )
-echo   "fdPHost": "!STATUS_fdPHost!", >> "%STATUS_FILE%"
+echo   "fdPHost": "!STATUS_fdPHost!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_fdPHost="
 
@@ -2885,7 +2837,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_FDResPub=notfound"
 )
-echo   "FDResPub": "!STATUS_FDResPub!", >> "%STATUS_FILE%"
+echo   "FDResPub": "!STATUS_FDResPub!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_FDResPub="
 
@@ -2903,7 +2855,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_FontCache=notfound"
 )
-echo   "FontCache": "!STATUS_FontCache!", >> "%STATUS_FILE%"
+echo   "FontCache": "!STATUS_FontCache!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_FontCache="
 
@@ -2921,7 +2873,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_FontCache3.0.0.0=notfound"
 )
-echo   "FontCache3.0.0.0": "!STATUS_FontCache3.0.0.0!", >> "%STATUS_FILE%"
+echo   "FontCache3.0.0.0": "!STATUS_FontCache3.0.0.0!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_FontCache3.0.0.0="
 
@@ -2939,7 +2891,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_FrameServer=notfound"
 )
-echo   "FrameServer": "!STATUS_FrameServer!", >> "%STATUS_FILE%"
+echo   "FrameServer": "!STATUS_FrameServer!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_FrameServer="
 
@@ -2957,7 +2909,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_FrameServerMonitor=notfound"
 )
-echo   "FrameServerMonitor": "!STATUS_FrameServerMonitor!", >> "%STATUS_FILE%"
+echo   "FrameServerMonitor": "!STATUS_FrameServerMonitor!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_FrameServerMonitor="
 
@@ -2975,7 +2927,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_IKEEXT=notfound"
 )
-echo   "IKEEXT": "!STATUS_IKEEXT!", >> "%STATUS_FILE%"
+echo   "IKEEXT": "!STATUS_IKEEXT!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_IKEEXT="
 
@@ -2993,7 +2945,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_InstallService=notfound"
 )
-echo   "InstallService": "!STATUS_InstallService!", >> "%STATUS_FILE%"
+echo   "InstallService": "!STATUS_InstallService!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_InstallService="
 
@@ -3011,7 +2963,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_LicenseManager=notfound"
 )
-echo   "LicenseManager": "!STATUS_LicenseManager!", >> "%STATUS_FILE%"
+echo   "LicenseManager": "!STATUS_LicenseManager!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_LicenseManager="
 
@@ -3029,7 +2981,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_LxpSvc=notfound"
 )
-echo   "LxpSvc": "!STATUS_LxpSvc!", >> "%STATUS_FILE%"
+echo   "LxpSvc": "!STATUS_LxpSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_LxpSvc="
 
@@ -3047,7 +2999,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_McpManagementService=notfound"
 )
-echo   "McpManagementService": "!STATUS_McpManagementService!", >> "%STATUS_FILE%"
+echo   "McpManagementService": "!STATUS_McpManagementService!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_McpManagementService="
 
@@ -3065,7 +3017,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_PerfHost=notfound"
 )
-echo   "PerfHost": "!STATUS_PerfHost!", >> "%STATUS_FILE%"
+echo   "PerfHost": "!STATUS_PerfHost!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_PerfHost="
 
@@ -3083,7 +3035,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_PimIndexMaintenanceSvc=notfound"
 )
-echo   "PimIndexMaintenanceSvc": "!STATUS_PimIndexMaintenanceSvc!", >> "%STATUS_FILE%"
+echo   "PimIndexMaintenanceSvc": "!STATUS_PimIndexMaintenanceSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_PimIndexMaintenanceSvc="
 
@@ -3101,7 +3053,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_ssh-agent=notfound"
 )
-echo   "ssh-agent": "!STATUS_ssh-agent!", >> "%STATUS_FILE%"
+echo   "ssh-agent": "!STATUS_ssh-agent!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_ssh-agent="
 
@@ -3119,7 +3071,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_UdkUserSvc=notfound"
 )
-echo   "UdkUserSvc": "!STATUS_UdkUserSvc!", >> "%STATUS_FILE%"
+echo   "UdkUserSvc": "!STATUS_UdkUserSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_UdkUserSvc="
 
@@ -3137,7 +3089,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_uhssvc=notfound"
 )
-echo   "uhssvc": "!STATUS_uhssvc!", >> "%STATUS_FILE%"
+echo   "uhssvc": "!STATUS_uhssvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_uhssvc="
 
@@ -3155,7 +3107,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_VerifierExt=notfound"
 )
-echo   "VerifierExt": "!STATUS_VerifierExt!", >> "%STATUS_FILE%"
+echo   "VerifierExt": "!STATUS_VerifierExt!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_VerifierExt="
 
@@ -3173,7 +3125,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_WManSvc=notfound"
 )
-echo   "WManSvc": "!STATUS_WManSvc!", >> "%STATUS_FILE%"
+echo   "WManSvc": "!STATUS_WManSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_WManSvc="
 
@@ -3191,7 +3143,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_wmiApSrv=notfound"
 )
-echo   "wmiApSrv": "!STATUS_wmiApSrv!", >> "%STATUS_FILE%"
+echo   "wmiApSrv": "!STATUS_wmiApSrv!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_wmiApSrv="
 
@@ -3209,7 +3161,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_wlpasvc=notfound"
 )
-echo   "wlpasvc": "!STATUS_wlpasvc!", >> "%STATUS_FILE%"
+echo   "wlpasvc": "!STATUS_wlpasvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_wlpasvc="
 
@@ -3227,7 +3179,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_AppVClient=notfound"
 )
-echo   "AppVClient": "!STATUS_AppVClient!", >> "%STATUS_FILE%"
+echo   "AppVClient": "!STATUS_AppVClient!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_AppVClient="
 
@@ -3245,7 +3197,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_AppIDSvc=notfound"
 )
-echo   "AppIDSvc": "!STATUS_AppIDSvc!", >> "%STATUS_FILE%"
+echo   "AppIDSvc": "!STATUS_AppIDSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_AppIDSvc="
 
@@ -3263,7 +3215,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_ClipSVC=notfound"
 )
-echo   "ClipSVC": "!STATUS_ClipSVC!", >> "%STATUS_FILE%"
+echo   "ClipSVC": "!STATUS_ClipSVC!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_ClipSVC="
 
@@ -3281,7 +3233,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_CloudBackupRestoreSvc=notfound"
 )
-echo   "CloudBackupRestoreSvc": "!STATUS_CloudBackupRestoreSvc!", >> "%STATUS_FILE%"
+echo   "CloudBackupRestoreSvc": "!STATUS_CloudBackupRestoreSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_CloudBackupRestoreSvc="
 
@@ -3299,7 +3251,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_cloudidsvc=notfound"
 )
-echo   "cloudidsvc": "!STATUS_cloudidsvc!", >> "%STATUS_FILE%"
+echo   "cloudidsvc": "!STATUS_cloudidsvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_cloudidsvc="
 
@@ -3317,7 +3269,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_cnghwassist=notfound"
 )
-echo   "cnghwassist": "!STATUS_cnghwassist!", >> "%STATUS_FILE%"
+echo   "cnghwassist": "!STATUS_cnghwassist!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_cnghwassist="
 
@@ -3335,7 +3287,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_dcpsvc=notfound"
 )
-echo   "dcpsvc": "!STATUS_dcpsvc!", >> "%STATUS_FILE%"
+echo   "dcpsvc": "!STATUS_dcpsvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_dcpsvc="
 
@@ -3353,7 +3305,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_EFS=notfound"
 )
-echo   "EFS": "!STATUS_EFS!", >> "%STATUS_FILE%"
+echo   "EFS": "!STATUS_EFS!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_EFS="
 
@@ -3371,7 +3323,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_KeyIso=notfound"
 )
-echo   "KeyIso": "!STATUS_KeyIso!", >> "%STATUS_FILE%"
+echo   "KeyIso": "!STATUS_KeyIso!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_KeyIso="
 
@@ -3389,7 +3341,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_KtmRm=notfound"
 )
-echo   "KtmRm": "!STATUS_KtmRm!", >> "%STATUS_FILE%"
+echo   "KtmRm": "!STATUS_KtmRm!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_KtmRm="
 
@@ -3407,7 +3359,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_MSDTC=notfound"
 )
-echo   "MSDTC": "!STATUS_MSDTC!", >> "%STATUS_FILE%"
+echo   "MSDTC": "!STATUS_MSDTC!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_MSDTC="
 
@@ -3425,7 +3377,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_NgcCtnrSvc=notfound"
 )
-echo   "NgcCtnrSvc": "!STATUS_NgcCtnrSvc!", >> "%STATUS_FILE%"
+echo   "NgcCtnrSvc": "!STATUS_NgcCtnrSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_NgcCtnrSvc="
 
@@ -3443,7 +3395,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_NgcSvc=notfound"
 )
-echo   "NgcSvc": "!STATUS_NgcSvc!", >> "%STATUS_FILE%"
+echo   "NgcSvc": "!STATUS_NgcSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_NgcSvc="
 
@@ -3461,7 +3413,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_PeerDistSvc=notfound"
 )
-echo   "PeerDistSvc": "!STATUS_PeerDistSvc!", >> "%STATUS_FILE%"
+echo   "PeerDistSvc": "!STATUS_PeerDistSvc!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_PeerDistSvc="
 
@@ -3479,7 +3431,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_UCPD=notfound"
 )
-echo   "UCPD": "!STATUS_UCPD!", >> "%STATUS_FILE%"
+echo   "UCPD": "!STATUS_UCPD!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_UCPD="
 
@@ -3497,7 +3449,7 @@ if defined START_VAL (
 ) else (
     set "STATUS_SharedAccess=notfound"
 )
-echo   "SharedAccess": "!STATUS_SharedAccess!", >> "%STATUS_FILE%"
+echo   "SharedAccess": "!STATUS_SharedAccess!", >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_SharedAccess="
 
@@ -3515,353 +3467,9 @@ if defined START_VAL (
 ) else (
     set "STATUS_WinHttpAutoProxySvc=notfound"
 )
-echo   "WinHttpAutoProxySvc": "!STATUS_WinHttpAutoProxySvc!", >> "%STATUS_FILE%"
+echo   "WinHttpAutoProxySvc": "!STATUS_WinHttpAutoProxySvc!" >> "%USER_DATA%\services_status.json"
 set "START_VAL="
 set "STATUS_WinHttpAutoProxySvc="
 
-REM === Новые службы из VampireOS (19 шт.) ===
-
-REM Проверка службы diagsvc
-for /f "tokens=3" %%a in ('reg query "HKLM\SYSTEM\CurrentControlSet\Services\diagsvc" /v Start 2^>nul ^| findstr /i "Start"') do (
-    set "START_VAL=%%a"
-)
-if defined START_VAL (
-    if "!START_VAL!"=="0x0" set "STATUS_diagsvc=boot"
-    if "!START_VAL!"=="0x1" set "STATUS_diagsvc=system"
-    if "!START_VAL!"=="0x2" set "STATUS_diagsvc=auto"
-    if "!START_VAL!"=="0x3" set "STATUS_diagsvc=manual"
-    if "!START_VAL!"=="0x4" set "STATUS_diagsvc=disabled"
-    if not defined STATUS_diagsvc set "STATUS_diagsvc=unknown"
-) else (
-    set "STATUS_diagsvc=notfound"
-)
-echo   "diagsvc": "!STATUS_diagsvc!", >> "%STATUS_FILE%"
-set "START_VAL="
-set "STATUS_diagsvc="
-
-REM Проверка службы DSSvc
-for /f "tokens=3" %%a in ('reg query "HKLM\SYSTEM\CurrentControlSet\Services\DSSvc" /v Start 2^>nul ^| findstr /i "Start"') do (
-    set "START_VAL=%%a"
-)
-if defined START_VAL (
-    if "!START_VAL!"=="0x0" set "STATUS_DSSvc=boot"
-    if "!START_VAL!"=="0x1" set "STATUS_DSSvc=system"
-    if "!START_VAL!"=="0x2" set "STATUS_DSSvc=auto"
-    if "!START_VAL!"=="0x3" set "STATUS_DSSvc=manual"
-    if "!START_VAL!"=="0x4" set "STATUS_DSSvc=disabled"
-    if not defined STATUS_DSSvc set "STATUS_DSSvc=unknown"
-) else (
-    set "STATUS_DSSvc=notfound"
-)
-echo   "DSSvc": "!STATUS_DSSvc!", >> "%STATUS_FILE%"
-set "START_VAL="
-set "STATUS_DSSvc="
-
-REM Проверка службы InventorySvc
-for /f "tokens=3" %%a in ('reg query "HKLM\SYSTEM\CurrentControlSet\Services\InventorySvc" /v Start 2^>nul ^| findstr /i "Start"') do (
-    set "START_VAL=%%a"
-)
-if defined START_VAL (
-    if "!START_VAL!"=="0x0" set "STATUS_InventorySvc=boot"
-    if "!START_VAL!"=="0x1" set "STATUS_InventorySvc=system"
-    if "!START_VAL!"=="0x2" set "STATUS_InventorySvc=auto"
-    if "!START_VAL!"=="0x3" set "STATUS_InventorySvc=manual"
-    if "!START_VAL!"=="0x4" set "STATUS_InventorySvc=disabled"
-    if not defined STATUS_InventorySvc set "STATUS_InventorySvc=unknown"
-) else (
-    set "STATUS_InventorySvc=notfound"
-)
-echo   "InventorySvc": "!STATUS_InventorySvc!", >> "%STATUS_FILE%"
-set "START_VAL="
-set "STATUS_InventorySvc="
-
-REM Проверка службы Ndu
-for /f "tokens=3" %%a in ('reg query "HKLM\SYSTEM\CurrentControlSet\Services\Ndu" /v Start 2^>nul ^| findstr /i "Start"') do (
-    set "START_VAL=%%a"
-)
-if defined START_VAL (
-    if "!START_VAL!"=="0x0" set "STATUS_Ndu=boot"
-    if "!START_VAL!"=="0x1" set "STATUS_Ndu=system"
-    if "!START_VAL!"=="0x2" set "STATUS_Ndu=auto"
-    if "!START_VAL!"=="0x3" set "STATUS_Ndu=manual"
-    if "!START_VAL!"=="0x4" set "STATUS_Ndu=disabled"
-    if not defined STATUS_Ndu set "STATUS_Ndu=unknown"
-) else (
-    set "STATUS_Ndu=notfound"
-)
-echo   "Ndu": "!STATUS_Ndu!", >> "%STATUS_FILE%"
-set "START_VAL="
-set "STATUS_Ndu="
-
-REM Проверка службы PrintDeviceConfigurationService
-for /f "tokens=3" %%a in ('reg query "HKLM\SYSTEM\CurrentControlSet\Services\PrintDeviceConfigurationService" /v Start 2^>nul ^| findstr /i "Start"') do (
-    set "START_VAL=%%a"
-)
-if defined START_VAL (
-    if "!START_VAL!"=="0x0" set "STATUS_PrintDeviceConfigurationService=boot"
-    if "!START_VAL!"=="0x1" set "STATUS_PrintDeviceConfigurationService=system"
-    if "!START_VAL!"=="0x2" set "STATUS_PrintDeviceConfigurationService=auto"
-    if "!START_VAL!"=="0x3" set "STATUS_PrintDeviceConfigurationService=manual"
-    if "!START_VAL!"=="0x4" set "STATUS_PrintDeviceConfigurationService=disabled"
-    if not defined STATUS_PrintDeviceConfigurationService set "STATUS_PrintDeviceConfigurationService=unknown"
-) else (
-    set "STATUS_PrintDeviceConfigurationService=notfound"
-)
-echo   "PrintDeviceConfigurationService": "!STATUS_PrintDeviceConfigurationService!", >> "%STATUS_FILE%"
-set "START_VAL="
-set "STATUS_PrintDeviceConfigurationService="
-
-REM Проверка службы PrintScanBrokerService
-for /f "tokens=3" %%a in ('reg query "HKLM\SYSTEM\CurrentControlSet\Services\PrintScanBrokerService" /v Start 2^>nul ^| findstr /i "Start"') do (
-    set "START_VAL=%%a"
-)
-if defined START_VAL (
-    if "!START_VAL!"=="0x0" set "STATUS_PrintScanBrokerService=boot"
-    if "!START_VAL!"=="0x1" set "STATUS_PrintScanBrokerService=system"
-    if "!START_VAL!"=="0x2" set "STATUS_PrintScanBrokerService=auto"
-    if "!START_VAL!"=="0x3" set "STATUS_PrintScanBrokerService=manual"
-    if "!START_VAL!"=="0x4" set "STATUS_PrintScanBrokerService=disabled"
-    if not defined STATUS_PrintScanBrokerService set "STATUS_PrintScanBrokerService=unknown"
-) else (
-    set "STATUS_PrintScanBrokerService=notfound"
-)
-echo   "PrintScanBrokerService": "!STATUS_PrintScanBrokerService!", >> "%STATUS_FILE%"
-set "START_VAL="
-set "STATUS_PrintScanBrokerService="
-
-REM Проверка службы usbprint
-for /f "tokens=3" %%a in ('reg query "HKLM\SYSTEM\CurrentControlSet\Services\usbprint" /v Start 2^>nul ^| findstr /i "Start"') do (
-    set "START_VAL=%%a"
-)
-if defined START_VAL (
-    if "!START_VAL!"=="0x0" set "STATUS_usbprint=boot"
-    if "!START_VAL!"=="0x1" set "STATUS_usbprint=system"
-    if "!START_VAL!"=="0x2" set "STATUS_usbprint=auto"
-    if "!START_VAL!"=="0x3" set "STATUS_usbprint=manual"
-    if "!START_VAL!"=="0x4" set "STATUS_usbprint=disabled"
-    if not defined STATUS_usbprint set "STATUS_usbprint=unknown"
-) else (
-    set "STATUS_usbprint=notfound"
-)
-echo   "usbprint": "!STATUS_usbprint!", >> "%STATUS_FILE%"
-set "START_VAL="
-set "STATUS_usbprint="
-
-REM Проверка службы CSC
-for /f "tokens=3" %%a in ('reg query "HKLM\SYSTEM\CurrentControlSet\Services\CSC" /v Start 2^>nul ^| findstr /i "Start"') do (
-    set "START_VAL=%%a"
-)
-if defined START_VAL (
-    if "!START_VAL!"=="0x0" set "STATUS_CSC=boot"
-    if "!START_VAL!"=="0x1" set "STATUS_CSC=system"
-    if "!START_VAL!"=="0x2" set "STATUS_CSC=auto"
-    if "!START_VAL!"=="0x3" set "STATUS_CSC=manual"
-    if "!START_VAL!"=="0x4" set "STATUS_CSC=disabled"
-    if not defined STATUS_CSC set "STATUS_CSC=unknown"
-) else (
-    set "STATUS_CSC=notfound"
-)
-echo   "CSC": "!STATUS_CSC!", >> "%STATUS_FILE%"
-set "START_VAL="
-set "STATUS_CSC="
-
-REM Проверка службы CSCSERVICE
-for /f "tokens=3" %%a in ('reg query "HKLM\SYSTEM\CurrentControlSet\Services\CSCSERVICE" /v Start 2^>nul ^| findstr /i "Start"') do (
-    set "START_VAL=%%a"
-)
-if defined START_VAL (
-    if "!START_VAL!"=="0x0" set "STATUS_CSCSERVICE=boot"
-    if "!START_VAL!"=="0x1" set "STATUS_CSCSERVICE=system"
-    if "!START_VAL!"=="0x2" set "STATUS_CSCSERVICE=auto"
-    if "!START_VAL!"=="0x3" set "STATUS_CSCSERVICE=manual"
-    if "!START_VAL!"=="0x4" set "STATUS_CSCSERVICE=disabled"
-    if not defined STATUS_CSCSERVICE set "STATUS_CSCSERVICE=unknown"
-) else (
-    set "STATUS_CSCSERVICE=notfound"
-)
-echo   "CSCSERVICE": "!STATUS_CSCSERVICE!", >> "%STATUS_FILE%"
-set "START_VAL="
-set "STATUS_CSCSERVICE="
-
-REM Проверка службы WSAIFabricSvc
-for /f "tokens=3" %%a in ('reg query "HKLM\SYSTEM\CurrentControlSet\Services\WSAIFabricSvc" /v Start 2^>nul ^| findstr /i "Start"') do (
-    set "START_VAL=%%a"
-)
-if defined START_VAL (
-    if "!START_VAL!"=="0x0" set "STATUS_WSAIFabricSvc=boot"
-    if "!START_VAL!"=="0x1" set "STATUS_WSAIFabricSvc=system"
-    if "!START_VAL!"=="0x2" set "STATUS_WSAIFabricSvc=auto"
-    if "!START_VAL!"=="0x3" set "STATUS_WSAIFabricSvc=manual"
-    if "!START_VAL!"=="0x4" set "STATUS_WSAIFabricSvc=disabled"
-    if not defined STATUS_WSAIFabricSvc set "STATUS_WSAIFabricSvc=unknown"
-) else (
-    set "STATUS_WSAIFabricSvc=notfound"
-)
-echo   "WSAIFabricSvc": "!STATUS_WSAIFabricSvc!", >> "%STATUS_FILE%"
-set "START_VAL="
-set "STATUS_WSAIFabricSvc="
-
-REM Проверка службы MicrosoftCopilotElevationService
-for /f "tokens=3" %%a in ('reg query "HKLM\SYSTEM\CurrentControlSet\Services\MicrosoftCopilotElevationService" /v Start 2^>nul ^| findstr /i "Start"') do (
-    set "START_VAL=%%a"
-)
-if defined START_VAL (
-    if "!START_VAL!"=="0x0" set "STATUS_MicrosoftCopilotElevationService=boot"
-    if "!START_VAL!"=="0x1" set "STATUS_MicrosoftCopilotElevationService=system"
-    if "!START_VAL!"=="0x2" set "STATUS_MicrosoftCopilotElevationService=auto"
-    if "!START_VAL!"=="0x3" set "STATUS_MicrosoftCopilotElevationService=manual"
-    if "!START_VAL!"=="0x4" set "STATUS_MicrosoftCopilotElevationService=disabled"
-    if not defined STATUS_MicrosoftCopilotElevationService set "STATUS_MicrosoftCopilotElevationService=unknown"
-) else (
-    set "STATUS_MicrosoftCopilotElevationService=notfound"
-)
-echo   "MicrosoftCopilotElevationService": "!STATUS_MicrosoftCopilotElevationService!", >> "%STATUS_FILE%"
-set "START_VAL="
-set "STATUS_MicrosoftCopilotElevationService="
-
-REM Проверка службы amdfendr
-for /f "tokens=3" %%a in ('reg query "HKLM\SYSTEM\CurrentControlSet\Services\amdfendr" /v Start 2^>nul ^| findstr /i "Start"') do (
-    set "START_VAL=%%a"
-)
-if defined START_VAL (
-    if "!START_VAL!"=="0x0" set "STATUS_amdfendr=boot"
-    if "!START_VAL!"=="0x1" set "STATUS_amdfendr=system"
-    if "!START_VAL!"=="0x2" set "STATUS_amdfendr=auto"
-    if "!START_VAL!"=="0x3" set "STATUS_amdfendr=manual"
-    if "!START_VAL!"=="0x4" set "STATUS_amdfendr=disabled"
-    if not defined STATUS_amdfendr set "STATUS_amdfendr=unknown"
-) else (
-    set "STATUS_amdfendr=notfound"
-)
-echo   "amdfendr": "!STATUS_amdfendr!", >> "%STATUS_FILE%"
-set "START_VAL="
-set "STATUS_amdfendr="
-
-REM Проверка службы amdfendrmgr
-for /f "tokens=3" %%a in ('reg query "HKLM\SYSTEM\CurrentControlSet\Services\amdfendrmgr" /v Start 2^>nul ^| findstr /i "Start"') do (
-    set "START_VAL=%%a"
-)
-if defined START_VAL (
-    if "!START_VAL!"=="0x0" set "STATUS_amdfendrmgr=boot"
-    if "!START_VAL!"=="0x1" set "STATUS_amdfendrmgr=system"
-    if "!START_VAL!"=="0x2" set "STATUS_amdfendrmgr=auto"
-    if "!START_VAL!"=="0x3" set "STATUS_amdfendrmgr=manual"
-    if "!START_VAL!"=="0x4" set "STATUS_amdfendrmgr=disabled"
-    if not defined STATUS_amdfendrmgr set "STATUS_amdfendrmgr=unknown"
-) else (
-    set "STATUS_amdfendrmgr=notfound"
-)
-echo   "amdfendrmgr": "!STATUS_amdfendrmgr!", >> "%STATUS_FILE%"
-set "START_VAL="
-set "STATUS_amdfendrmgr="
-
-REM Проверка службы hyperkbd
-for /f "tokens=3" %%a in ('reg query "HKLM\SYSTEM\CurrentControlSet\Services\hyperkbd" /v Start 2^>nul ^| findstr /i "Start"') do (
-    set "START_VAL=%%a"
-)
-if defined START_VAL (
-    if "!START_VAL!"=="0x0" set "STATUS_hyperkbd=boot"
-    if "!START_VAL!"=="0x1" set "STATUS_hyperkbd=system"
-    if "!START_VAL!"=="0x2" set "STATUS_hyperkbd=auto"
-    if "!START_VAL!"=="0x3" set "STATUS_hyperkbd=manual"
-    if "!START_VAL!"=="0x4" set "STATUS_hyperkbd=disabled"
-    if not defined STATUS_hyperkbd set "STATUS_hyperkbd=unknown"
-) else (
-    set "STATUS_hyperkbd=notfound"
-)
-echo   "hyperkbd": "!STATUS_hyperkbd!", >> "%STATUS_FILE%"
-set "START_VAL="
-set "STATUS_hyperkbd="
-
-REM Проверка службы hypervideo
-for /f "tokens=3" %%a in ('reg query "HKLM\SYSTEM\CurrentControlSet\Services\hypervideo" /v Start 2^>nul ^| findstr /i "Start"') do (
-    set "START_VAL=%%a"
-)
-if defined START_VAL (
-    if "!START_VAL!"=="0x0" set "STATUS_hypervideo=boot"
-    if "!START_VAL!"=="0x1" set "STATUS_hypervideo=system"
-    if "!START_VAL!"=="0x2" set "STATUS_hypervideo=auto"
-    if "!START_VAL!"=="0x3" set "STATUS_hypervideo=manual"
-    if "!START_VAL!"=="0x4" set "STATUS_hypervideo=disabled"
-    if not defined STATUS_hypervideo set "STATUS_hypervideo=unknown"
-) else (
-    set "STATUS_hypervideo=notfound"
-)
-echo   "hypervideo": "!STATUS_hypervideo!", >> "%STATUS_FILE%"
-set "START_VAL="
-set "STATUS_hypervideo="
-
-REM Проверка службы vmgid
-for /f "tokens=3" %%a in ('reg query "HKLM\SYSTEM\CurrentControlSet\Services\vmgid" /v Start 2^>nul ^| findstr /i "Start"') do (
-    set "START_VAL=%%a"
-)
-if defined START_VAL (
-    if "!START_VAL!"=="0x0" set "STATUS_vmgid=boot"
-    if "!START_VAL!"=="0x1" set "STATUS_vmgid=system"
-    if "!START_VAL!"=="0x2" set "STATUS_vmgid=auto"
-    if "!START_VAL!"=="0x3" set "STATUS_vmgid=manual"
-    if "!START_VAL!"=="0x4" set "STATUS_vmgid=disabled"
-    if not defined STATUS_vmgid set "STATUS_vmgid=unknown"
-) else (
-    set "STATUS_vmgid=notfound"
-)
-echo   "vmgid": "!STATUS_vmgid!", >> "%STATUS_FILE%"
-set "START_VAL="
-set "STATUS_vmgid="
-
-REM Проверка службы vpci
-for /f "tokens=3" %%a in ('reg query "HKLM\SYSTEM\CurrentControlSet\Services\vpci" /v Start 2^>nul ^| findstr /i "Start"') do (
-    set "START_VAL=%%a"
-)
-if defined START_VAL (
-    if "!START_VAL!"=="0x0" set "STATUS_vpci=boot"
-    if "!START_VAL!"=="0x1" set "STATUS_vpci=system"
-    if "!START_VAL!"=="0x2" set "STATUS_vpci=auto"
-    if "!START_VAL!"=="0x3" set "STATUS_vpci=manual"
-    if "!START_VAL!"=="0x4" set "STATUS_vpci=disabled"
-    if not defined STATUS_vpci set "STATUS_vpci=unknown"
-) else (
-    set "STATUS_vpci=notfound"
-)
-echo   "vpci": "!STATUS_vpci!", >> "%STATUS_FILE%"
-set "START_VAL="
-set "STATUS_vpci="
-
-REM Проверка службы vid
-for /f "tokens=3" %%a in ('reg query "HKLM\SYSTEM\CurrentControlSet\Services\vid" /v Start 2^>nul ^| findstr /i "Start"') do (
-    set "START_VAL=%%a"
-)
-if defined START_VAL (
-    if "!START_VAL!"=="0x0" set "STATUS_vid=boot"
-    if "!START_VAL!"=="0x1" set "STATUS_vid=system"
-    if "!START_VAL!"=="0x2" set "STATUS_vid=auto"
-    if "!START_VAL!"=="0x3" set "STATUS_vid=manual"
-    if "!START_VAL!"=="0x4" set "STATUS_vid=disabled"
-    if not defined STATUS_vid set "STATUS_vid=unknown"
-) else (
-    set "STATUS_vid=notfound"
-)
-echo   "vid": "!STATUS_vid!", >> "%STATUS_FILE%"
-set "START_VAL="
-set "STATUS_vid="
-
-REM Проверка службы midisrv
-for /f "tokens=3" %%a in ('reg query "HKLM\SYSTEM\CurrentControlSet\Services\midisrv" /v Start 2^>nul ^| findstr /i "Start"') do (
-    set "START_VAL=%%a"
-)
-if defined START_VAL (
-    if "!START_VAL!"=="0x0" set "STATUS_midisrv=boot"
-    if "!START_VAL!"=="0x1" set "STATUS_midisrv=system"
-    if "!START_VAL!"=="0x2" set "STATUS_midisrv=auto"
-    if "!START_VAL!"=="0x3" set "STATUS_midisrv=manual"
-    if "!START_VAL!"=="0x4" set "STATUS_midisrv=disabled"
-    if not defined STATUS_midisrv set "STATUS_midisrv=unknown"
-) else (
-    set "STATUS_midisrv=notfound"
-)
-echo   "midisrv": "!STATUS_midisrv!" >> "%STATUS_FILE%"
-set "START_VAL="
-set "STATUS_midisrv="
-
-echo } >> "%STATUS_FILE%"
+echo } >> "%USER_DATA%\services_status.json"
 echo [OK] Статусы записаны в services_status.json

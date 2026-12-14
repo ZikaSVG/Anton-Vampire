@@ -26,23 +26,23 @@
         "Отключить обновления Windows.bat",
         "Отключить сбор данных в планировщике.bat",
         "Отключить телеметрию и прочую хрень.bat",
-        "Отключить триггеры.bat",
+        "Отключить триггеры планировщика.bat",
         "Удалить телеметрию Nvidia.bat"
       ],
       "отмена": []
     },
     "Режимы электропитания": {
       "Root": [
-        "Amit_v1_lowlatency.pow",
-        "Amit_v2_extreme performance.pow",
-        "Amit_v3_low latency.pow",
+        "План Amit v1 — низкая задержка.pow",
+        "План Amit v2 — экстремальная производительность.pow",
+        "План Amit v3 — низкая задержка.pow",
         "Atlas Power Plan.pow",
         "Bitsum Highest Performance.pow",
         "Calypto.pow",
-        "GGOSv0_8_5_Idle_Enabled.pow",
-        "Muren_Idle_Enabled.pow",
-        "Unixcorn_Idle_Enabled.pow",
-        "Zoyata_Low Latency.pow"
+        "План GGOS v0.8.5 — с простоем.pow",
+        "План Muren — с простоем.pow",
+        "План Unixcorn — с простоем.pow",
+        "План Zoyata — низкая задержка.pow"
       ],
       "отмена": []
     },

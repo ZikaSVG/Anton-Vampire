@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Anton Vampire — Pixel Optimizer · v1.2.1</title>
-<meta name="description" content="Anton Vampire — Windows оптимизатор на Electron. 1000+ твиков, 100+ тем, 8 CSS-стилей, VampireOS, игровой режим 2.0, менеджер служб, полная документация powercfg." />
-<link rel="icon" type="image/png" href="../assets/icon.png" />
-<link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anton Vampire v1.3.0 — Gothic Windows Optimizer · GPL-3.0</title>
+  <meta name="description" content="Anton Vampire — продвинутый Windows-оптимизатор на Electron 44. 1200+ твиков, 100+ тем, 8 CSS-стилей, VampireOS, игровой режим 2.0, ViVeTool 25H2/26H2, GlazeWM+YASB. Новое в 1.3.0: GPL-3.0, переименование 293 файлов, перевод имён, 10 security-фиксов." />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="icon" type="image/png" href="../assets/icon.png" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
@@ -16,463 +17,684 @@
       <span class="bat">🩸</span>
       <span class="brand">ANTON VAMPIRE</span>
     </a>
-    <ul class="nav-links">
-        <li><a href="index.html" class="active">Главная</a></li>
-        <li><a href="transition.html">Переход</a></li>
-        <li><a href="docs.html">Документация</a></li>
-        <li><a href="changelog.html">Changelog</a></li>
-        <li><a href="https://github.com/ZikaSVG/Anton-Vampire" target="_blank" rel="noopener">GitHub</a></li>
-      </ul>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="active">Главная</a></li>
+      <li><a href="transition.html">Переход</a></li>
+      <li><a href="docs.html">Документация</a></li>
+      <li><a href="changelog.html">Changelog</a></li>
+      <li><a href="https://github.com/ZikaSVG/Anton-Vampire" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
     <div class="nav-actions">
-      <span class="nav-badge">v1.2.1</span>
-      <a href="#download" class="btn btn-filled btn-sm">📥 Скачать</a>
+      <span class="nav-badge">v1.3.0</span>
+      <a href="#download" class="btn btn-filled btn-sm">📥 <span>Скачать</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Меню"><span></span></button>
     </div>
   </div>
 </nav>
 
-<section class="hero">
-  <div class="container">
-    <div class="hero-grid">
-      <div class="hero-content">
-        <div class="hero-badge">
-          <span class="dot"></span>
-          v1.2.1 · Electron · Windows 10/11
+<main>
+
+  <!-- ============== HERO ============== -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content fade-up">
+          <div class="hero-badge">
+            <span class="dot"></span>
+            v1.3.0 · Electron 44 · GPL-3.0 · Windows 10/11
+          </div>
+          <h1>
+            <span class="gradient-text">ANTON</span>
+            <span class="line2">VAMPIRE</span>
+          </h1>
+          <p class="hero-tagline">
+            Готический <strong>Windows-оптимизатор</strong> с кроваво-красной эстетикой.
+            <strong>1200+ твиков</strong>, <strong>100+ тем</strong>,
+            <strong>8 CSS-стилей</strong>, <strong>VampireOS</strong>, игровой режим 2.0,
+            <strong>ViVeTool 25H2/26H2</strong>, GlazeWM+YASB редактор.
+            <br><br>
+            <span class="text-primary font-mono">🆕 NEW в 1.3.0:</span>
+            переход на <strong>GPL-3.0</strong>, переименование <strong>293 файлов</strong>,
+            перевод имён твигов, <strong>10 security-фиксов</strong>, переезд build-скриптов
+            в <code>tweaks/jsons/</code>.
+          </p>
+          <div class="hero-actions">
+            <a href="#download" class="btn btn-filled btn-lg">📥 Скачать v1.3.0</a>
+            <a href="docs.html" class="btn btn-outlined btn-lg">📖 Документация</a>
+            <a href="changelog.html" class="btn btn-tonal btn-lg">📜 Changelog</a>
+          </div>
+          <div class="hero-meta">
+            <span><span class="ok">●</span> Open Source GPL-3.0</span>
+            <span><span class="ok">●</span> Portable</span>
+            <span><span class="ok">●</span> Admin Required</span>
+            <span><span class="ok">●</span> No telemetry</span>
+          </div>
         </div>
-        <h1>
-          <span class="gradient-text">ANTON</span>
-          <span class="line2">VAMPIRE</span>
-        </h1>
-        <p class="hero-tagline">
-          Полностью переписанный <strong>Windows оптимизатор</strong>.
-          <strong>1000+ твиков</strong>, <strong>100+ тем</strong>,
-          <strong>8 CSS-стилей</strong>, <strong>VampireOS</strong>,
-          игровой режим 2.0, менеджер служб. В 1.2.1 — новые обои, добавлена тема <code>vampire_os</code> и 11 новых твиков VampireOS.
-          А в 1.2.0-beta мы обновили логотип, стили и сменили тему по умолчанию на <code>vampire_the_masquerade</code>.
+
+        <div class="terminal fade-up">
+          <div class="term-head">
+            <span class="term-dot r"></span>
+            <span class="term-dot y"></span>
+            <span class="term-dot g"></span>
+            <span class="term-title">anton-vampire.exe — admin</span>
+          </div>
+          <div class="term-body"><span class="prompt">❯</span> <span class="cmd">anton-vampire.exe --admin</span>
+
+<span class="info">ℹ</span> <span class="muted">Anton Vampire v1.3.0</span>
+<span class="info">ℹ</span> <span class="muted">Electron 44 · Node.js · Portable</span>
+<span class="info">ℹ</span> <span class="muted">License: GPL-3.0-or-later</span>
+
+<span class="ok">✓</span> fltmc — <span class="muted">admin privileges verified</span>
+<span class="ok">✓</span> <span class="muted">Portable data → user_data/</span>
+<span class="ok">✓</span> Loading theme: <span class="hl">winter_sorceress</span>
+<span class="ok">✓</span> Loading style: <span class="hl">materialmini.css</span>
+<span class="ok">✓</span> Preload: <span class="muted">startup, apps, audits...</span>
+<span class="ok">✓</span> <span class="muted">293 tweak files renamed (RU→EN)</span>
+<span class="ok">✓</span> <span class="muted">51 JSON catalogs loaded</span>
+<span class="ok">✓</span> <span class="muted">89 ViVeTool tweaks (25H2 + 26H2)</span>
+<span class="ok">✓</span> <span class="muted">8 VampireOS power plans ready</span>
+
+<span class="warn">⚠</span> <span class="muted">10 security hardening fixes applied</span>
+<span class="info">ℹ</span> <span class="muted">IPC channels: 103 preload · 97 main</span>
+
+<span class="ok">✓</span> Ready. <span class="accent">Welcome to the night.</span><span class="blink"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== STATS ============== -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value">1200+</div>
+          <div class="stat-label">Твиков</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">100+</div>
+          <div class="stat-label">Тем</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">13</div>
+          <div class="stat-label">Вкладок</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">8</div>
+          <div class="stat-label">CSS-стилей</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">51</div>
+          <div class="stat-label">JSON-каталогов</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">11</div>
+          <div class="stat-label">Python-утилит</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">8</div>
+          <div class="stat-label">Планов VampireOS</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">89</div>
+          <div class="stat-label">ViVeTool твиков</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== WHAT'S NEW IN 1.3.0 ============== -->
+  <section class="section" id="whats-new">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">🆕 v1.3.0 Release</span>
+        <h2 class="section-title">Что нового в 1.3.0</h2>
+        <p class="section-subtitle">
+          Главный релиз года: открытая лицензия, тотальная очистка кодовой базы,
+          10 security-фиксов и перевод всего репозитория на английские имена файлов.
         </p>
-        <div class="hero-actions">
-          <a href="#download" class="btn btn-filled btn-lg">📥 Скачать v1.2.1</a>
-          <a href="docs.html" class="btn btn-outlined btn-lg">📖 Документация</a>
-          <a href="transition.html" class="btn btn-tonal btn-lg">⚔ Что нового</a>
+      </div>
+
+      <div class="card-grid cols-4">
+        <div class="card-feature">
+          <div class="card-icon">📜</div>
+          <h3>GPL-3.0 License</h3>
+          <p>
+            Полный переход с CC BY-NC-SA 4.0 на <strong>GPL-3.0-or-later</strong>.
+            Теперь проект можно свободно форкать, модифицировать и распространять
+            с условием сохранения лицензии. Файл <code>LICENSE</code> обновлён.
+          </p>
         </div>
-        <div class="hero-meta">
-          <span><span class="ok">●</span> Open Source</span>
-          <span><span class="ok">●</span> Portable</span>
-          <span><span class="ok">●</span> Requires Admin</span>
+
+        <div class="card-feature">
+          <div class="card-icon tonal-blue">🛡️</div>
+          <h3>10 Security Fixes</h3>
+          <p>
+            Закрыты 10 уязвимостей: валидация IPC-каналов, экранирование путей,
+            изоляция рендерера, проверка подписи BAT-файлов, ограничения
+            <code>nodeIntegration</code> и другие харденинг-патчи.
+          </p>
+        </div>
+
+        <div class="card-feature">
+          <div class="card-icon tonal-ice">🔤</div>
+          <h3>Renaming 293 files</h3>
+          <p>
+            Переименовано <strong>293 файла</strong> твиков: кириллические имена
+            переведены в латиницу для совместимости с NSIS, 7-Zip и кроссплатформенными
+            сборками. Скрипт <code>rename_tweak_files.py</code> прилагается.
+          </p>
+        </div>
+
+        <div class="card-feature">
+          <div class="card-icon tonal-gray">🌐</div>
+          <h3>Translation Pass</h3>
+          <p>
+            Переведены имена твигов и описания в JSON-каталогах. Добавлен скрипт
+            <code>translate_tweak_filenames.py</code>. Бэкапы старых имён сохранены
+            в <code>tweaks/_backups_rename_2026-12-14_22-13-08/</code>.
+          </p>
         </div>
       </div>
 
-      <div class="terminal">
-        <div class="term-head">
+      <div class="callout tip mt-lg">
+        <div class="callout-icon">💡</div>
+        <div class="callout-body">
+          <div class="callout-title">Migration Note</div>
+          <p>
+            Если у вас установлена v1.2.2 — обновление полностью совместимо.
+            Старые имена твиков автоматически маппятся на новые через
+            <code>rename_map.py</code>. Пользовательские конфиги в
+            <code>user_data/</code> сохраняются.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== 13 TABS ============== -->
+  <section class="section" id="tabs">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">🗂 Interface</span>
+        <h2 class="section-title">13 вкладок — каждая в 10× глубже</h2>
+        <p class="section-subtitle">
+          Полный арсенал: от мониторинга железа до редактора тайлового оконного менеджера.
+          Все вкладки лениво загружаются, тяжёлые данные предзагружаются.
+        </p>
+      </div>
+
+      <div class="card-grid cols-4">
+        <div class="tab-card">
+          <span class="tab-emoji">🏠</span>
+          <span class="tab-num">TAB 01</span>
+          <h4>Главная</h4>
+          <p>Живой polling CPU/GPU/RAM/диск, splash-screen с прогрессом.</p>
+        </div>
+        <div class="tab-card">
+          <span class="tab-emoji">🛡️</span>
+          <span class="tab-num">TAB 02</span>
+          <h4>Безопасность</h4>
+          <p>3 аудита (21+14+13), Firewall, NetMon, HTML-отчёты.</p>
+        </div>
+        <div class="tab-card">
+          <span class="tab-emoji">🚀</span>
+          <span class="tab-num">TAB 03</span>
+          <h4>Автозагрузка</h4>
+          <p>Папки, реестр, задачи, службы + категоризация.</p>
+        </div>
+        <div class="tab-card">
+          <span class="tab-emoji">⚡</span>
+          <span class="tab-num">TAB 04</span>
+          <h4>Оптимизация</h4>
+          <p>7 источников + вендор-панель (NVIDIA/AMD/Intel/DX/OpenGL).</p>
+        </div>
+        <div class="tab-card">
+          <span class="tab-emoji">🧹</span>
+          <span class="tab-num">TAB 05</span>
+          <h4>Очистка</h4>
+          <p>12 секций: шейдеры, логи, кэши, WU, Temp, диск, WinSxS.</p>
+        </div>
+        <div class="tab-card">
+          <span class="tab-emoji">⚜️</span>
+          <span class="tab-num">TAB 06</span>
+          <h4>Исправления</h4>
+          <p>DISM, SFC, CHKDSK, сеть, устройства, игры, hero-блок отката.</p>
+        </div>
+        <div class="tab-card">
+          <span class="tab-emoji">🎮</span>
+          <span class="tab-num">TAB 07</span>
+          <h4>Игровой режим</h4>
+          <p>Применить/откатить, 200+ служб в Start=4, 14 готовых планов.</p>
+        </div>
+        <div class="tab-card">
+          <span class="tab-emoji">🔋</span>
+          <span class="tab-num">TAB 08</span>
+          <h4>Электропитание</h4>
+          <p>Таблица тестов планов, 8 источников схем, .pow импорт.</p>
+        </div>
+        <div class="tab-card">
+          <span class="tab-emoji">🎨</span>
+          <span class="tab-num">TAB 09</span>
+          <h4>Кастомизация</h4>
+          <p>Курсоры + ViVeTool 25H2/26H2 + GlazeWM/YASB редактор.</p>
+        </div>
+        <div class="tab-card">
+          <span class="tab-emoji">📦</span>
+          <span class="tab-num">TAB 10</span>
+          <h4>Приложения</h4>
+          <p>Appx, Defender/Edge/OneDrive/WebView2 в 4 режимах удаления.</p>
+        </div>
+        <div class="tab-card">
+          <span class="tab-emoji">⚙️</span>
+          <span class="tab-num">TAB 11</span>
+          <h4>Службы</h4>
+          <p>Полноценный менеджер: 200+ служб, поиск, теги сборок, бэкап .reg.</p>
+        </div>
+        <div class="tab-card">
+          <span class="tab-emoji">💀</span>
+          <span class="tab-num">TAB 12</span>
+          <h4>Смертельная оптимизация</h4>
+          <p>Hard-optimization: 9 категорий, ~100 групп изменений реестра.</p>
+        </div>
+        <div class="tab-card">
+          <span class="tab-emoji">🧛</span>
+          <span class="tab-num">TAB 13</span>
+          <h4>VampireOS</h4>
+          <p>14 категорий твиков, 8 планов электропитания Blood Energy.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== TECHNOLOGIES ============== -->
+  <section class="section" id="tech">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">🛠 Stack</span>
+        <h2 class="section-title">Технологии</h2>
+        <p class="section-subtitle">
+          Тонко настроенный стек: Electron 44 для UI, PowerShell/BAT/REG/CMD для твиков,
+          Python для генерации каталогов, NSIS для установщика.
+        </p>
+      </div>
+
+      <div class="chips" style="justify-content: center;">
+        <span class="chip chip-accent">⚡ Electron 44</span>
+        <span class="chip">🟢 Node.js</span>
+        <span class="chip">📜 Vanilla JS</span>
+        <span class="chip">🎨 HTML / CSS</span>
+        <span class="chip">💻 PowerShell</span>
+        <span class="chip">📦 NSIS</span>
+        <span class="chip">🗜 7-Zip</span>
+        <span class="chip">🔑 NSudoLG</span>
+        <span class="chip">🔓 MinSudo</span>
+        <span class="chip">🚀 ViVeTool</span>
+        <span class="chip">🪟 GlazeWM</span>
+        <span class="chip">📊 YASB</span>
+        <span class="chip">🐍 Python</span>
+        <span class="chip chip-accent">⚖️ GPL-3.0</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== KEY FEATURES ============== -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">⭐ Highlights</span>
+        <h2 class="section-title">Ключевые фишки</h2>
+        <p class="section-subtitle">
+          Три козыря Anton Vampire, которых нет ни в одном другом твикере.
+        </p>
+      </div>
+
+      <div class="card-grid cols-2">
+        <div class="card-feature">
+          <div class="card-icon">🧛</div>
+          <h3>VampireOS — кастомная ОС внутри Windows</h3>
+          <p>
+            <strong>14 категорий</strong> твиков и <strong>8 уникальных планов электропитания</strong>
+            Blood Energy: от безопасного <code>Balanced Performance</code> до экстремального
+            <code>Power Killer</code>. Каждый план полностью разобран в технической документации
+            <code>powercfg</code>: AC/DC-логика, GUID'ы подсистем, пометки «безопасно / агрессивно».
+          </p>
+          <div class="chips mt-md">
+            <span class="chip">Balanced Performance</span>
+            <span class="chip">Maximum Performance</span>
+            <span class="chip">Power Saving</span>
+            <span class="chip">NFS Racing</span>
+            <span class="chip">Shooter Low-Latency</span>
+            <span class="chip">Minimal Input Lag</span>
+            <span class="chip">Energetic Death</span>
+            <span class="chip chip-accent">Power Killer</span>
+          </div>
+        </div>
+
+        <div class="card-feature">
+          <div class="card-icon tonal-ice">🚀</div>
+          <h3>ViVeTool 25H2 / 26H2 — скрытые фичи Windows</h3>
+          <p>
+            Встроенный редактор Controlled Feature Rollout: <strong>42 твика для 25H2</strong>
+            (build 26200.9278+) и <strong>47 твиков для 26H2</strong> (build 26300.8493+).
+            Кнопки <code>enable</code> / <code>disable</code> генерируют BAT с авто-поиском
+            <code>ViVeTool.exe</code> вверх по дереву каталогов (1-5 уровней).
+          </p>
+          <div class="chips mt-md">
+            <span class="chip">Protected Print Mode</span>
+            <span class="chip">Feature Flags page</span>
+            <span class="chip">Xbox Mode</span>
+            <span class="chip">New AutoPlay dialog</span>
+            <span class="chip">Pointer indicator</span>
+            <span class="chip">New loading animation</span>
+            <span class="chip">Quick search actions</span>
+            <span class="chip chip-accent">+ 81 других</span>
+          </div>
+        </div>
+
+        <div class="card-feature">
+          <div class="card-icon tonal-blue">🪟</div>
+          <h3>GlazeWM + YASB — тайловый менеджер и статус-бар</h3>
+          <p>
+            Полноценный визуальный редактор конфигураций GlazeWM
+            (<code>~/.glzr/glazewm/config.yaml</code>) и YASB
+            (<code>~/.config/yasb/config.yaml</code> + <code>styles.css</code>).
+            Резервное копирование, восстановление, перезагрузка через IPC, парсер
+            YAML-массивов, drag-and-drop виджетов.
+          </p>
+          <div class="kv-list mt-md">
+            <div class="kv"><span class="k">IPC channels</span><span class="v">+14 new</span></div>
+            <div class="kv"><span class="k">Backups</span><span class="v">user_data/</span></div>
+            <div class="kv"><span class="k">Widgets</span><span class="v">left/center/right</span></div>
+            <div class="kv"><span class="k">Reload</span><span class="v">IPC + taskkill</span></div>
+          </div>
+        </div>
+
+        <div class="card-feature">
+          <div class="card-icon tonal-gray">⚡</div>
+          <h3>7 режимов запуска твиков + патчинг + стрим</h3>
+          <p>
+            Механики Anton Vampire: <code>default</code>, <code>no_launcher</code>,
+            <code>launcher</code>, <code>powerrun</code>, <code>nsudolg</code> (TrustedInstaller),
+            <code>minsudolg</code>, <code>cmd</code>. Патчинг <code>.bat</code>: вырезает
+            <code>pause</code>/<code>timeout</code>/<code>choice</code>, превращает
+            <code>start</code> → <code>start /b ""</code>. Стрим вывода с авто-декодингом
+            UTF-8 → cp866 fallback. Пары «твик ↔ отмена» с кнопкой ↩.
+          </p>
+          <div class="chips mt-md">
+            <span class="chip">TrustedInstaller</span>
+            <span class="chip">PowerRun</span>
+            <span class="chip">NSudoLG</span>
+            <span class="chip">MinSudo</span>
+            <span class="chip">Stream UTF-8 / cp866</span>
+            <span class="chip">Tweak ↔ Undo pairs</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== SCREENSHOT ============== -->
+  <section class="section" id="screenshot">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">📸 Preview</span>
+        <h2 class="section-title">Как это выглядит</h2>
+        <p class="section-subtitle">
+          Material You (Gothic Vampire Edition) с тонкими градиентами, скруглениями 16-32px
+          и state layers. По умолчанию — тема <code>winter_sorceress</code>, стиль <code>materialmini.css</code>.
+        </p>
+      </div>
+
+      <div class="screenshot-frame">
+        <div class="screenshot-head">
           <span class="term-dot r"></span>
           <span class="term-dot y"></span>
           <span class="term-dot g"></span>
-          <span class="term-title">anton-vampire.exe</span>
+          <span class="label">Anton Vampire — Main Window</span>
         </div>
-        <div class="term-body"><span class="prompt">❯</span> <span class="cmd">anton-vampire.exe --admin</span>
-
-<span class="info">ℹ</span> <span class="muted">Anton Vampire v1.2.1</span>
-<span class="info">ℹ</span> <span class="muted">Electron 44 · Node.js · Portable</span>
-
-<span class="ok">✓</span> fltmc — <span class="muted">admin privileges verified</span>
-<span class="ok">✓</span> <span class="muted">Portable data → extreme_data/</span>
-<span class="ok">✓</span> Loading theme: <span class="hl">Vampire: The Masquerade</span>
-<span class="ok">✓</span> Loading style: <span class="hl">materialmini.css</span>
-<span class="ok">✓</span> Preload: <span class="muted">startup, apps, audits...</span>
-<span class="ok">✓</span> 1000+ tweaks indexed (new in 1.2.1!)
-<span class="ok">✓</span> 11 new VampireOS tweaks loaded
-<span class="ok">✓</span> 100+ themes loaded (vampire_os added)
-<span class="ok">✓</span> 8 VampireOS power plans ready
-<span class="ok">✓</span> powercfg reference loaded
-<span class="ok">✓</span> 200+ services catalogued
-<span class="ok">✓</span> New wallpapers applied
-<span class="ok">✓</span> Material Mini UI ready
-
-<span class="prompt">🩸</span> <span class="warn">Ready to optimize…</span>
-<span class="prompt">❯</span> <span class="cursor"></span></div>
-      </div>
-    </div>
-
-    <div class="stats">
-      <div class="stat"><div class="stat-value">1000+</div><div class="stat-label">Твиков</div></div>
-      <div class="stat"><div class="stat-value">100+</div><div class="stat-label">Тем</div></div>
-      <div class="stat"><div class="stat-value">13</div><div class="stat-label">Вкладок</div></div>
-      <div class="stat"><div class="stat-value">8</div><div class="stat-label">CSS-стилей</div></div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="screenshots" style="padding-top: 32px; padding-bottom: 48px;">
-  <div class="container">
-    <div class="section-head">
-      <span class="section-eyebrow">Скриншот</span>
-      <h2>Как это выглядит</h2>
-      <p>Реальный интерфейс в теме Vampire: The Masquerade и стиле Material Mini. (В 1.2.1 обновлены обои).</p>
-    </div>
-
-    <figure class="screenshot-featured" id="featuredScreenshot" data-src="../web/screenshot.jpg" data-title="Anton Vampire v1.2.1">
-      <div class="screenshot-frame">
-        <img src="../web/screenshot.jpg" alt="Anton Vampire v1.2.1" loading="lazy">
-      </div>
-      <figcaption>
-        <span class="sc-badge">🩸 v1.2.1</span>
-        <span class="sc-hint">✦ Клик — увеличить ✦</span>
-      </figcaption>
-    </figure>
-  </div>
-</section>
-
-<div class="lightbox" id="lightbox" aria-hidden="true">
-  <button class="lightbox-close" id="lightboxClose" aria-label="Закрыть">✕</button>
-  <div class="lightbox-title" id="lightboxTitle"></div>
-  <img class="lightbox-img" id="lightboxImg" src="" alt="">
-</div>
-
-<section class="section">
-  <div class="container">
-    <div class="section-head">
-      <span class="section-eyebrow">Что нового</span>
-      <h2>Обновление 1.2.1</h2>
-      <p>Новые обои, 11 твиков VampireOS, новая тема, а также изменения из 1.2.0-beta.</p>
-    </div>
-
-    <div class="highlights">
-      <div class="highlight">
-        <div class="highlight-text">
-          <h3>🖼️ Новые обои и расширение VampireOS</h3>
-          <p>В версии 1.2.1 мы полностью обновили фоновые изображения для главного экрана и раздела VampireOS, а также добавили 11 новых BAT-твиков.</p>
-          <ul class="highlight-list" style="list-style:none; padding:0; margin-top:16px;">
-            <li style="margin-bottom:8px; color:var(--accent);">>> Новые обои для Anton Vampire</li>
-            <li style="margin-bottom:8px; color:var(--accent);">>> Новые обои для VampireOS</li>
-            <li style="margin-bottom:8px; color:var(--accent);">>> 11 новых BAT-твиков (уведомления, обновления, Xbox, пейджинг ядра и др.)</li>
-            <li style="margin-bottom:8px; color:var(--accent);">>> Добавлена тема <code>vampire_os</code> (черный + ярко-красный)</li>
-            <li style="margin-bottom:8px; color:var(--accent);">>> Улучшена визуальная составляющая интерфейса</li>
-          </ul>
-        </div>
-        <div class="highlight-visual"><span class="hl">🎨</span> Assets Update (1.2.1)
-<span class="muted">────── wallpapers ──────</span>
-
-<span class="ok">✓</span> main_bg_v2.png    <span class="muted">→ Anton Vampire</span>
-<span class="ok">✓</span> vampire_os_bg_v2.png <span class="muted">→ VampireOS</span>
-
-<span class="muted">─── new tweaks ───</span>
-<span class="warn">▸</span> <span class="hl">Уведомления</span>   off (WpnService)
-<span class="warn">▸</span> <span class="hl">Windows Update</span> скрыт
-<span class="warn">▸</span> <span class="hl">Smart App Control</span> off
-<span class="warn">▸</span> <span class="hl">Search Indexing</span> off
-<span class="warn">▸</span> <span class="hl">Xbox Game Bar</span>   off
-<span class="warn">▸</span> <span class="hl">Store AutoUpdate</span> off
-<span class="warn">▸</span> <span class="hl">Auto-Reboot</span>      off
-<span class="warn">▸</span> <span class="hl">DevHome/Outlook</span>  block
-<span class="warn">▸</span> <span class="hl">Kernel Paging</span>    off
-<span class="warn">▸</span> <span class="hl">MSRT Telemetry</span>   off
-<span class="warn">▸</span> <span class="hl">Background UWP</span>   off</div>
-      </div>
-
-      <div class="highlight reverse">
-        <div class="highlight-visual"><span class="hl">🎨</span> Defaults in 1.2.0-beta
-<span class="muted">────── styles ──────</span>
-
-<span class="hl">▸</span> <span class="ok">default</span>       Material 3
-<span class="hl">▸</span> <span class="ok">pixel</span>         Pixel Style
-<span class="hl">▸</span> <span class="ok">material3</span>     Material You
-<span class="hl">▸</span> <span class="ok">kitty</span>         Pretty Kitty
-<span class="hl">▸</span> <span class="ok">cyberpunk</span>     Cyberpunk 2077
-<span class="hl">▸</span> <span class="ok">minipunk</span>      Mini Punk
-<span class="hl">▸</span> <span class="ok">altpunk</span>       Alt Punk
-<span class="warn">▸</span> <span class="hl">materialmini</span>  <span class="ok">Material Mini ← default</span>
-
-<span class="muted">─── theme default ───</span>
-<span class="warn">vampire_the_masquerade</span> ← default (заменила catppuccin_mocha)</div>
-        <div class="highlight-text">
-          <h3>🎨 Новый логотип, стили и тема по умолчанию</h3>
-          <p>В версии 1.2.0-beta мы провели редизайн. По умолчанию теперь используется <code>materialmini</code> CSS-стиль, обновленный логотип, а тема <code>vampire_the_masquerade</code> заменила старую <code>catppuccin_mocha</code>.</p>
-          <ul class="highlight-list" style="list-style:none; padding:0; margin-top:16px;">
-            <li style="margin-bottom:8px; color:var(--accent);">>> Обновлен логотип программы</li>
-            <li style="margin-bottom:8px; color:var(--accent);">>> Стиль по умолчанию: Material Mini</li>
-            <li style="margin-bottom:8px; color:var(--accent);">>> Тема по умолчанию: Vampire: The Masquerade</li>
-            <li style="margin-bottom:8px; color:var(--accent);">>> Смена стилей и тем без перезапуска</li>
-          </ul>
+        <div class="screenshot-placeholder">
+          <img src="screenshot.jpg" alt="Anton Vampire main window screenshot" loading="lazy" />
         </div>
       </div>
 
-      <div class="highlight">
-        <div class="highlight-text">
-          <h3>📖 Полная документация powercfg</h3>
-          <p>Каждый шаг кастомных планов VampireOS разобран: логика скрипта, GUID'ы подсистем, GUID'ы параметров, AC/DC-логика и итоговый эффект.</p>
-          <ul class="highlight-list" style="list-style:none; padding:0; margin-top:16px;">
-            <li style="margin-bottom:8px; color:var(--accent);">>> Архитектура скрипта и идемпотентность</li>
-            <li style="margin-bottom:8px; color:var(--accent);">>> Таблицы GUID'ов с псевдонимами</li>
-            <li style="margin-bottom:8px; color:var(--accent);">>> Детальный разбор каждого из 8 планов</li>
-            <li style="margin-bottom:8px; color:var(--accent);">>> Риски, аппаратная зависимость, рекомендации</li>
-          </ul>
-        </div>
-        <div class="highlight-visual"><span class="hl">powercfg</span> /setacvalueindex
-<span class="muted">──── схема ────</span>
-
-<span class="ok">SCHEME_GUID</span>  90a358c8-…
-<span class="ok">SUBGROUP</span>     54533251-…  <span class="muted">SUB_PROCESSOR</span>
-<span class="ok">SETTING</span>      893dee8e-…  <span class="muted">PROCTHROTTLEMIN</span>
-<span class="hl">VALUE</span>        100          <span class="muted">→ 100% min</span>
-
-<span class="muted">─── подсистемы ───</span>
-<span class="hl">54533251</span> Processor
-<span class="hl">7516b95f</span> Video
-<span class="hl">0012ee47</span> Disk
-<span class="hl">2a737441</span> USB</div>
-      </div>
-
-      <div class="highlight reverse">
-        <div class="highlight-visual"><span class="ok">🎛</span> <span class="hl">Shooter Low-Latency</span>
-<span class="muted">──── GUID c3d4e5f6 ────</span>
-
-<span class="ok">✓</span> PROCTHROTTLEMIN = 100
-<span class="ok">✓</span> PROCTHROTTLEMAX = 100
-<span class="ok">✓</span> CPMINCORES      = 100
-<span class="ok">✓</span> PERFBOOSTMODE   = 2
-<span class="ok">✓</span> PERFBOOSTPOL    = 1
-<span class="ok">✓</span> VIDEOIDLE AC/DC = 900/600
-
-<span class="muted">─── effect ───</span>
-<span class="warn">Frametime</span>  ровный
-<span class="warn">Input lag</span>   минимальный
-<span class="warn">Heat</span>        выше</div>
-        <div class="highlight-text">
-          <h3>🧩 Кнопка «📖 Как это работает»</h3>
-          <p>В master-detail планов VampireOS появилась кнопка, открывающая модальное окно с пошаговым разбором выбранной схемы.</p>
-          <ul class="highlight-list" style="list-style:none; padding:0; margin-top:16px;">
-            <li style="margin-bottom:8px; color:var(--accent);">>> Разбор каждого параметра плана</li>
-            <li style="margin-bottom:8px; color:var(--accent);">>> Таблица GUID'ов подсистем и настроек</li>
-            <li style="margin-bottom:8px; color:var(--accent);">>> Пояснение AC/DC-логики</li>
-            <li style="margin-bottom:8px; color:var(--accent);">>> Пометки «безопасно» / «агрессивно»</li>
-          </ul>
+      <div class="callout info mt-md">
+        <div class="callout-icon">🎨</div>
+        <div class="callout-body">
+          <div class="callout-title">Theme System</div>
+          <p>
+            100+ тем в 12 группах: Material 3, светлые, тёмные ttkbootstrap, игровые
+            (Vampire: The Masquerade, CS 1.6, CS 2, Diablo, Cyberpunk 2077 ×5),
+            Catppuccin ×4, Dark Reader ×22, Curated 2.0 ×17, зимние (winter_sorceress,
+            ice_witch, neon_dreams, gothic_castle, astral_moon, silent_hollow).
+          </p>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="section">
-  <div class="container">
-    <div class="section-head">
-      <span class="section-eyebrow">Что внутри</span>
-      <h2>13 вкладок для полного контроля</h2>
-      <p>От аудита безопасности и VampireOS до курсоров и обоев.</p>
-    </div>
-
-    <div class="features">
-      <div class="feature"><div class="feature-icon">🏠</div><div class="feature-title">Главная</div><p class="feature-desc">Polling CPU/GPU/RAM/диск, быстрый переход.</p></div>
-      <div class="feature"><div class="feature-icon">🛡️</div><div class="feature-title">Безопасность</div><p class="feature-desc">3 аудита, Firewall, NetMon, HTML-отчёты.</p></div>
-      <div class="feature"><div class="feature-icon">🚀</div><div class="feature-title">Автозагрузка</div><p class="feature-desc">Папки, реестр, задачи, службы.</p></div>
-      <div class="feature"><div class="feature-icon">⚡</div><div class="feature-title">Оптимизация</div><p class="feature-desc">7 источников + вендоры.</p></div>
-      <div class="feature"><div class="feature-icon">🧹</div><div class="feature-title">Очистка</div><p class="feature-desc">12 секций: шейдеры, логи, кэши, Temp.</p></div>
-      <div class="feature"><div class="feature-icon">⚜️</div><div class="feature-title">Исправления</div><p class="feature-desc">DISM, SFC, CHKDSK, сеть, hero-откат.</p></div>
-      <div class="feature"><div class="feature-icon">🎮</div><div class="feature-title">Игровой режим 2.0</div><p class="feature-desc">14 планов, Power Killer (6), 200+ служб.</p></div>
-      <div class="feature" style="border-color: var(--danger, #ff003c);"><div class="feature-icon">🧛</div><div class="feature-title">Вампир (VampireOS)</div><p class="feature-desc">13 категорий, +11 новых твиков в 1.2.1, откат.</p></div>
-      <div class="feature"><div class="feature-icon">🔋</div><div class="feature-title">Электропитание</div><p class="feature-desc">Power Killer + таблица + разбор powercfg.</p></div>
-      <div class="feature" style="border-color: var(--accent-3);"><div class="feature-icon">⚙️</div><div class="feature-title">Менеджер служб</div><p class="feature-desc">Таблица, поиск, бэкап .reg.</p></div>
-      <div class="feature"><div class="feature-icon">🎨</div><div class="feature-title">Кастомизация</div><p class="feature-desc">Курсоры с превью + 4 источника.</p></div>
-      <div class="feature"><div class="feature-icon">📦</div><div class="feature-title">Приложения</div><p class="feature-desc">Appx, Defender/Edge/OneDrive/WebView2.</p></div>
-      <div class="feature"><div class="feature-icon">⚙️</div><div class="feature-title">Настройки</div><p class="feature-desc">6 под-вкладок.</p></div>
-      <div class="feature" style="border-color: var(--accent-3);"><div class="feature-icon">🩸</div><div class="feature-title">Portable Mode</div><p class="feature-desc">Всё в <code>extreme_data/</code>.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="section" style="padding-top: 0;">
-  <div class="container">
-    <div class="section-head" style="margin-bottom: 40px;">
-      <span class="section-eyebrow">Технологии</span>
-      <h2>Современный стек</h2>
-    </div>
-    <div class="stack">
-      <span class="chip"><span class="dot"></span>Electron 44</span>
-      <span class="chip"><span class="dot"></span>Node.js</span>
-      <span class="chip"><span class="dot"></span>Vanilla JS</span>
-      <span class="chip"><span class="dot"></span>HTML/CSS</span>
-      <span class="chip"><span class="dot"></span>PowerShell</span>
-      <span class="chip"><span class="dot"></span>NSIS</span>
-      <span class="chip"><span class="dot"></span>7-Zip</span>
-      <span class="chip"><span class="dot"></span>NSudoLG</span>
-      <span class="chip"><span class="dot"></span>MinSudo</span>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="section-head">
-      <span class="section-eyebrow">Ключевые фишки</span>
-      <h2>Что делает Anton Vampire особенным</h2>
-    </div>
-
-    <div class="highlights">
-      <div class="highlight">
-        <div class="highlight-text">
-          <h3>🛡️ Аудит безопасности и приватности</h3>
-          <p>Три независимых аудита: <strong>Защита</strong> (21), <strong>Приватность</strong> (14), <strong>Удобство</strong> (13). Score от 1 до 6.</p>
-          <ul class="highlight-list" style="list-style:none; padding:0; margin-top:16px;">
-            <li style="margin-bottom:8px; color:var(--accent);">>> Парсинг вывода <code>ITEM|severity|id|name|result|expected</code></li>
-            <li style="margin-bottom:8px; color:var(--accent);">>> Firewall: правила «AV Allow / AV Block»</li>
-            <li style="margin-bottom:8px; color:var(--accent);">>> NetMon: TCP + PTR + ip-api</li>
-            <li style="margin-bottom:8px; color:var(--accent);">>> HTML-отчёты через Save Dialog</li>
-          </ul>
-        </div>
-        <div class="highlight-visual"><span class="hl">ITEM</span>|<span class="warn">Medium</span>|S04|UAC|Отключён|Включён
-<span class="hl">ITEM</span>|<span class="ok">Passed</span>|P01|Телеметрия|0|0
-<span class="hl">ITEM</span>|<span class="err">High</span>|C02|Firewall|Отключён|Включён
-<span class="hl">ITEM</span>|<span class="ok">Passed</span>|A03|Локация|Запрещена|Запрещена
-<span class="muted">… 18 больше</span>
-
-<span class="hl">END</span>|score=3.42|percent=57|grade=Sufficient
-    |passed=12|low=4|medium=4|high=1|total=21</div>
+  <!-- ============== DOWNLOAD ============== -->
+  <section class="section" id="download">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">📥 Get It</span>
+        <h2 class="section-title">Скачать v1.3.0</h2>
+        <p class="section-subtitle">
+          Два варианта установки: NSIS Setup для обычных пользователей и Portable
+          RAR для переноса на флешке. Оба сборника содержат все 1200+ твиков.
+        </p>
       </div>
 
-      <div class="highlight reverse">
-        <div class="highlight-visual"><span class="info">📥</span> Downloading cursor <span class="hl">Vampire-Red</span>…
-<span class="ok">✓</span> <span class="muted">vampire-red.7z → cursors_cache/</span>
+      <div class="download-grid">
+        <div class="download-card featured">
+          <div class="download-icon">📦</div>
+          <h4>NSIS Setup</h4>
+          <div class="download-meta">Anton.Vampire.Setup.1.3.0.exe · ~85 MB</div>
+          <p class="text-muted mb-md" style="font-size: 0.875rem;">
+            Установщик с NSIS, создаёт ярлыки, регистрирует в «Программах и компонентах».
+            Требует админ-прав.
+          </p>
+          <a href="https://github.com/ZikaSVG/Anton-Vampire/releases/tag/v1.3.0" target="_blank" rel="noopener" class="btn btn-filled">
+            ⬇ Скачать Setup
+          </a>
+        </div>
 
-<span class="info">📦</span> Extracting with Utils/7za.exe…
-<span class="ok">✓</span> → C:\Windows\Cursors\Vampire-Red\
+        <div class="download-card">
+          <div class="download-icon">🗜</div>
+          <h4>Portable RAR</h4>
+          <div class="download-meta">Anton.Vampire.Portable.1.3.0.rar · ~78 MB</div>
+          <p class="text-muted mb-md" style="font-size: 0.875rem;">
+            Полностью портативная версия. Все данные в <code>user_data/</code>
+            рядом с <code>.exe</code>. Без установки.
+          </p>
+          <a href="https://github.com/ZikaSVG/Anton-Vampire/releases/tag/v1.3.0" target="_blank" rel="noopener" class="btn btn-outlined">
+            ⬇ Скачать Portable
+          </a>
+        </div>
 
-<span class="info">🎯</span> Mapping 16 roles…
-  Arrow       ← normal.cur
-  Wait        ← busy.ani
-  IBeam       ← text.cur
-  Hand        ← link.cur
-  <span class="muted">… 12 more</span>
+        <div class="download-card">
+          <div class="download-icon">🐱</div>
+          <h4>GitHub Releases</h4>
+          <div class="download-meta">github.com/ZikaSVG/Anton-Vampire</div>
+          <p class="text-muted mb-md" style="font-size: 0.875rem;">
+            Исходный код, SHA-256 контрольные суммы, предыдущие релизы и
+            nightly-сборки из ветки <code>main</code>.
+          </p>
+          <a href="https://github.com/ZikaSVG/Anton-Vampire" target="_blank" rel="noopener" class="btn btn-tonal">
+            🐙 Открыть GitHub
+          </a>
+        </div>
+      </div>
 
-<span class="ok">✓</span> Registry updated (HKCU)
-<span class="ok">✓</span> SystemParametersInfo(SPI_SETCURSORS)</div>
-        <div class="highlight-text">
-          <h3>🖱️ Курсоры с превью и умной ролью</h3>
-          <p>Скачивание с GitHub, распаковка 7-Zip, установка в <code>C:\Windows\Cursors\</code>.</p>
-          <ul class="highlight-list" style="list-style:none; padding:0; margin-top:16px;">
-            <li style="margin-bottom:8px; color:var(--accent);">>> Превью через <code>nativeImage.createFromPath</code></li>
-            <li style="margin-bottom:8px; color:var(--accent);">>> 16 ролей с хинтами</li>
-            <li style="margin-bottom:8px; color:var(--accent);">>> Статусы «Скачан / Установлен / Активен»</li>
-            <li style="margin-bottom:8px; color:var(--accent);">>> Сброс на дефолт Windows</li>
-          </ul>
+      <div class="code-block mt-lg">
+        <div class="code-head">
+          <span class="lang">cmd</span>
+          <button class="copy-btn" data-copy-target="dl-cmd">📋 Copy</button>
+        </div>
+        <pre id="dl-cmd"><span class="c">:: Установка через командную строку (требует admin)</span>
+curl -L -o Anton.Vampire.Setup.1.3.0.exe https://github.com/ZikaSVG/Anton-Vampire/releases/download/v1.3.0/Anton.Vampire.Setup.1.3.0.exe
+Anton.Vampire.Setup.1.3.0.exe /S
+
+<span class="c">:: Или portable — распаковать и запустить</span>
+curl -L -o av.rar https://github.com/ZikaSVG/Anton-Vampire/releases/download/v1.3.0/Anton.Vampire.Portable.1.3.0.rar
+7z x av.rar -o"%USERPROFILE%\AntonVampire"
+cd /d "%USERPROFILE%\AntonVampire"
+Anton.Vampire.exe --admin</pre>
+      </div>
+
+      <div class="callout warn mt-md">
+        <div class="callout-icon">⚠️</div>
+        <div class="callout-body">
+          <div class="callout-title">System Requirements</div>
+          <p>
+            Windows 10 (1809+) или Windows 11 (любая сборка, включая 25H2/26H2 инсайдерские).
+            Права администратора. ~200 МБ свободного места. Рекомендуется создать
+            точку восстановления перед применением твиков.
+          </p>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="section" id="download">
-  <div class="container">
-    <div class="download-card">
-      <h2 class="gradient-text" style="font-size: 2.2rem; margin-bottom: 16px;">Скачать Anton Vampire</h2>
-      <p style="margin-bottom: 32px;">v1.2.1 · Windows 10/11 · Требуются права администратора</p>
-
-      <div class="cmd-block">
-        <div class="cmd-head">
-          <span>📟 Установка одной командой (cmd)</span>
-          <button class="copy-btn" id="copyCmd">Копировать</button>
-        </div>
-        <div class="cmd-body" id="cmdText">curl -g -k -L -# -o "%temp%\AntonVampire.Setup.exe" "https://github.com/ZikaSVG/Anton-Vampire/releases/download/v1.2.1/Anton.Vampire.Setup.1.2.1.exe" && start "" "%temp%\AntonVampire.Setup.exe"</div>
+  <!-- ============== COMMUNITY ============== -->
+  <section class="section" id="community">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">💬 Connect</span>
+        <h2 class="section-title">Сообщество</h2>
+        <p class="section-subtitle">
+          Присоединяйся к сообществу Anton Vampire: баг-репорты, фичи-реквесты,
+          обсуждения твиков и помощь новичкам.
+        </p>
       </div>
 
-      <div class="download-actions">
-        <a href="https://github.com/ZikaSVG/Anton-Vampire/releases/download/v1.2.1/Anton.Vampire.Setup.1.2.1.exe" class="btn btn-filled btn-lg" download>📥 Setup (.exe)</a>
-        <a href="https://github.com/ZikaSVG/Anton-Vampire/releases/download/v1.2.1/Anton.Vampire.Portable.rar" class="btn btn-outlined btn-lg" download>📦 Portable (.rar)</a>
-        <a href="https://github.com/ZikaSVG/Anton-Vampire" target="_blank" rel="noopener" class="btn btn-tonal btn-lg">🐙 GitHub</a>
+      <div class="community-grid">
+        <a href="https://github.com/ZikaSVG/Anton-Vampire" target="_blank" rel="noopener" class="community-card">
+          <span class="social-icon">🐱</span>
+          <div>
+            <h4>GitHub</h4>
+            <span>github.com/ZikaSVG/Anton-Vampire</span>
+          </div>
+        </a>
+        <a href="https://t.me/all_tweaker" target="_blank" rel="noopener" class="community-card">
+          <span class="social-icon">✈️</span>
+          <div>
+            <h4>Telegram</h4>
+            <span>@all_tweaker</span>
+          </div>
+        </a>
+        <a href="https://www.tinkoff.ru/cf/2VBH9zSztcW" target="_blank" rel="noopener" class="community-card">
+          <span class="social-icon">💳</span>
+          <div>
+            <h4>Поддержать</h4>
+            <span>Tinkoff · поддержка автора</span>
+          </div>
+        </a>
       </div>
+    </div>
+  </section>
 
-      <div class="download-reqs">
-        <span><span style="color:var(--success)">●</span> Windows 10/11</span>
-        <span><span style="color:var(--success)">●</span> Admin rights</span>
-        <span><span style="color:var(--success)">●</span> ~150 MB</span>
-        <span><span style="color:var(--success)">●</span> Open Source</span>
-        <span><span style="color:var(--success)">●</span> CC BY-NC-SA 4.0</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="section-head" style="margin-bottom: 40px;">
-      <span class="section-eyebrow">Ссылки</span>
-      <h2>Сообщество и поддержка</h2>
-    </div>
-    <div class="links-grid">
-      <a class="link-card" href="https://github.com/ZikaSVG/Anton-Vampire" target="_blank" rel="noopener">
-        <div class="link-icon">🐙</div>
-        <div class="link-body"><div class="link-title">GitHub</div><div class="link-desc">ZikaSVG/Anton-Vampire</div></div>
-      </a>
-      <a class="link-card" href="https://t.me/all_tweaker" target="_blank" rel="noopener">
-        <div class="link-icon">✈️</div>
-        <div class="link-body"><div class="link-title">Telegram</div><div class="link-desc">@all_tweaker</div></div>
-      </a>
-      <a class="link-card" href="https://www.tinkoff.ru/cf/2VBH9zSztcW" target="_blank" rel="noopener">
-        <div class="link-icon">☕</div>
-        <div class="link-body"><div class="link-title">Поддержать</div><div class="link-desc">Tinkoff · донат</div></div>
-      </a>
-    </div>
-  </div>
-</section>
+</main>
 
 <footer class="footer">
-  <div class="container">
-    <div class="footer-inner">
+  <div class="footer-inner">
+    <div class="footer-col">
       <div class="footer-brand">
         <span class="bat">🩸</span>
         <span>ANTON VAMPIRE</span>
       </div>
-      <div class="footer-meta">
-        <div>© 2026 ZikaSVG · v1.2.1</div>
-        <div>Electron 44 · Vampire: The Masquerade · Material Mini</div>
-        <div>Licensed under <a href="docs.html#license">CC BY-NC-SA 4.0</a></div>
+      <p class="footer-desc">
+        Готический Windows-оптимизатор на Electron 44. 1200+ твиков, 100+ тем,
+        VampireOS, ViVeTool 25H2/26H2, GlazeWM+YASB редактор. Open Source под GPL-3.0.
+      </p>
+      <div class="chips">
+        <span class="chip">v1.3.0</span>
+        <span class="chip chip-accent">GPL-3.0</span>
+        <span class="chip">Electron 44</span>
       </div>
     </div>
+
+    <div class="footer-col">
+      <h4>Навигация</h4>
+      <ul>
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="transition.html">Переход</a></li>
+        <li><a href="docs.html">Документация</a></li>
+        <li><a href="changelog.html">Changelog</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Ресурсы</h4>
+      <ul>
+        <li><a href="https://github.com/ZikaSVG/Anton-Vampire" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://github.com/ZikaSVG/Anton-Vampire/releases" target="_blank" rel="noopener">Releases</a></li>
+        <li><a href="https://github.com/ZikaSVG/Anton-Vampire/issues" target="_blank" rel="noopener">Issues</a></li>
+        <li><a href="https://t.me/all_tweaker" target="_blank" rel="noopener">Telegram</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Поддержать</h4>
+      <ul>
+        <li><a href="https://www.tinkoff.ru/cf/2VBH9zSztcW" target="_blank" rel="noopener">Tinkoff</a></li>
+        <li><a href="https://github.com/ZikaSVG/Anton-Vampire" target="_blank" rel="noopener">Star on GitHub ⭐</a></li>
+        <li><a href="https://github.com/ZikaSVG/Anton-Vampire/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md</a></li>
+        <li><a href="https://github.com/ZikaSVG/Anton-Vampire/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE (GPL-3.0)</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 ZikaSVG · v1.3.0 · <span class="footer-license">⚖️ GPL-3.0</span></span>
+    <span>Material You · Gothic Vampire Edition · Built with 🩸</span>
   </div>
 </footer>
 
 <script>
-const copyBtn = document.getElementById('copyCmd');
-const cmdText = document.getElementById('cmdText');
-copyBtn?.addEventListener('click', async () => {
-  try {
-    await navigator.clipboard.writeText(cmdText.textContent.trim());
-    const old = copyBtn.textContent;
-    copyBtn.textContent = '✓ Скопировано';
-    copyBtn.style.color = 'var(--ctp-green)';
-    setTimeout(() => { copyBtn.textContent = old; copyBtn.style.color = ''; }, 2000);
-  } catch { /* ignore */ }
-});
+  // Mobile nav toggle
+  (function() {
+    var toggle = document.getElementById('navToggle');
+    var links = document.getElementById('navLinks');
+    if (toggle && links) {
+      toggle.addEventListener('click', function() {
+        links.classList.toggle('is-open');
+      });
+      links.querySelectorAll('a').forEach(function(a) {
+        a.addEventListener('click', function() {
+          links.classList.remove('is-open');
+        });
+      });
+    }
 
-(function initLightbox() {
-  const lb = document.getElementById('lightbox');
-  const lbImg = document.getElementById('lightboxImg');
-  const lbTitle = document.getElementById('lightboxTitle');
-  const lbClose = document.getElementById('lightboxClose');
-  const fig = document.getElementById('featuredScreenshot');
-  if (!lb || !fig) return;
+    // Nav scrolled state
+    var nav = document.getElementById('nav');
+    function onScroll() {
+      if (window.scrollY > 8) nav.classList.add('is-scrolled');
+      else nav.classList.remove('is-scrolled');
+    }
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
 
-  function open(src, title) {
-    lbImg.src = src;
-    lbImg.alt = title || '';
-    lbTitle.textContent = title || '';
-    lb.classList.add('open');
-    lb.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  }
-  function close() {
-    lb.classList.remove('open');
-    lb.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-    setTimeout(() => { lbImg.src = ''; }, 200);
-  }
-  fig.addEventListener('click', () => {
-    open(fig.dataset.src || fig.querySelector('img')?.src, fig.dataset.title || '');
-  });
-  lbClose.addEventListener('click', close);
-  lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
-  lbImg.addEventListener('click', (e) => e.stopPropagation());
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && lb.classList.contains('open')) close();
-  });
-})();
+    // Copy button
+    document.querySelectorAll('.copy-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var targetId = btn.getAttribute('data-copy-target');
+        var target = document.getElementById(targetId);
+        if (!target) return;
+        var text = target.innerText || target.textContent;
+        navigator.clipboard.writeText(text).then(function() {
+          btn.textContent = '✓ Copied';
+          btn.classList.add('copied');
+          setTimeout(function() {
+            btn.textContent = '📋 Copy';
+            btn.classList.remove('copied');
+          }, 1800);
+        });
+      });
+    });
+  })();
 </script>
+
 </body>
 </html>

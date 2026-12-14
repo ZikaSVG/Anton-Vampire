@@ -1,6 +1,6 @@
 # Changelog — Anton Vampire
 
-> Полная история развития проекта на основе 53 бэкапов репозитория.
+> Полная история развития проекта на основе 53 бэкапов репозитория + апдейт v1.3.0.
 > Версии 4.0.0-beta — внутренняя нумерация периода миграции «Extreme Tweaker → Anton Vampire».
 > Публичные релизы начинаются с **v1.0.1-beta** (бэкап №45).
 
@@ -11,7 +11,8 @@
 
 ## Содержание
 
-- [v1.2.2 (latest, бэкап 59)](#v122--latest-бэкап-59)
+- [v1.3.0 (latest, GPL3 + security + переименование + перевод)](#v130--latest-gpl3--security--переименование--перевод)
+- [v1.2.2 (бэкап 59)](#v122--бэкап-59)
 - [v1.2.1 (бэкап 58 — промежуточный, в репозиторий вошёл как 1.2.2)](#v121--бэкап-58)
 - [v1.2.0-beta (бэкап 56)](#v120-beta--бэкап-56)
 - [v1.0.9-beta (бэкап 54)](#v109-beta--бэкап-54)
@@ -24,7 +25,333 @@
 
 ---
 
-## v1.2.2  ·  latest, бэкап 59
+## v1.3.0  ·  latest, GPL3 + security + переименование + перевод
+
+**Версия в `package.json`:** `1.3.0`  ·  **Автор:** `ZikaSVG`  ·  **Лицензия:** `GPL-3.0` (раньше CC BY-NC-SA 4.0)
+
+> Крупнейший апдейт после 1.0.7. Смена лицензии на GPL3, 10 закрытых security-дыр,
+> переименование 293 «плохих» имён файлов на понятный русский с расшифровкой
+> аббревиатур, новый Python-скрипт для перевода имён файлов на любой язык,
+> переезд всех build-скриптов в `tweaks/jsons/`, новый `build_tabs.py` (раньше
+> был весь закомментирован), 11 новых npm-скриптов.
+
+### 📜 Лицензия GPL-3.0
+
+- `LICENSE` — полный официальный текст GPL-3.0 (681 строка), загружен с gnu.org.
+- В `package.json` добавлены поля `"license": "GPL-3.0"` и `"license": "LICENSE"` в `nsis`.
+- Смена лицензии позволяет: коммерческое использование, обязательное
+  предоставление исходников, обязательное сохранение авторства.
+- Запрещено: закрытие кода, sublicense с дополнительными ограничениями.
+
+### 🔒 Безопасность — закрыто 10 дыр
+
+В `main.js` добавлены функции-валидаторы в `registerIpc()`:
+
+```js
+function safePath(relOrAbs, baseDir) {
+  if (!relOrAbs || typeof relOrAbs !== 'string') return null;
+  const abs = path.resolve(baseDir, relOrAbs);
+  const rel = path.relative(baseDir, abs);
+  if (rel.startsWith('..') || path.isAbsolute(rel)) return null;
+  return abs;
+}
+function safeBasename(name) { /* no /, \\, .., control chars */ }
+function safeHttpUrl(url) {
+  // только http/https, запрет localhost, 127.0.0.1, 169.254.*, 10.*, 192.168.*, 172.16-31.*
+}
+function safeBackupName(name) { /* no path traversal, control chars */ }
+function safeIpv4(ip) { /* проверка 4 октетов 0-255 */ }
+function safeEnum(value, allowed) { /* whitelist enum */ }
+```
+
+| # | Дыра | Где | Фикс |
+|---|---|---|---|
+| 1 | Path traversal | `tabs:readJson`, `tabs:scanDir` | `safeTweakPath()` — путь должен быть внутри `tweaks/` |
+| 2 | SSRF | `wallpapers:addFromUrl` | `safeHttpUrl()` — запрет private/link-local IP |
+| 3 | Произвольное удаление файлов | `shell:deleteFile` | Только внутри `user_data/` |
+| 4 | Произвольное открытие путей | `shell:openPath` | Только `tweaks/`, `user_data/`, user home, `~/.glzr/`, `~/.config/` |
+| 5 | Path traversal в restore | `glazewm:restore`, `yasb:restore` | `safeBackupName()` — запрет `/`, `\\`, `..` |
+| 6 | Command injection | `buildTabs:run` (`options.only`) | Только `[a-z0-9_-]+` |
+| 7 | Command injection | `buildTools:run` (`scriptName`) | Только `[a-z0-9_-]+\.py` |
+| 8 | Невалидированный IP | `netmon:resolveHost` | `safeIpv4()` — 4 октета 0-255 |
+| 9 | Невалидированный enum | `security:audit` | `safeEnum()` — только `security/privacy/comfort` |
+| 10 | Logger переполнение | `logger:info/warn/error` | Обрезка до 4000 символов |
+
+### ✏️ Переименование файлов твиков (293 уникальных имени)
+
+Все «плохие» имена файлов в `tweaks/` переименованы на понятный русский с
+расшифровкой аббревиатур. Карта переименования в `python_utils/rename_map.py`
+(340 записей, включая пути с подпапками).
+
+#### Примеры до/после
+
+| Было | Стало |
+|---|---|
+| `Disable Multi Plane Overlay.bat` | `Отключить Multi Plane Overlay (мультиплоскостной оверлей).bat` |
+| `1.reg` | `Базовые твики реестра.reg` |
+| `2.reg` | `Дополнительные твики реестра.reg` |
+| `+fps.reg` | `Повышение FPS.reg` |
+| `-inputlag tweak.reg` | `Снижение задержки ввода.reg` |
+| `HPET _ boot tweaks (useplatformclock, disabledynamictick, legacy).bat` | `Твики HPET в загрузчике (useplatformclock, disabledynamictick, legacy).bat` |
+| `Z1ppy 10 ms -INPUTLAG.bat` | `Снижение задержки ввода до 10 мс.bat` |
+| `ИНТУРНУТ.bat` | `Внутренние твики.bat` |
+| `KBDQS 10.reg` | `Размер очереди клавиатуры — 10.reg` |
+| `MDQS 16.reg` | `Размер очереди мыши — 16.reg` |
+| `BCD Tweaks.cmd` | `Твики BCD (конфигурация загрузки).cmd` |
+| `Win32PrioritySeparation = 36.bat` | `Разделение приоритетов Win32 — 36.bat` |
+| `SvcHostSplitThresholdInKB = 4294967295.bat` | `Порог разделения svchost — 4 ГБ (SvcHostSplitThresholdInKB=4294967295).bat` |
+| `Crash Control (AutoReboot=0, CrashDump=0).bat` | `Управление аварийным завершением (без авторестарта и дампов).bat` |
+| `NTFS tweaks (disablelastaccess, disable8dot3, TRIM, etc.).bat` | `Твики NTFS (отключение lastaccess, 8.3, TRIM и др.).bat` |
+
+#### Что было переименовано
+
+- **103 файла в QQNWR** — все с понятными именами и расшифровками
+- **14 файлов в RapidOS** — Crash Control, NTFS, Power tweaks, и т.д.
+- **56 файлов в ReviOS** — Win32PrioritySeparation, MMCSS, и т.д.
+- **34 файла в XOS** — аналогично
+- **30 файлов в RapidOS Power** — то же
+- **И ещё 90+ в других сборках** — всего 293 уникальных имени, 382 вхождения
+
+#### Инструменты
+
+- `python_utils/rename_map.py` — карта переименования (340 записей)
+- `python_utils/rename_tweak_files.py` — применяет переименование:
+  1. Переименовывает файлы на диске
+  2. Обновляет все 35 JSON-каталогов в `tweaks/jsons/`
+  3. Обновляет `descriptions.txt` (87 ключей)
+  4. Делает backup в `tweaks/_backups_rename_<timestamp>/`
+  5. Идемпотентен
+- Запуск: `python python_utils/rename_tweak_files.py` или `npm run rename:files`
+- Dry-run: `npm run rename:dry`
+
+### 🌐 Перевод имён файлов на другой язык (новое!)
+
+`python_utils/translate_tweak_filenames.py` — рекурсивно переводит имена файлов
+и папок в `tweaks/` на любой язык.
+
+#### Возможности
+- Два движка: `builtin` (встроенный словарь RU↔EN, офлайн) и `api` (внешний API).
+- Переводит ТОЛЬКО имена файлов и папок (содержимое не трогает).
+- В `descriptions.txt` переводит только ключи (имена файлов).
+- Идемпотентен.
+- Backup перед изменениями в `tweaks/_backups_translate_<lang>_<timestamp>/`.
+
+#### Пример
+```bash
+# Русский → Английский
+python python_utils/translate_tweak_filenames.py --to en
+
+# Dry-run
+python python_utils/translate_tweak_filenames.py --to en --dry
+
+# Через API (нужен ключ)
+python python_utils/translate_tweak_filenames.py --to es --engine api --api-key XXX
+```
+
+#### Пример перевода
+```
+Было: tweaks/Драйверы/Оптимизация Nvidia/Nvidia телеметрия отключение.bat
+Стало: tweaks/Drivers/Nvidia Optimization/Nvidia telemetry disable.bat
+```
+
+Встроенный словарь содержит 200+ терминов: категории (Драйверы→Drivers),
+глаголы (Отключить→Disable, Включить→Enable), существительные (телеметрия→telemetry,
+службу→service), технические расшифровки (MMCSS→Multimedia Class Scheduler,
+MPO→Multi-Plane Overlay, и т.д.).
+
+### 🛠 Сборка словарей твиков — переезд в tweaks/jsons/
+
+Все `build_*.py` скрипты теперь пишут JSON-каталоги в `tweaks/jsons/` (раньше
+некоторые писали в корень `tweaks/`).
+
+#### Что изменилось
+
+| Скрипт | Было | Стало |
+|---|---|---|
+| `build_tabs.py` | **полностью закомментирован** (689 строк `# `) | **полностью переписан** (310 рабочих строк), пишет в `tweaks/jsons/` |
+| `build_removal_json.py` | `tweaks/removal_tabs.json` (корень) | `tweaks/jsons/removal_tabs.json` |
+| `build_hardening_json.py` | `tweaks/*.json` (корень) | `tweaks/jsons/*.json` |
+| `build_full_tabs.py` | `tweaks/*.json` (корень) | `tweaks/jsons/*.json` |
+| `build_apps_json.py` | `tweaks/jsons/apps_optimization_tabs.json` | без изменений |
+| `build_drivers_json.py` | `tweaks/jsons/drivers_tabs.json` | без изменений |
+| `generate_vivetool_tweaks.py` | `tweaks/jsons/vivetool_*.json` | без изменений |
+
+Все скрипты теперь используют единый паттерн:
+```python
+ROOT = Path(__file__).resolve().parent.parent
+TWEAKS_DIR = ROOT / "tweaks"
+JSONS_DIR = ROOT / "tweaks" / "jsons"
+JSONS_DIR.mkdir(parents=True, exist_ok=True)
+```
+
+### 📦 Новые npm-скрипты
+
+В `package.json` добавлены 7 новых скриптов:
+
+```json
+"build:tabs": "python python_utils/build_all_tabs.py",
+"rename:files": "python python_utils/rename_tweak_files.py",
+"rename:dry": "python python_utils/rename_tweak_files.py --dry",
+"translate:en": "python python_utils/translate_tweak_filenames.py --to en",
+"translate:ru": "python python_utils/translate_tweak_filenames.py --to ru",
+"translate:dry": "python python_utils/translate_tweak_filenames.py --to en --dry",
+"audit": "python python_utils/audit_tweaks.py"
+```
+
+### 🐍 Python-утилиты (11 скриптов)
+
+| Скрипт | Назначение | Новое? |
+|---|---|---|
+| `audit_tweaks.py` | Проверка целостности метаданных | нет |
+| `build_all_tabs.py` | Оркестратор всех генераторов | нет |
+| `build_apps_json.py` | `apps_optimization_tabs.json` | нет |
+| `build_drivers_json.py` | `drivers_tabs.json` | нет |
+| `build_full_tabs.py` | Расширенный `tabs.json` | обновлён |
+| `build_hardening_json.py` | HardeningKitty JSONs | обновлён |
+| `build_removal_json.py` | `removal_tabs.json` | обновлён |
+| `build_tabs.py` | Главный генератор OS-сборок | **переписан** |
+| `generate_powerkiller_scripts.py` | Генератор PowerKiller .bat | нет |
+| `generate_vivetool_tweaks.py` | Генератор ViVeTool .bat + JSONs | нет |
+| `rename_map.py` | Карта переименования (340 записей) | **НОВОЕ** |
+| `rename_tweak_files.py` | Переименование + обновление JSONs | **НОВОЕ** |
+| `translate_tweak_filenames.py` | Перевод имён RU↔EN↔любой | **НОВОЕ** |
+
+### 🛠 Код
+
+#### main.js
+- Добавлены security-хелперы (см. выше).
+- Обновлены 8 IPC-обработчиков с валидацией.
+- Поиск `build_tabs.py` теперь проверяет `python_utils/` (основной путь) и корень (fallback).
+- Размер: 84 959 → ~85 500 байт (+540).
+
+#### preload.js
+- Без изменений (10 173 байта).
+
+#### package.json
+- Версия: `1.2.2` → `1.3.0`.
+- Имя пакета: `extreme-tweaker` → `anton-vampire`.
+- `appId`: `com.extreme.tweaker` → `com.anton.vampire`.
+- Добавлены поля: `license`, `repository`, `bugs`.
+- Добавлены 7 новых npm-скриптов.
+- В `nsis` добавлен `"license": "LICENSE"` — теперь установщик показывает GPL3.
+- В `extraResources` добавлен `python_utils/` — теперь утилиты доступны в portable-режиме.
+- В `files` добавлены исключения для `_backups_*` — backup-папки не попадают в сборку.
+
+### 🌐 Сайт
+
+Полный редизайн всех 5 страниц сайта в `web/`:
+
+| Файл | Линий | Описание |
+|---|---:|---|
+| `index.html` | 700 | Hero, terminal demo, 8 stat-карточек, 4 карточки «Что нового в 1.3.0», сетка 13 вкладок, 14 chips, 4 highlight-блока, download |
+| `docs.html` | 1250 | Sticky TOC, 25 разделов, 13 вкладок подробно, VampireOS, ViVeTool, GlazeWM+YASB, Python-утилиты, переименование, перевод |
+| `transition.html` | 678 | VS-сравнение All Tweaker → Anton Vampire v1.3.0, changelog-таблица, стек, архитектура |
+| `changelog.html` | 1447 | Sticky TOC, 11 версий, v1.3.0 — самый большой раздел |
+| `style.css` | 1934 | Material You (Gothic Vampire Edition), 30 секций, кровавая луна, gradient text, mobile responsive |
+
+Все 5 страниц используют одинаковую навигацию: Главная / Переход / Документация / Changelog / GitHub.
+Badge: `v1.3.0`. Footer: `© 2026 ZikaSVG · v1.3.0 · GPL-3.0`.
+
+### 📚 README
+
+Полностью переписан — 903 строки (раньше 694). Структура:
+- Шапка с лого + бейджи + ссылки на v1.3.0
+- 🩸 Что это · ✨ Что нового в 1.3.0 · ⚡ GPL-3.0 · 🔒 Безопасность v1.3.0
+- 🚀 Установка одной командой
+- 🧛 13 вкладок · 📦 Твики · 🐍 11 Python-утилит
+- 🛠 Сборка словарей · ✏️ Переименование · 🌐 Перевод файлов
+- 🧛 VampireOS · ⚡ ViVeTool · 🎨 GlazeWM+YASB
+- ⚙️ Механики · 📁 Структура · ⚙️ Конфиг · 💼 Portable · 🎨 Свои твики
+- 🩺 Troubleshooting · ⌨️ Горячие клавиши · 🔒 Безопасность · 📜 Лицензия
+- ❤️ Благодарности · ⚠️ Отказ · 🔗 Ссылки
+
+### 📦 Структура tweaks/jsons/ (51 JSON-каталог)
+
+```
+tweaks/jsons/
+├── apps_optimization_tabs.json
+├── apps_tabs.json
+├── atlas_os_customization_tabs.json
+├── atlas_os_privacy_tabs.json
+├── atlas_os_tabs.json
+├── drivers_tabs.json              ← обновлён (103 QQNWR + 14 RapidOS переименованы)
+├── drugoe_power_tabs.json
+├── extreme_os_privacy_tabs.json
+├── hardening_kitty_comfort_tabs.json
+├── hardening_kitty_security_tabs.json
+├── igromanoff_power_tabs.json
+├── immortal_os_comfort_tabs.json
+├── immortal_os_power_tabs.json
+├── immortal_os_privacy_tabs.json
+├── immortal_os_tabs.json
+├── immortalos_tweaks_comfort_tabs.json
+├── immortalos_tweaks_privacy_tabs.json
+├── marty_files_customization_tabs.json
+├── marty_files_tabs.json
+├── rapid_os_customization_tabs.json
+├── rapid_os_tabs.json             ← обновлён (14 плохих имён переименованы)
+├── removal_tabs.json
+├── revi_os_customization_tabs.json
+├── revi_os_tabs.json              ← обновлён (56 плохих имён переименованы)
+├── skhemy_gde_zagruzhennost_protsessora_100_power_tabs.json
+├── synergy_os_comfort_tabs.json
+├── synergy_os_customization_tabs.json
+├── synergy_os_power_tabs.json
+├── synergy_os_privacy_tabs.json
+├── synergy_os_tabs.json
+├── synergyos_tweaks_comfort_tabs.json
+├── synergyos_tweaks_privacy_tabs.json
+├── system_x_power_tabs.json
+├── system_x_tabs.json
+├── vain_os_comfort_tabs.json
+├── vain_os_customization_tabs.json
+├── vain_os_power_tabs.json
+├── vain_os_privacy_tabs.json
+├── vain_os_tabs.json
+├── vivetool_25h2_tabs.json
+├── vivetool_26h2_tabs.json
+├── vivetool_customization_tabs.json
+├── x_os_comfort_tabs.json
+├── x_os_customization_tabs.json
+├── x_os_legacy_power_tabs.json
+├── x_os_power_tabs.json
+├── x_os_privacy_tabs.json
+├── x_os_tabs.json
+├── xos_customization_tabs.json
+├── xos_privacy_tabs.json
+└── xos_tabs.json
+```
+
+### 🩹 Bugfixes
+
+Все bugfixes из v1.2.0-beta, v1.2.1, v1.2.2 сохранены. Дополнительно:
+- **#005 (v1.3.0):** `build_tabs.py` был полностью закомментирован (689 строк `# `)
+  — переписан с нуля как рабочий скрипт.
+- **#006 (v1.3.0):** `build_removal_json.py`, `build_hardening_json.py`,
+  `build_full_tabs.py` писали JSON в корень `tweaks/` — переведены в `tweaks/jsons/`.
+
+### 📐 Размер файлов
+
+| Файл | v1.2.2 | v1.3.0 | Δ |
+|---|---:|---:|---:|
+| `main.js` | 84 959 | ~85 500 | +540 (security) |
+| `preload.js` | 10 173 | 10 173 | 0 |
+| `package.json` | 2 006 | 2 350 | +344 (license, scripts, repository) |
+| `LICENSE` | 18 802 (CC) | 34 838 (GPL3) | +16 036 |
+| `README.md` | 33 722 | ~45 000 | +11 278 (полный редизайн) |
+| `web/index.html` | 28 159 | ~32 000 | +3 841 |
+| `web/docs.html` | 62 007 | ~76 000 | +14 000 |
+| `web/transition.html` | 21 505 | ~30 500 | +9 000 |
+| `web/changelog.html` | 92 678 | ~94 000 | +1 322 |
+| `web/style.css` | 35 833 | ~55 000 | +19 000 |
+| `python_utils/build_tabs.py` | 18 644 (закомм.) | 12 500 (рабочий) | -6 144 |
+| `python_utils/rename_map.py` | — | 18 000 | +18 000 (NEW) |
+| `python_utils/rename_tweak_files.py` | — | 9 500 | +9 500 (NEW) |
+| `python_utils/translate_tweak_filenames.py` | — | 22 000 | +22 000 (NEW) |
+
+---
+
+## v1.2.2  ·  бэкап 59
 
 **Версия в `package.json`:** `1.2.2`  ·  **Автор:** `ZikaSVG`  ·  **Описание:** `Anton Vampire — Windows optimizer`
 
@@ -118,10 +445,10 @@ Catppuccin. Общее количество тем увеличилось с **9
 **GlazeWM** и статус-бара **YASB**:
 
 - **GlazeWM** — редактирование `~/.glzr/glazewm/config.yaml`,
-  резервное копирование в `<extreme_data>/glazewm/`, восстановление из бэкапа,
+  резервное копирование в `<user_data>/glazewm/`, восстановление из бэкапа,
   перезагрузка GlazeWM через IPC.
 - **YASB** — редактирование `~/.config/yasb/config.yaml` и `styles.css`,
-  отдельные бэкапы в `<extreme_data>/yasb/`, восстановление.
+  отдельные бэкапы в `<user_data>/yasb/`, восстановление.
 - Визуальный редактор виджетов YASB (left/center/right зоны), парсер YAML-массивов,
   добавление/удаление виджетов из списка `ADDABLE`.
 
@@ -171,7 +498,7 @@ Catppuccin. Общее количество тем увеличилось с **9
 | `glazewm:write-config` | Запись конфига GlazeWM |
 | `glazewm:reload` | Перезапуск GlazeWM (через `taskkill` + `start`) |
 | `glazewm:backup` | Резервное копирование конфига с таймстампом |
-| `glazewm:list-backups` | Список бэкапов в `<extreme_data>/glazewm/` |
+| `glazewm:list-backups` | Список бэкапов в `<user_data>/glazewm/` |
 | `glazewm:restore` | Восстановление из бэкапа по имени |
 | `yasb:read-config` | Чтение `~/.config/yasb/config.yaml` |
 | `yasb:read-styles` | Чтение `~/.config/yasb/styles.css` |
@@ -180,7 +507,7 @@ Catppuccin. Общее количество тем увеличилось с **9
 | `yasb:backup` | Бэкап обоих файлов (config.yaml + styles.css) |
 | `yasb:list-backups` | Список бэкапов |
 | `yasb:restore` | Восстановление (принимает объект payload) |
-| `extreme-data:open` | Открытие папки `extreme_data/` в проводнике |
+| `extreme-data:open` | Открытие папки `user_data/` в проводнике |
 
 В preload.js добавлены объекты `glazewm`, `yasb`, `extremeData` (всего +21 строка).
 
@@ -731,7 +1058,7 @@ VampireOS, тема `vampire_os`). Сайт под версию 1.2.2 на мо�
 - **Стрим вывода** с авто-декодингом UTF-8 → cp866 fallback.
 - **Пары «твик ↔ отмена»** с кнопкой ↩.
 - **Preload** тяжёлых данных (startup, apps, audits) + lazy-вкладки.
-- **Portable mode**: всё в `extreme_data/` рядом с `.exe`.
+- **Portable mode**: всё в `user_data/` рядом с `.exe`.
 
 ### 🛠 Код
 
@@ -915,7 +1242,7 @@ src/
 
 - **Бэкап 24:** +83 IPC канала в preload. Tab `cleaner.js`, `customization-data.js`,
   `customization.js` вернулись. `fixes.js` убран.
-- **Бэкап 26:** Новое: `app:portableDir` (отдельная папка `extreme_data/`),
+- **Бэкап 26:** Новое: `app:portableDir` (отдельная папка `user_data/`),
   `logger:setEnabled`. Удалены tabs `home.js`, `security.js`, `settings.js`,
   `startup.js`, `tabs.rar`. Добавлены `cleaner.js`, `fixes.js`.
 - **Бэкап 27:** Восстановлены tabs `security.js`, `settings.js`, `startup.js`, `tabs.rar`.

@@ -23,7 +23,7 @@
     "Производительность": {
       "Root": [
         "SystemResponsiveness = 10% (MMCSS).bat",
-        "Windows Search_ уважать режимы питания.bat",
+        "Windows Search уважать режимы питания.bat",
         "Отключить Fault Tolerant Heap.bat",
         "Отключить Game Bar и Game DVR.bat",
         "Отключить Modern Standby SleepStudy и диагностику питания.bat",
@@ -37,7 +37,7 @@
       ],
       "отмена": [
         "SystemResponsiveness = 10% (MMCSS).bat",
-        "Windows Search_ уважать режимы питания.bat",
+        "Windows Search уважать режимы питания.bat",
         "Отключить Fault Tolerant Heap.bat",
         "Отключить Game Bar и Game DVR.bat",
         "Отключить Modern Standby SleepStudy и диагностику питания.bat",

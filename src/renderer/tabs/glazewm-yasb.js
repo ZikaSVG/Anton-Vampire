@@ -150,7 +150,7 @@ export async function renderGlazeYasbTab(container) {
     h('h2', { text: '🪟 GlazeWM + YASB', style: { margin: 0, color: 'var(--accent)' } }),
     h('div', { style: { display: 'flex', gap: '8px' } }, [
       btn('🔄 Обновить', () => renderGlazeYasbTab(container)),
-      btn('📂 extreme_data', async () => { try { await window.api.extremeData.openFolder(); } catch (e) { toast(e.message, 'error'); } })
+      btn('📂 user_data', async () => { try { await window.api.extremeData.openFolder(); } catch (e) { toast(e.message, 'error'); } })
     ])
   ]));
 

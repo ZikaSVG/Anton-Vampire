@@ -1,7 +1,7 @@
 {
   "tabs": {
     "Root": [
-      "Включить fWrapAround в Notepad.bat",
+      "Включить перенос по словам в Notepad.bat",
       "Включить классическое меню Win11.bat",
       "Включить тёмную тему.bat",
       "Восстановить W10 Notepad.bat",
@@ -34,7 +34,7 @@
     ],
     "отмена": [
       "Вернуть File Explorer CLSID.bat",
-      "Вернуть fWrapAround в Notepad.bat",
+      "Вернуть перенос по словам в Notepad.bat",
       "Вернуть OptimalLayout и BootOptimize.bat",
       "Вернуть RDP по умолчанию.bat",
       "Вернуть Shell Bags.bat",
