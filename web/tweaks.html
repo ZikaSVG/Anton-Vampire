@@ -1,0 +1,3520 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Твики · Anton Vampire v1.3.0 — Документация по встроенным скриптам</title>
+  <meta name="description" content="Полная документация по встроенным твикам Anton Vampire v1.3.0: 158 BAT/PS1 скриптов в 6 категориях (cleaner, fixes, remove_apps, remove_components, security, appx) + 27 JS-модулей вкладок. Механика, назначение, риски." />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="icon" type="image/png" href="../assets/icon.png" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ===================================================================
+       Дополнительные стили для страницы ТВИКИ
+       (style.css подключён выше, тут только то, чего в нём нет)
+       =================================================================== */
+
+    /* --- Hero-секция для под-страницы tweaks --- */
+    .tweaks-hero {
+      position: relative;
+      padding: 96px 0 56px;
+      border-bottom: 1px solid var(--md-outline);
+      overflow: hidden;
+    }
+    .tweaks-hero::before {
+      content: '';
+      position: absolute;
+      top: -40%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1000px;
+      height: 700px;
+      background: radial-gradient(ellipse, rgba(255, 42, 42, 0.16) 0%, transparent 60%);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .tweaks-hero .container { position: relative; z-index: 1; }
+    .tweaks-hero h1 {
+      font-size: clamp(3rem, 9vw, 6.5rem);
+      font-weight: 900;
+      letter-spacing: -0.05em;
+      line-height: 0.95;
+      margin-bottom: var(--md-gap-md);
+      text-transform: uppercase;
+    }
+    .tweaks-hero h1 .gradient-text {
+      background: var(--md-grad-blood, linear-gradient(135deg, #ff2a2a 0%, #8a0000 100%));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      filter: drop-shadow(0 0 24px rgba(255, 42, 42, 0.35));
+    }
+    .tweaks-hero .hero-subtitle {
+      font-size: var(--md-fs-xl);
+      color: #fff;
+      font-weight: 600;
+      margin-bottom: var(--md-gap-sm);
+    }
+    .tweaks-hero .hero-brief {
+      font-size: var(--md-fs-md);
+      color: var(--md-on-surface-muted);
+      max-width: 760px;
+      margin-bottom: var(--md-gap-lg);
+    }
+    .tweaks-hero .hero-brief strong { color: #fff; }
+
+    /* --- stats inline --- */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: var(--md-gap-sm);
+      margin: var(--md-gap-lg) 0;
+    }
+    .stat {
+      background: var(--md-surface);
+      border: 1px solid var(--md-outline);
+      border-radius: var(--md-r-md);
+      padding: 14px 16px;
+      text-align: center;
+    }
+    .stat .stat-value {
+      font-size: var(--md-fs-2xl);
+      font-weight: 900;
+      color: var(--md-primary);
+      font-family: 'JetBrains Mono', monospace;
+      line-height: 1.1;
+    }
+    .stat .stat-label {
+      font-size: var(--md-fs-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--md-on-surface-dim);
+      margin-top: 4px;
+    }
+
+    /* --- highlight блок (цитата/врезка) --- */
+    .highlight {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--md-gap-lg);
+      align-items: center;
+      background: var(--md-surface);
+      border: 1px solid var(--md-outline);
+      border-left: 4px solid var(--md-primary);
+      border-radius: var(--md-r-lg);
+      padding: var(--md-gap-xl);
+      margin: var(--md-gap-lg) 0;
+    }
+    .highlight-text h3 {
+      font-size: var(--md-fs-xl);
+      color: #fff;
+      margin-bottom: var(--md-gap-sm);
+    }
+    .highlight-text p {
+      color: var(--md-on-surface-muted);
+      margin-bottom: var(--md-gap-sm);
+    }
+    .highlight-text code {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--md-primary);
+      background: rgba(255, 42, 42, 0.08);
+      padding: 2px 6px;
+      border-radius: var(--md-r-xs);
+      font-size: 0.85em;
+    }
+    .highlight-visual {
+      background: linear-gradient(180deg, #0d0d0d 0%, #080808 100%);
+      border: 1px solid var(--md-outline);
+      border-radius: var(--md-r-md);
+      padding: var(--md-gap-md);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      line-height: 1.7;
+      color: #e0e0e0;
+      overflow-x: auto;
+    }
+    .highlight-visual .ok { color: var(--md-success); }
+    .highlight-visual .warn { color: var(--md-warn); }
+    .highlight-visual .err { color: var(--md-error); }
+    .highlight-visual .accent { color: var(--md-primary); }
+    .highlight-visual .muted { color: var(--md-on-surface-muted); }
+
+    /* --- features grid --- */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: var(--md-gap-md);
+      margin: var(--md-gap-lg) 0;
+    }
+    .feature {
+      background: var(--md-surface);
+      border: 1px solid var(--md-outline);
+      border-radius: var(--md-r-md);
+      padding: var(--md-gap-md) var(--md-gap-lg);
+      transition: all var(--md-dur-fast) var(--md-ease);
+    }
+    .feature:hover {
+      border-color: rgba(255, 42, 42, 0.4);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+    .feature .feature-icon {
+      font-size: 1.6rem;
+      margin-bottom: var(--md-gap-xs);
+      display: block;
+    }
+    .feature h4 {
+      color: #fff;
+      font-size: var(--md-fs-md);
+      margin-bottom: 6px;
+    }
+    .feature p {
+      color: var(--md-on-surface-muted);
+      font-size: var(--md-fs-sm);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* --- таблица скриптов --- */
+    .scripts-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin: var(--md-gap-md) 0 var(--md-gap-lg);
+      border: 1px solid var(--md-outline);
+      border-radius: var(--md-r-md);
+      overflow: hidden;
+      font-size: var(--md-fs-sm);
+    }
+    .scripts-table thead {
+      background: var(--md-surface-2);
+    }
+    .scripts-table thead th {
+      text-align: left;
+      padding: 12px 14px;
+      font-weight: 700;
+      font-size: var(--md-fs-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #fff;
+      border-bottom: 1px solid var(--md-outline);
+      white-space: nowrap;
+    }
+    .scripts-table tbody td {
+      padding: 11px 14px;
+      vertical-align: top;
+      border-bottom: 1px solid var(--md-outline-variant);
+      color: var(--md-on-surface-muted);
+      line-height: 1.55;
+    }
+    .scripts-table tbody tr:last-child td { border-bottom: none; }
+    .scripts-table tbody tr:hover {
+      background: rgba(255, 42, 42, 0.03);
+    }
+    .scripts-table .col-name {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--md-primary);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .scripts-table .col-action { color: #e8e8e8; min-width: 180px; }
+    .scripts-table .col-why { color: var(--md-on-surface-muted); min-width: 200px; }
+    .scripts-table .col-risk {
+      color: var(--md-on-surface-dim);
+      font-size: 0.88em;
+      min-width: 160px;
+    }
+    .scripts-table .col-risk .risk-low { color: var(--md-success); font-weight: 600; }
+    .scripts-table .col-risk .risk-med { color: var(--md-warn); font-weight: 600; }
+    .scripts-table .col-risk .risk-high { color: var(--md-error); font-weight: 700; }
+    .scripts-table .col-risk .risk-none { color: var(--md-success); font-weight: 600; }
+
+    /* --- подсекция внутри категории --- */
+    .subsec {
+      margin-top: var(--md-gap-xl);
+    }
+    .subsec-head {
+      display: flex;
+      align-items: center;
+      gap: var(--md-gap-sm);
+      flex-wrap: wrap;
+      margin-bottom: var(--md-gap-xs);
+    }
+    .subsec-head h3 {
+      font-size: var(--md-fs-lg);
+      color: var(--md-on-primary-container);
+      margin: 0;
+    }
+    .subsec-head .count {
+      font-size: var(--md-fs-xs);
+      padding: 3px 10px;
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      border-radius: var(--md-r-full);
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .subsec-desc {
+      color: var(--md-on-surface-muted);
+      font-size: var(--md-fs-sm);
+      margin-bottom: var(--md-gap-sm);
+    }
+
+    /* --- audit-block (для security-скриптов) --- */
+    .audit-block {
+      background: linear-gradient(180deg, #0d0d0d 0%, #080808 100%);
+      border: 1px solid var(--md-outline);
+      border-radius: var(--md-r-md);
+      padding: var(--md-gap-md) var(--md-gap-lg);
+      margin: var(--md-gap-md) 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      line-height: 1.7;
+      color: #e0e0e0;
+      overflow-x: auto;
+    }
+    .audit-block .audit-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--md-outline);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--md-on-surface-dim);
+    }
+    .audit-block .audit-head .label {
+      color: var(--md-primary);
+      font-weight: 700;
+    }
+    .audit-block .line { display: block; }
+    .audit-block .field-sev { color: var(--md-warn); }
+    .audit-block .field-sev.high { color: var(--md-error); }
+    .audit-block .field-sev.low { color: var(--md-success); }
+    .audit-block .field-id { color: var(--md-info); }
+    .audit-block .field-name { color: #fff; }
+    .audit-block .field-res { color: var(--md-error); font-weight: 600; }
+    .audit-block .field-res.ok { color: var(--md-success); }
+    .audit-block .field-exp { color: var(--md-on-surface-muted); }
+    .audit-block .field-pipe { color: var(--md-on-surface-dim); }
+
+    /* --- inline-code --- */
+    .docs-content code,
+    .tweaks-hero code {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--md-primary);
+      background: rgba(255, 42, 42, 0.08);
+      padding: 2px 6px;
+      border-radius: var(--md-r-xs);
+      font-size: 0.86em;
+    }
+    .docs-content pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+    }
+
+    /* --- kbd --- */
+    kbd {
+      display: inline-block;
+      padding: 2px 8px;
+      background: var(--md-surface-3);
+      border: 1px solid var(--md-outline);
+      border-radius: var(--md-r-xs);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85em;
+      color: #fff;
+      box-shadow: 0 1px 0 var(--md-outline);
+    }
+
+    /* --- sub-list внутри таблиц --- */
+    .scripts-table ul.inline-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .scripts-table ul.inline-list li {
+      list-style: none;
+      padding: 1px 0;
+      margin: 0;
+      color: var(--md-on-surface-muted);
+    }
+    .scripts-table ul.inline-list li::before {
+      content: '·';
+      color: var(--md-primary);
+      margin-right: 6px;
+      font-weight: 700;
+    }
+
+    /* --- режимы запуска grid --- */
+    .modes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: var(--md-gap-sm);
+      margin: var(--md-gap-md) 0;
+    }
+    .mode-card {
+      background: var(--md-surface);
+      border: 1px solid var(--md-outline);
+      border-radius: var(--md-r-sm);
+      padding: 12px 14px;
+    }
+    .mode-card .mode-name {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--md-primary);
+      font-weight: 700;
+      font-size: var(--md-fs-sm);
+      margin-bottom: 4px;
+    }
+    .mode-card .mode-desc {
+      font-size: var(--md-fs-xs);
+      color: var(--md-on-surface-muted);
+      line-height: 1.5;
+    }
+
+    /* --- responsive --- */
+    @media (max-width: 900px) {
+      .highlight { grid-template-columns: 1fr; }
+      .scripts-table { font-size: 13px; }
+      .scripts-table thead { display: none; }
+      .scripts-table tbody tr {
+        display: block;
+        margin-bottom: 8px;
+        border: 1px solid var(--md-outline);
+        border-radius: var(--md-r-sm);
+        padding: 10px 12px;
+      }
+      .scripts-table tbody td {
+        display: block;
+        border: none;
+        padding: 4px 0;
+      }
+      .scripts-table tbody td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--md-on-surface-dim);
+        font-weight: 700;
+        margin-bottom: 2px;
+      }
+    }
+
+    /* --- anchor link offset for sticky nav --- */
+    .docs-content section[id] {
+      scroll-margin-top: calc(var(--md-nav-h, 64px) + 16px);
+    }
+
+    /* --- chip-soft --- */
+    .chip-soft {
+      background: var(--md-surface-3);
+      color: var(--md-on-surface-muted);
+      border: 1px solid var(--md-outline);
+      padding: 4px 10px;
+      border-radius: var(--md-r-full);
+      font-size: var(--md-fs-xs);
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 0.04em;
+    }
+
+    /* --- tweaks-hero chips --- */
+    .tweaks-hero .chips {
+      margin-top: var(--md-gap-md);
+    }
+
+    /* --- hero-grid for tweaks (left text + right stat-box) --- */
+    .tweaks-hero-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: var(--md-gap-xl);
+      align-items: center;
+    }
+    @media (max-width: 900px) {
+      .tweaks-hero-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="bat">🩸</span>
+      <span class="brand">ANTON VAMPIRE</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Главная</a></li>
+      <li><a href="transition.html">Переход</a></li>
+      <li><a href="docs.html">Документация</a></li>
+      <li><a href="tweaks.html" class="active">Твики</a></li>
+      <li><a href="full-tweaks.html">Все твики</a></li>
+        <li><a href="changelog.html">Changelog</a></li>
+      <li><a href="https://github.com/ZikaSVG/Anton-Vampire" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
+    <div class="nav-actions">
+      <span class="nav-badge">v1.3.0</span>
+      <a href="index.html#download" class="btn btn-filled btn-sm">📥 <span>Скачать</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Меню"><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ============== HERO ============== -->
+  <section class="tweaks-hero">
+    <div class="container">
+      <div class="tweaks-hero-grid">
+        <div>
+          <div class="hero-badge">
+            <span class="dot"></span>
+            v1.3.0 · Встроенные твики · GPL-3.0
+          </div>
+          <h1>
+            <span class="gradient-text">ТВИКИ</span>
+          </h1>
+          <p class="hero-subtitle">Документация по встроенным твикам и скриптам</p>
+          <p class="hero-brief">
+            <strong>158 BAT/PS1 скриптов</strong> в <strong>6 категориях</strong> +
+            <strong>27 JS-модулей вкладок</strong>. Всё, что запускается из интерфейса
+            Anton Vampire — описано здесь: механика, назначение, риски и ожидаемый эффект.
+          </p>
+          <div class="chips">
+            <span class="chip chip-accent">🧹 cleaner · 48</span>
+            <span class="chip">⚜️ fixes · 49</span>
+            <span class="chip">🗑 remove_apps · 36</span>
+            <span class="chip">🧩 remove_components · 17</span>
+            <span class="chip">🛡 security · 17</span>
+            <span class="chip">📱 appx · 4</span>
+            <span class="chip">📋 JS-модули · 27</span>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-value">158</div>
+            <div class="stat-label">BAT/PS1 скриптов</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">6</div>
+            <div class="stat-label">Категорий</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">27</div>
+            <div class="stat-label">JS-модулей</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">7</div>
+            <div class="stat-label">Режимов запуска</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="docs-layout">
+
+    <!-- ============ TOC SIDEBAR ============ -->
+    <aside class="toc" id="toc">
+      <button class="toc-toggle" id="tocToggle" aria-label="Содержание">
+        <span>📖 Содержание</span>
+        <span>▾</span>
+      </button>
+      <div class="toc-title">Содержание</div>
+      <ul>
+        <li><a href="#intro">Введение</a></li>
+        <li><a href="#cleaner">🧹 Очистка · 48</a></li>
+        <li><a href="#fixes">⚜️ Исправления · 49</a></li>
+        <li><a href="#remove-apps">🗑 Удаление приложений · 36</a></li>
+        <li><a href="#remove-components">🧩 Удаление компонентов · 17</a></li>
+        <li><a href="#security">🛡 Безопасность · 17</a></li>
+        <li><a href="#appx">📱 Appx-скрипты · 4</a></li>
+        <li><a href="#js-modules">📋 JS-модули вкладок · 27</a></li>
+        <li><a href="#vampireos">🧛 VampireOS · 24</a></li>
+        <li><a href="#blood-energy">🩸 Blood Energy · 11</a></li>
+        <li><a href="#powerkiller">💀 PowerKiller · 13</a></li>
+      </ul>
+    </aside>
+
+    <!-- ============ CONTENT ============ -->
+    <div class="docs-content">
+
+      <!-- ====================================================================
+           3. ВВЕДЕНИЕ
+           ==================================================================== -->
+      <section id="intro">
+        <h2>📖 Введение — как работают твики</h2>
+        <p>
+          В Anton Vampire <strong>твик</strong> — это исполняемый скрипт
+          (<code>.bat</code>, <code>.ps1</code> или <code>.reg</code>), который
+          запускается через внутренний движок <code>TweakRunner</code> (находится
+          в <code>src/main/tweak-runner.js</code>). TweakRunner отвечает за права,
+          патчинг, кодировку и стрим вывода в окно терминала вкладки.
+        </p>
+
+        <div class="highlight">
+          <div class="highlight-text">
+            <h3>Что такое TweakRunner</h3>
+            <p>
+              Это модуль главного процесса Electron, который принимает JSON-описание
+              твика из каталога (<code>tabs.json</code> или одного из 51 каталога в
+              <code>tweaks/jsons/</code>), формирует командную строку и запускает
+              процесс с выбранным режимом. Вывод стримится в реальном времени во
+              встроенный терминал.
+            </p>
+            <p>
+              Каждый твик описан в JSON-каталоге: путь к файлу, заголовок, категория,
+              режим запуска, флаг «требует перезагрузку», пара «отмена» (если есть).
+            </p>
+          </div>
+          <div class="highlight-visual">
+<span class="muted">// JSON-описание твика в каталоге</span>
+{
+  <span class="accent">"title"</span>: <span class="ok">"Очистка кэша NVIDIA"</span>,
+  <span class="accent">"file"</span>:  <span class="ok">"cleaner/shaders_nvidia.bat"</span>,
+  <span class="accent">"mode"</span>:  <span class="ok">"default"</span>,
+  <span class="accent">"category"</span>: <span class="ok">"Шейдеры"</span>,
+  <span class="accent">"admin"</span>:  <span class="warn">true</span>,
+  <span class="accent">"revert"</span>: <span class="muted">null</span>
+}
+
+<span class="muted">// → TweakRunner.run(tweak)</span>
+<span class="ok">✓</span> Admin verified (<span class="accent">net session</span>)
+<span class="ok">✓</span> Patch .bat: <span class="muted">strip pause/timeout</span>
+<span class="ok">✓</span> Spawn: cmd /c shaders_nvidia.bat
+<span class="ok">✓</span> Stream UTF-8 → cp866 fallback
+<span class="ok">✓</span> Exit code 0
+          </div>
+        </div>
+
+        <h3>7 режимов запуска</h3>
+        <p>
+          Режим определяет, через какую «обёртку» будет запущен BAT/PS1-файл.
+          Большинство твиков используют <code>default</code> (через cmd /c),
+          но системные операции с доступом к TrustedInstaller требуют NSudoLG или
+          PowerRun.
+        </p>
+
+        <div class="modes-grid">
+          <div class="mode-card">
+            <div class="mode-name">default</div>
+            <div class="mode-desc">Обычный запуск через <code>cmd /c</code>. Требует уже выданные права админа (окно запущено «от имени администратора»).</div>
+          </div>
+          <div class="mode-card">
+            <div class="mode-name">no_launcher</div>
+            <div class="mode-desc">Прямой запуск процесса без обёртки cmd. Используется для <code>.ps1</code> и редких bat.</div>
+          </div>
+          <div class="mode-card">
+            <div class="mode-name">launcher</div>
+            <div class="mode-desc">Запуск через внутренний лаунчер Anton Vampire. Гарантирует контекст приложения и портативные пути.</div>
+          </div>
+          <div class="mode-card">
+            <div class="mode-name">powerrun</div>
+            <div class="mode-desc">Через <code>PowerRun.exe</code> — запуск от SYSTEM. Чуть мягче, чем NSudoLG.</div>
+          </div>
+          <div class="mode-card">
+            <div class="mode-name">nsudolg</div>
+            <div class="mode-desc">Через <code>NSudoLG.exe -U:T</code> — запуск от TrustedInstaller. Нужен для удаления системных файлов Defender/Edge/OneDrive.</div>
+          </div>
+          <div class="mode-card">
+            <div class="mode-name">minsudo</div>
+            <div class="mode-desc">Через <code>minsudo.exe</code> — альтернатива NSudoLG для повышения до SYSTEM/TrustedInstaller.</div>
+          </div>
+          <div class="mode-card">
+            <div class="mode-name">cmd</div>
+            <div class="mode-desc">Принудительный запуск через отдельный <code>cmd.exe</code> с собственным окном. Редко.</div>
+          </div>
+        </div>
+
+        <h3>Патчинг .bat перед запуском</h3>
+        <p>
+          TweakRunner передаёт BAT-файл не как есть, а после лёгкого патча, чтобы
+          окно терминала не «зависало» на интерактивных командах:
+        </p>
+        <ul>
+          <li><strong>Вырезает</strong> <code>pause</code>, <code>timeout /t</code>, <code>choice</code> — эти команды останавливали бы поток вывода.</li>
+          <li><strong>Заменяет</strong> <code>start xxx</code> → <code>start /b ""</code> — запуск без нового окна, чтобы вывод шёл в главный терминал.</li>
+          <li><strong>Сохраняет</strong> оригинал на диске. Патч применяется к копии во временном каталоге.</li>
+        </ul>
+
+        <div class="callout info">
+          <span class="callout-icon">ℹ️</span>
+          <div class="callout-body">
+            <div class="callout-title">Стрим вывода и кодировка</div>
+            <p>
+              Вывод читается в реальном времени через <code>stdout</code>. По умолчанию
+              ожидается UTF-8; если decode падает, TweakRunner переключается на
+              cp866 (стандартная OEM-кодировка русской Windows). Это гарантирует, что
+              кириллические сообщения <code>sfc</code>, <code>dism</code> и PowerShell
+              отображаются без «кракозябр».
+            </p>
+          </div>
+        </div>
+
+        <h3>Пары «твик ↔ отмена»</h3>
+        <p>
+          Многие твики (особенно в <code>remove_apps/</code> и <code>remove_components/</code>)
+          имеют парный скрипт-возврат. В интерфейсе рядом с кнопкой «Запустить»
+          появляется кнопка <kbd>↩ Отмена</kbd>, которая запускает обратный скрипт.
+          Например, <code>defender_off.bat</code> ↔ <code>defender_back.bat</code>,
+          <code>hello_face.bat</code> ↔ <code>restore/hello_face.bat</code>.
+        </p>
+
+        <h3>Права администратора</h3>
+        <p>
+          Большинство скриптов требуют прав администратора. Проверка выполняется
+          командой <code>net session</code> — если она выполняется без ошибки,
+          значит права есть. Если админ-прав нет, TweakRunner отказывается
+          запускать твики с флагом <code>"admin": true</code> и показывает
+          предупреждение.
+        </p>
+
+        <h3>Встроенные vs пользовательские твики</h3>
+        <div class="callout tip">
+          <span class="callout-icon">✅</span>
+          <div class="callout-body">
+            <div class="callout-title">src/renderer/tabs/ — встроенные твики</div>
+            <p>
+              Скрипты в этой папке всегда доступны, их нельзя удалить. Это ядро
+              твиков Anton Vampire: cleaner, fixes, remove_apps, remove_components,
+              security, appx. Именно они документированы на этой странице.
+            </p>
+          </div>
+        </div>
+        <div class="callout warn">
+          <span class="callout-icon">⚠️</span>
+          <div class="callout-body">
+            <div class="callout-title">tweaks/ — пользовательские твики</div>
+            <p>
+              Эта папка пуста в дистрибутиве и предназначена для ваших собственных
+              скриптов. Они подгружаются через JSON-каталоги
+              (<code>tweaks/jsons/*.json</code> — 51 файл). Их документацию
+              пользователь составляет самостоятельно.
+            </p>
+          </div>
+        </div>
+
+        <div class="highlight">
+          <div class="highlight-text">
+            <h3>Кого читать дальше</h3>
+            <p>
+              Каждая категория ниже представлена таблицей скриптов с колонками:
+              <strong>Имя</strong> (имя файла), <strong>Что делает</strong> (механика),
+              <strong>Зачем</strong> (практическая польза) и <strong>Риски</strong>
+              (если есть).
+            </p>
+            <p>
+              Категории идут в порядке важности: сначала очистка, потом ремонт,
+              затем удаление приложений и компонентов, и в конце — подсистема
+              безопасности и JS-модули интерфейса.
+            </p>
+          </div>
+          <div class="highlight-visual">
+<span class="muted"># Структура src/renderer/tabs/</span>
+<span class="accent">cleaner/</span>            <span class="muted">48 .bat</span>
+<span class="accent">fixes/</span>               <span class="muted">49 .bat</span>
+<span class="accent">remove_apps/</span>         <span class="muted">36 .bat</span>
+<span class="accent">remove_components/</span>   <span class="muted">9 .bat + restore/</span>
+<span class="accent">security/</span>            <span class="muted">17 файлов (.bat/.ps1/.js)</span>
+<span class="accent">appx-*.ps1</span>           <span class="muted">4 .ps1 (корень tabs/)</span>
+<span class="accent">*.js</span>                  <span class="muted">27 JS-модулей вкладок</span>
+<span class="muted">─────────────────────────</span>
+<span class="ok">Итого:</span> <span class="accent">158</span> скриптов + <span class="accent">27</span> модулей
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           4. ОЧИСТКА (cleaner/, 48 скриптов)
+           ==================================================================== -->
+      <section id="cleaner">
+        <h2>🧹 Очистка <span class="chip-soft">cleaner/ · 48 скриптов</span></h2>
+        <p>
+          Категория <code>cleaner/</code> содержит 48 BAT-скриптов для очистки
+          кэшей, логов и временных файлов Windows. Все скрипты делятся на
+          12 секций во вкладке «Очистка». <strong>Важно:</strong> скрипты не
+          удаляют пользовательские данные — за исключением
+          <code>downloads.bat</code>, который целенаправленно чистит папку Загрузки.
+        </p>
+
+        <div class="callout info">
+          <span class="callout-icon">ℹ️</span>
+          <div class="callout-body">
+            <div class="callout-title">Все скрипты безопасны для системы</div>
+            <p>
+              Удаляются только пересоздаваемые файлы (кэши, логи, дампы).
+              Windows автоматически пересоздаст кэш шейдеров, Prefetch, иконки
+              и миниатюры при следующем запуске соответствующих программ.
+            </p>
+          </div>
+        </div>
+
+        <!-- 4.1 Кэш шейдеров -->
+        <div class="subsec">
+          <div class="subsec-head">
+            <h3>Кэш шейдеров</h3>
+            <span class="count">5 скриптов</span>
+          </div>
+          <p class="subsec-desc">
+            Удаление кэша скомпилированных шейдеров для видеокарт разных вендоров.
+            Помогает при артефактах, низком FPS, чёрных экранах в играх после
+            обновления драйверов.
+          </p>
+          <table class="scripts-table">
+            <thead>
+              <tr>
+                <th>Имя</th>
+                <th>Что делает</th>
+                <th>Зачем</th>
+                <th>Риски</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-name" data-label="Имя">shaders_nvidia.bat</td>
+                <td class="col-action" data-label="Что делает">Удаляет <code>%LocalAppData%\NVIDIA\DXCache</code>, <code>GLCache</code>, <code>ComputeCache</code>.</td>
+                <td class="col-why" data-label="Зачем">При сбое шейдеров могут быть артефакты и низкий FPS. После удаления Windows пересоздаст кэш при следующем запуске игр.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-none">Безопасно</span>. Первый запуск игры будет дольше на 1–3 минуты.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">shaders_amd.bat</td>
+                <td class="col-action" data-label="Что делает">Аналогично для AMD: <code>%LocalAppData%\AMD\DxCache</code>, <code>Dx9Cache</code>, <code>GLCache</code>.</td>
+                <td class="col-why" data-label="Зачем">Сброс кэша компиляции шейдеров для AMD-карт. Лечит фризы и тресающие текстуры.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-none">Безопасно</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">shaders_intel.bat</td>
+                <td class="col-action" data-label="Что делает">Удаление кэша шейдеров для Intel HD/UHD Graphics.</td>
+                <td class="col-why" data-label="Зачем">Для встроенных видеокарт Intel — те же симптомы, что и у дискретных.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-none">Безопасно</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">shaders_directx.bat</td>
+                <td class="col-action" data-label="Что делает">Удаляет <code>%LocalAppData%\D3DSCache</code> — общий кэш DirectX.</td>
+                <td class="col-why" data-label="Зачем">Вендоронезависимая очистка. Применяется, если неизвестно, какая видеокарта.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-none">Безопасно</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">shaders_all.bat</td>
+                <td class="col-action" data-label="Что делает">Запускает все 4 выше (<code>shaders_nvidia</code>, <code>_amd</code>, <code>_intel</code>, <code>_directx</code>).</td>
+                <td class="col-why" data-label="Зачем">Полная очистка шейдерного кэша разом — для полной гарантии.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-none">Безопасно</span>. Самый долгий первый запуск после.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 4.2 Системные кэши -->
+        <div class="subsec">
+          <div class="subsec-head">
+            <h3>Системные кэши</h3>
+            <span class="count">~15 скриптов</span>
+          </div>
+          <p class="subsec-desc">
+            Сброс кэшей различных подсистем Windows: DNS, шрифтов, иконок,
+            миниатюр, Проводника, Microsoft Store, Defender, Windows Update.
+          </p>
+          <table class="scripts-table">
+            <thead>
+              <tr>
+                <th>Имя</th>
+                <th>Что делает</th>
+                <th>Зачем</th>
+                <th>Риски</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-name" data-label="Имя">dns_cache.bat</td>
+                <td class="col-action" data-label="Что делает"><code>ipconfig /flushdns</code>.</td>
+                <td class="col-why" data-label="Зачем">Сброс кэша DNS. Полезно, если сайты не открываются после смены DNS-сервера или VPN.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-none">Безопасно</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">fontcache.bat</td>
+                <td class="col-action" data-label="Что делает">Останавливает службу <code>FontCache</code>, удаляет кэш шрифтов, запускает обратно.</td>
+                <td class="col-why" data-label="Зачем">Помогает, если шрифты отображаются криво, «квадратиками» или приложение падает при рендере текста.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-low">Низкий</span>. Кэш пересоздастся автоматически.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">iconcache.bat</td>
+                <td class="col-action" data-label="Что делает">Удаляет <code>%LocalAppData%\IconCache.db</code>.</td>
+                <td class="col-why" data-label="Зачем">Иконки перестанут отображаться криво или «белым листом». Перезапуск explorer.exe обновит их.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-none">Безопасно</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">thumbcache.bat</td>
+                <td class="col-action" data-label="Что делает">Удаляет кэш миниатюр в <code>%LocalAppData%\Microsoft\Windows\Explorer</code>.</td>
+                <td class="col-why" data-label="Зачем">Если миниатюры картинок/видео в Проводнике не отображаются или устарели.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-none">Безопасно</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">iconcache_and_thumb.bat</td>
+                <td class="col-action" data-label="Что делает">Оба сразу: <code>iconcache</code> + <code>thumbcache</code>.</td>
+                <td class="col-why" data-label="Зачем">Комбинированная очистка для полной регенерации UI-кэша.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-none">Безопасно</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">explorer_cache.bat</td>
+                <td class="col-action" data-label="Что делает">Очистка кэша Проводника.</td>
+                <td class="col-why" data-label="Зачем">Сброс истории путей, recent-документов и кэша поиска Проводника.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-low">Низкий</span>. Теряется история недавних файлов.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">store_cache.bat</td>
+                <td class="col-action" data-label="Что делает">Сброс кэша Microsoft Store через <code>wsreset.exe</code>.</td>
+                <td class="col-why" data-label="Зачем">Если Store не загружает страницы, ошибки загрузки, не устанавливаются приложения.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-none">Безопасно</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">wsreset.bat</td>
+                <td class="col-action" data-label="Что делает">Прямой вызов <code>wsreset.exe</code>.</td>
+                <td class="col-why" data-label="Зачем">То же, что и <code>store_cache.bat</code>, но без обёрток — для диагностики.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-none">Безопасно</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">defender_cache.bat</td>
+                <td class="col-action" data-label="Что делает">Удаляет <code>%ProgramData%\Microsoft\Windows Defender\Scans\History\*</code>.</td>
+                <td class="col-why" data-label="Зачем">Очищает историю сканирований Defender. Полезно, если история «зависла» или занимает много места.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-low">Низкий</span>. Теряется история найденных угроз.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">edge_update_cache.bat</td>
+                <td class="col-action" data-label="Что делает">Кэш обновлений Edge.</td>
+                <td class="col-why" data-label="Зачем">Если Edge не обновляется или выдаёт ошибку «файл уже существует».</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-none">Безопасно</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">wu_cache.bat</td>
+                <td class="col-action" data-label="Что делает">Кэш Windows Update.</td>
+                <td class="col-why" data-label="Зачем">Сброс временного кэша Центра обновления при ошибках загрузки.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-none">Безопасно</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">wu_datastore.bat</td>
+                <td class="col-action" data-label="Что делает">Останавливает <code>wuauserv</code>, удаляет <code>%windir%\SoftwareDistribution\DataStore\*</code>, запускает обратно.</td>
+                <td class="col-why" data-label="Зачем">Жёсткий сброс DataStore — лечит ошибки 0x80248014, 0x80070002, бесконечный поиск обновлений.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-med">Средний</span>. Повторная проверка обновлений займёт 5–15 минут.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">wu_download.bat</td>
+                <td class="col-action" data-label="Что делает">Удаляет загруженные файлы обновлений в <code>SoftwareDistribution\Download</code>.</td>
+                <td class="col-why" data-label="Зачем">Если обновление «зависло» на загрузке, а место занято.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-low">Низкий</span>. Загрузка начнётся заново.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">wu_service_restart.bat</td>
+                <td class="col-action" data-label="Что делает">Перезапуск служб <code>wuauserv</code>, <code>UsoSvc</code>, <code>bits</code>.</td>
+                <td class="col-why" data-label="Зачем">«Переподключение» Центра обновления без удаления данных.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-none">Безопасно</span>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 4.3 Дампы и логи -->
+        <div class="subsec">
+          <div class="subsec-head">
+            <h3>Дампы и логи</h3>
+            <span class="count">~10 скриптов</span>
+          </div>
+          <p class="subsec-desc">
+            Очистка дампов памяти, отчётов об ошибках и системных логов. Освобождает
+            место и «обнуляет» историю ошибок для чистой диагностики.
+          </p>
+          <table class="scripts-table">
+            <thead>
+              <tr>
+                <th>Имя</th>
+                <th>Что делает</th>
+                <th>Зачем</th>
+                <th>Риски</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-name" data-label="Имя">crash_dumps.bat</td>
+                <td class="col-action" data-label="Что делает">Удаляет <code>%windir%\MEMORY.DMP</code> и <code>%windir%\Minidump\*</code>.</td>
+                <td class="col-why" data-label="Зачем">Освобождает гигабайты (дамп может быть 4–16 ГБ). Чистка после BSOD.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-med">Средний</span>. Теряются дампы для анализа BSOD.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">dumps_memory.bat</td>
+                <td class="col-action" data-label="Что делает">То же, плюс <code>memory.dmp</code> в user-temp.</td>
+                <td class="col-why" data-label="Зачем">Расширенная версия <code>crash_dumps.bat</code> — захватывает пользовательские дампы.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-med">Средний</span>. Аналогично.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">wer_reports.bat</td>
+                <td class="col-action" data-label="Что делает">Отчёты об ошибках Windows (WER): <code>%ProgramData%\Microsoft\Windows\WER\*</code> и user-часть.</td>
+                <td class="col-why" data-label="Зачем">Очистка очереди отчётов об ошибках — больше не будут «всплывать» старые проблемы.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-low">Низкий</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">logs_cbs.bat</td>
+                <td class="col-action" data-label="Что делает">Удаляет <code>%windir%\Logs\CBS\*</code>.</td>
+                <td class="col-why" data-label="Зачем">Логи Component-Based Servicing растут до сотен МБ. Чистка перед запуском DISM/SFC даёт чистый лог.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-low">Низкий</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">logs_events.bat</td>
+                <td class="col-action" data-label="Что делает">Очистка всех журналов событий через <code>wevtutil el | wevtutil cl</code>.</td>
+                <td class="col-why" data-label="Зачем">Полный сброс Event Viewer. Применяется для чистой диагностики.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-med">Средний</span>. Теряется вся история событий системы.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">logs_system.bat</td>
+                <td class="col-action" data-label="Что делает">Системные логи в <code>%windir%\Logs\*</code>.</td>
+                <td class="col-why" data-label="Зачем">Сборная чистка папки Logs без событий Event Viewer.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-low">Низкий</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">perflogs.bat</td>
+                <td class="col-action" data-label="Что делает">Удаляет папку <code>%SystemDrive%\PerfLogs</code> (с <code>takeown</code>/<code>icacls</code>).</td>
+                <td class="col-why" data-label="Зачем">PerfLogs создаётся системным монитором производительности. У большинства занимает место без пользы.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-low">Низкий</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">inetpub.bat</td>
+                <td class="col-action" data-label="Что делает">Удаляет <code>%SystemDrive%\inetpub</code> (IIS, если есть).</td>
+                <td class="col-why" data-label="Зачем">Очистка логов IIS после удаления веб-сервера.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-med">Средний</span>. Не запускать, если IIS используется.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 4.4 Временные файлы -->
+        <div class="subsec">
+          <div class="subsec-head">
+            <h3>Временные файлы</h3>
+            <span class="count">~6 скриптов</span>
+          </div>
+          <p class="subsec-desc">
+            Очистка папок <code>Temp</code> пользовательского и системного, а также
+            <code>Prefetch</code> и <code>Windows.old</code>.
+          </p>
+          <table class="scripts-table">
+            <thead>
+              <tr>
+                <th>Имя</th>
+                <th>Что делает</th>
+                <th>Зачем</th>
+                <th>Риски</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-name" data-label="Имя">temp_all.bat</td>
+                <td class="col-action" data-label="Что делает">Весь Temp: user + Windows + drivers.</td>
+                <td class="col-why" data-label="Зачем">Полная чистка временных файлов в трёх папках одним запуском.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-low">Низкий</span>. Занятые процессами файлы пропустит.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">temp_user.bat</td>
+                <td class="col-action" data-label="Что делает">Удаляет <code>%Temp%</code> (пользовательский).</td>
+                <td class="col-why" data-label="Зачем">Самая «безопасная» часть Temp — без админ-прав в большинстве случаев.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-none">Безопасно</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">temp_windows.bat</td>
+                <td class="col-action" data-label="Что делает">Удаляет <code>%windir%\Temp</code>.</td>
+                <td class="col-why" data-label="Зачем">Системный Temp. Требует админ-прав.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-low">Низкий</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">temp_drivers.bat</td>
+                <td class="col-action" data-label="Что делает">Временные файлы драйверов.</td>
+                <td class="col-why" data-label="Зачем">Очистка «хвостов» от установки драйверов (NVIDIA, AMD, принтеры).</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-low">Низкий</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">prefetch.bat</td>
+                <td class="col-action" data-label="Что делает">Удаляет <code>%windir%\Prefetch\*</code>.</td>
+                <td class="col-why" data-label="Зачем">Windows пересоздаст Prefetch при запуске программ. Полезно после массового удаления софта.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-med">Средний</span>. Первые запуски программ будут медленнее.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">windows_old.bat</td>
+                <td class="col-action" data-label="Что делает">Удаляет папку <code>Windows.old</code> после обновления.</td>
+                <td class="col-why" data-label="Зачем">Освобождает 10–30 ГБ после крупного обновления Windows.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-high">Высокий</span>. После удаления нельзя откатить обновление.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 4.5 Корзина и загрузки -->
+        <div class="subsec">
+          <div class="subsec-head">
+            <h3>Корзина и загрузки</h3>
+            <span class="count">3 скрипта</span>
+          </div>
+          <p class="subsec-desc">
+            Очистка корзины на всех дисках и сброс счётчика скриншотов.
+            Внимание: <code>downloads.bat</code> удаляет пользовательские файлы!
+          </p>
+          <table class="scripts-table">
+            <thead>
+              <tr>
+                <th>Имя</th>
+                <th>Что делает</th>
+                <th>Зачем</th>
+                <th>Риски</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-name" data-label="Имя">recycle_bin.bat</td>
+                <td class="col-action" data-label="Что делает">Очищает <code>$Recycle.bin</code> на всех дисках (C, D, E, F, G, H).</td>
+                <td class="col-why" data-label="Зачем">Полная очистка корзины — не нужно открывать свойства каждого диска.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-med">Средний</span>. Файлы из корзины восстановить будет нельзя.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">downloads.bat</td>
+                <td class="col-action" data-label="Что делает">Очищает папку Загрузки текущего пользователя.</td>
+                <td class="col-why" data-label="Зачем">Массовая чистка загруженных инсталляторов и архивов.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-high">Высокий</span>. Удаляет пользовательские файлы без подтверждения!</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">screenshot_counter.bat</td>
+                <td class="col-action" data-label="Что делает">Сбрасывает счётчик скриншотов в реестре: <code>ScreenshotIndex=1</code>.</td>
+                <td class="col-why" data-label="Зачем">Если счётчик «убежал» вперёд после множества скриншотов и нумерация стала неудобной.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-none">Безопасно</span>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 4.6 Кэши приложений -->
+        <div class="subsec">
+          <div class="subsec-head">
+            <h3>Кэши приложений</h3>
+            <span class="count">5 скриптов</span>
+          </div>
+          <p class="subsec-desc">
+            Очистка кэша Discord, Steam, Epic Games, BlueStacks и всех браузеров
+            на основе Chromium/Firefox.
+          </p>
+          <table class="scripts-table">
+            <thead>
+              <tr>
+                <th>Имя</th>
+                <th>Что делает</th>
+                <th>Зачем</th>
+                <th>Риски</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-name" data-label="Имя">discord.bat</td>
+                <td class="col-action" data-label="Что делает">Кэш Discord: <code>%AppData%\discord\Cache</code>, <code>Code Cache</code>, <code>GPUCache</code>.</td>
+                <td class="col-why" data-label="Зачем">Discord на Electron копит гигабайты кэша. Чистка ускоряет запуск и освобождает место.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-low">Низкий</span>. Не трогает логин и настройки.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">steam.bat</td>
+                <td class="col-action" data-label="Что делает">Кэш Steam: <code>%LocalAppData%\Steam\htmlcache</code>, <code>appcache</code>, <code>logs</code>.</td>
+                <td class="col-why" data-label="Зачем">Если Steam тормозит при открытии библиотеки или магазине.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-low">Низкий</span>. Игры не затрагиваются.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">epic.bat</td>
+                <td class="col-action" data-label="Что делает">Кэш Epic Games Launcher.</td>
+                <td class="col-why" data-label="Зачем">Аналогично Steam — сброс веб-кэша лаунчера.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-low">Низкий</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">bluestacks_logs.bat</td>
+                <td class="col-action" data-label="Что делает">Логи BlueStacks.</td>
+                <td class="col-why" data-label="Зачем">Логи эмулятора занимают место и не удаляются автоматически.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-none">Безопасно</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">browsers.bat</td>
+                <td class="col-action" data-label="Что делает">Кэш всех браузеров: Chrome, Edge, Firefox, Yandex.</td>
+                <td class="col-why" data-label="Зачем">Массовая чистка кэша браузеров без открытия настроек каждого.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-med">Средний</span>. Закройте браузеры перед запуском! Не трогает пароли/куки.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 4.7 WinSxS -->
+        <div class="subsec">
+          <div class="subsec-head">
+            <h3>WinSxS</h3>
+            <span class="count">3 скрипта</span>
+          </div>
+          <p class="subsec-desc">
+            Управление хранилищем компонентов WinSxS через DISM. От анализа
+            (безопасно) до жёсткой очистки с ResetBase (нельзя откатить обновления).
+          </p>
+          <table class="scripts-table">
+            <thead>
+              <tr>
+                <th>Имя</th>
+                <th>Что делает</th>
+                <th>Зачем</th>
+                <th>Риски</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-name" data-label="Имя">winsxs_analyze.bat</td>
+                <td class="col-action" data-label="Что делает"><code>Dism /Online /Cleanup-Image /AnalyzeComponentStore</code>.</td>
+                <td class="col-why" data-label="Зачем">Анализ размера WinSxS (только чтение). Показывает, сколько можно освободить.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-none">Безопасно</span>. Ничего не удаляет.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">winsxs_cleanup.bat</td>
+                <td class="col-action" data-label="Что делает"><code>Dism /Online /Cleanup-Image /StartComponentCleanup</code>.</td>
+                <td class="col-why" data-label="Зачем">Удаляет старые версии компонентов. Освобождает 1–5 ГБ.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-med">Средний</span>. Нельзя откатить последнее обновление.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">winsxs_resetbase.bat</td>
+                <td class="col-action" data-label="Что делает">То же + <code>/ResetBase</code>.</td>
+                <td class="col-why" data-label="Зачем">Максимальная очистка WinSxS. Все предыдущие версии компонентов удаляются полностью.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-high">Высокий</span>. Нельзя откатить обновления после этого!</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 4.8 Прочее -->
+        <div class="subsec">
+          <div class="subsec-head">
+            <h3>Прочее</h3>
+            <span class="count">4 скрипта</span>
+          </div>
+          <p class="subsec-desc">
+            Служебные скрипты очистки: сброс catroot2, удаление дублей драйверов,
+            управление TRIM для SSD.
+          </p>
+          <table class="scripts-table">
+            <thead>
+              <tr>
+                <th>Имя</th>
+                <th>Что делает</th>
+                <th>Зачем</th>
+                <th>Риски</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-name" data-label="Имя">catroot2_reset.bat</td>
+                <td class="col-action" data-label="Что делает">Сброс <code>%windir%\system32\catroot2</code>.</td>
+                <td class="col-why" data-label="Зачем">Помогает при ошибках Windows Update 0x800F0922, 0x800F081F.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-low">Низкий</span>. Папка пересоздастся автоматически.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">driver_duplicates.bat</td>
+                <td class="col-action" data-label="Что делает">Удаляет дубликаты драйверов через <code>pnputil</code> (кодированный PowerShell внутри).</td>
+                <td class="col-why" data-label="Зачем">Если в Диспетчере устройств один и тот же адаптер виден несколько раз.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-med">Средний</span>. Удаляет старые версии драйверов, нужен бэкап.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">trim_on.bat</td>
+                <td class="col-action" data-label="Что делает">Включение TRIM для SSD: <code>fsutil behavior set DisableDeleteNotify 0</code>.</td>
+                <td class="col-why" data-label="Зачем">TRIM продлевает срок службы SSD и поддерживает скорость записи.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-none">Безопасно</span>. На HDD без эффекта.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">trim_off.bat</td>
+                <td class="col-action" data-label="Что делает">Отключение TRIM: <code>fsutil behavior set DisableDeleteNotify 1</code>.</td>
+                <td class="col-why" data-label="Зачем">Только для диагностики или в редких случаях двойного boot с macOS.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-med">Средний</span>. SSD будет деградировать быстрее.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           5. ИСПРАВЛЕНИЯ (fixes/, 49 скриптов)
+           ==================================================================== -->
+      <section id="fixes">
+        <h2>⚜️ Исправления <span class="chip-soft">fixes/ · 49 скриптов</span></h2>
+        <p>
+          Категория <code>fixes/</code> — диагностические и ремонтные скрипты.
+          Здесь живёт <code>sfc /scannow</code>, <code>DISM /RestoreHealth</code>,
+          <code>chkdsk /f /r</code>, сброс сети, реестра, служб, GPU и игр.
+          Многие скрипты работают от 10 до 30 минут (SFC, DISM, CHKDSK).
+        </p>
+
+        <div class="callout warn">
+          <span class="callout-icon">⚠️</span>
+          <div class="callout-body">
+            <div class="callout-title">Долгие операции</div>
+            <p>
+              <code>sfc.bat</code>, <code>dism.bat</code>, <code>sys_fix_all.bat</code>
+              и <code>chkdsk.bat</code> могут выполняться 10–30 минут. Во время работы
+              не закрывайте Anton Vampire и не выключайте компьютер.
+            </p>
+          </div>
+        </div>
+
+        <!-- 5.1 Системные проверки -->
+        <div class="subsec">
+          <div class="subsec-head">
+            <h3>Системные проверки</h3>
+            <span class="count">5 скриптов</span>
+          </div>
+          <p class="subsec-desc">
+            SFC и DISM — основные инструменты восстановления системных файлов
+            и образа Windows. От простого к комплексному.
+          </p>
+          <table class="scripts-table">
+            <thead>
+              <tr>
+                <th>Имя</th>
+                <th>Что делает</th>
+                <th>Зачем</th>
+                <th>Риски</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-name" data-label="Имя">sfc.bat</td>
+                <td class="col-action" data-label="Что делает"><code>sfc /scannow</code>.</td>
+                <td class="col-why" data-label="Зачем">Проверка целостности системных файлов (10–30 минут). Восстанавливает повреждённые файлы из кэша.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-none">Безопасно</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">dism.bat</td>
+                <td class="col-action" data-label="Что делает"><code>DISM /Online /Cleanup-Image /RestoreHealth</code>.</td>
+                <td class="col-why" data-label="Зачем">Восстановление образа Windows (10–30 минут). Скачивает повреждённые файлы с Windows Update.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-none">Безопасно</span>. Требует интернет.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">sys_sfc.bat</td>
+                <td class="col-action" data-label="Что делает">SFC + перезапуск служб.</td>
+                <td class="col-why" data-label="Зачем">SFC с последующим рестартом связанных служб — для комплексного ремонта.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-low">Низкий</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">sys_dism.bat</td>
+                <td class="col-action" data-label="Что делает">DISM + перезапуск служб.</td>
+                <td class="col-why" data-label="Зачем">DISM с последующим рестартом служб — закрепление результата.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-low">Низкий</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">sys_fix_all.bat</td>
+                <td class="col-action" data-label="Что делает">SFC + DISM + очистка + перезапуск служб.</td>
+                <td class="col-why" data-label="Зачем">Комплексный ремонт системы одним запуском. Длится 30–60 минут.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-med">Средний</span>. Долгая операция, не прерывать.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 5.2 Сеть -->
+        <div class="subsec">
+          <div class="subsec-head">
+            <h3>Сеть</h3>
+            <span class="count">8 скриптов</span>
+          </div>
+          <p class="subsec-desc">
+            Полный набор сетевых фиксов: от простого flushdns до жёсткого
+            сброса TCP/IP и Winsock.
+          </p>
+          <table class="scripts-table">
+            <thead>
+              <tr>
+                <th>Имя</th>
+                <th>Что делает</th>
+                <th>Зачем</th>
+                <th>Риски</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-name" data-label="Имя">net_dns_flush.bat</td>
+                <td class="col-action" data-label="Что делает"><code>ipconfig /flushdns</code>.</td>
+                <td class="col-why" data-label="Зачем">Сброс кэша DNS.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-none">Безопасно</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">net_dns_to_auto.bat</td>
+                <td class="col-action" data-label="Что делает">Сброс DNS на автоматический (DHCP).</td>
+                <td class="col-why" data-label="Зачем">Если вы ставили чужой DNS (1.1.1.1, 8.8.8.8) и теперь сайты не открываются.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-low">Низкий</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">net_ip_renew.bat</td>
+                <td class="col-action" data-label="Что делает"><code>ipconfig /release</code> + <code>/renew</code>.</td>
+                <td class="col-why" data-label="Зачем">Получение нового IP от DHCP. Лечит конфликт IP-адресов.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-low">Низкий</span>. Кратковременная потеря сети.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">net_tcpip_reset.bat</td>
+                <td class="col-action" data-label="Что делает"><code>netsh int ip reset</code>.</td>
+                <td class="col-why" data-label="Зачем">Сброс стека TCP/IP до состояния установки. Лечит «не работает интернет вообще».</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-med">Средний</span>. Требует перезагрузки. Сбрасывает статические IP.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">net_winsock_reset.bat</td>
+                <td class="col-action" data-label="Что делает"><code>netsh winsock reset</code>.</td>
+                <td class="col-why" data-label="Зачем">Помогает, если интернет пропал после удаления антивируса или VPN.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-med">Средний</span>. Требует перезагрузки.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">net_fix_all.bat</td>
+                <td class="col-action" data-label="Что делает">Все сетевые фиксы разом.</td>
+                <td class="col-why" data-label="Зачем">Комплексный сброс сети — для случаев, когда не ясно, какой именно фикс нужен.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-med">Средний</span>. Требует перезагрузки.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">network_reset.bat</td>
+                <td class="col-action" data-label="Что делает">Сброс сетевых адаптеров + служб.</td>
+                <td class="col-why" data-label="Зачем">Полный reset всех адаптеров и сетевых служб. Эквивалент «Сброс сети» в Параметрах.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-med">Средний</span>. Требует перезагрузки.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">network_wifi.bat</td>
+                <td class="col-action" data-label="Что делает">Восстановление Wi-Fi: запуск <code>WlanSvc</code>, <code>NlaSvc</code>, <code>Dhcp</code>, <code>RpcSs</code>.</td>
+                <td class="col-why" data-label="Зачем">Если Wi-Fi пропал, но адаптер виден. Перезапуск ключевых служб беспроводной сети.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-low">Низкий</span>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 5.3 Очистка после сбоев -->
+        <div class="subsec">
+          <div class="subsec-head">
+            <h3>Очистка после сбоев</h3>
+            <span class="count">~12 скриптов</span>
+          </div>
+          <p class="subsec-desc">
+            Очистка «хвостов» после аварийных завершений, BSOD и неудачных
+            обновлений. Многие пересекаются с cleaner/, но лежат тут для
+            контекста ремонта.
+          </p>
+          <table class="scripts-table">
+            <thead>
+              <tr>
+                <th>Имя</th>
+                <th>Что делает</th>
+                <th>Зачем</th>
+                <th>Риски</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-name" data-label="Имя">clean_crashdumps.bat</td>
+                <td class="col-action" data-label="Что делает">Дампы аварийных завершений.</td>
+                <td class="col-why" data-label="Зачем">Аналог <code>crash_dumps.bat</code> из cleaner/, но в контексте фиксов после BSOD.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-med">Средний</span>. Теряются дампы.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">clean_d3d_cache.bat</td>
+                <td class="col-action" data-label="Что делает">Кэш Direct3D.</td>
+                <td class="col-why" data-label="Зачем">Если D3D-приложения падают на старте или показывают артефакты.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-none">Безопасно</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">clean_delivery_optimization.bat</td>
+                <td class="col-action" data-label="Что делает">Кэш Delivery Optimization.</td>
+                <td class="col-why" data-label="Зачем">Сброс кэша P2P-доставки обновлений. Лечит ошибки 0x80D02002, 0x80D02006.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-low">Низкий</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">clean_indexeddb.bat</td>
+                <td class="col-action" data-label="Что делает">IndexedDB браузеров.</td>
+                <td class="col-why" data-label="Зачем">Если браузер падает или «тяжёлые» сайты (YouTube, Discord Web) работают нестабильно.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-med">Средний</span>. Теряются данные сайтов в IndexedDB.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">clean_prefetch.bat</td>
+                <td class="col-action" data-label="Что делает">Prefetch.</td>
+                <td class="col-why" data-label="Зачем">Сброс Prefetch после массовой переустановки софта.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-med">Средний</span>. Первые запуски дольше.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">clean_recycle.bat</td>
+                <td class="col-action" data-label="Что делает">Корзина.</td>
+                <td class="col-why" data-label="Зачем">Очистка корзины в контексте фиксов.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-med">Средний</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">clean_temp_user.bat</td>
+                <td class="col-action" data-label="Что делает">Временные файлы пользователя.</td>
+                <td class="col-why" data-label="Зачем">Сброс Temp после падения программ.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-none">Безопасно</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">clean_temp_windows.bat</td>
+                <td class="col-action" data-label="Что делает">Временные файлы Windows.</td>
+                <td class="col-why" data-label="Зачем">Сброс системного Temp.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-low">Низкий</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">clean_thumbs.bat</td>
+                <td class="col-action" data-label="Что делает">Миниатюры.</td>
+                <td class="col-why" data-label="Зачем">Сброс кэша миниатюр.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-none">Безопасно</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">clean_update_cache.bat</td>
+                <td class="col-action" data-label="Что делает">Кэш обновлений.</td>
+                <td class="col-why" data-label="Зачем">Сброс кэша Windows Update в контексте фиксов.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-low">Низкий</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">clean_wer.bat</td>
+                <td class="col-action" data-label="Что делает">Отчёты об ошибках.</td>
+                <td class="col-why" data-label="Зачем">Сброс очереди WER.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-low">Низкий</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">clear_logs.bat</td>
+                <td class="col-action" data-label="Что делает">Все логи.</td>
+                <td class="col-why" data-label="Зачем">Сборная чистка логов после фикса — для чистой диагностики.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-low">Низкий</span>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 5.4 Драйверы и устройства -->
+        <div class="subsec">
+          <div class="subsec-head">
+            <h3>Драйверы и устройства</h3>
+            <span class="count">3 скрипта</span>
+          </div>
+          <p class="subsec-desc">
+            Диагностика проблемных устройств и сброс BCD-таймеров.
+          </p>
+          <table class="scripts-table">
+            <thead>
+              <tr>
+                <th>Имя</th>
+                <th>Что делает</th>
+                <th>Зачем</th>
+                <th>Риски</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-name" data-label="Имя">devices.bat</td>
+                <td class="col-action" data-label="Что делает">Список проблемных устройств через PowerShell.</td>
+                <td class="col-why" data-label="Зачем">Показывает устройства с жёлтым треугольником в Диспетчере — без открытия devmgmt.msc.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-none">Безопасно</span>. Только чтение.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">ghost_devices.bat</td>
+                <td class="col-action" data-label="Что делает">Показывает скрытые/призрачные устройства (<code>devmgr_show_nonpresent_devices=1</code>).</td>
+                <td class="col-why" data-label="Зачем">Скрытые драйверы от отключённых USB-устройств, старых видеокарт. Можно удалить вручную.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-low">Низкий</span>. Только показ.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">bcd_timers.bat</td>
+                <td class="col-action" data-label="Что делает">Сброс BCD-таймеров: <code>useplatformclock</code>, <code>tscsyncpolicy</code>, <code>disabledynamictick</code>, <code>useplatformtick</code>.</td>
+                <td class="col-why" data-label="Зачем">Помогает при проблемах с задержкой после твиков HPET. Возвращает стандартное поведение таймеров.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-med">Средний</span>. Требует перезагрузки. Меняет поведение DPC/ISR.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 5.5 GPU и игры -->
+        <div class="subsec">
+          <div class="subsec-head">
+            <h3>GPU и игры</h3>
+            <span class="count">5 скриптов</span>
+          </div>
+          <p class="subsec-desc">
+            Фиксы производительности GPU, восстановление античитов и настройка
+            Control Flow Guard для Valorant.
+          </p>
+          <table class="scripts-table">
+            <thead>
+              <tr>
+                <th>Имя</th>
+                <th>Что делает</th>
+                <th>Зачем</th>
+                <th>Риски</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-name" data-label="Имя">gpu_fps.bat</td>
+                <td class="col-action" data-label="Что делает">Фикс FPS: сброс GPU-настроек.</td>
+                <td class="col-why" data-label="Зачем">Сброс «накрученных» твиков производительности видеокарты. Возврат к значениям по умолчанию.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-low">Низкий</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">hags.bat</td>
+                <td class="col-action" data-label="Что делает">Включение HAGS (Hardware Accelerated GPU Scheduling) через <code>HwSchMode=2</code>.</td>
+                <td class="col-why" data-label="Зачем">Снижает задержку GPU. Полезно для esports-игр с высокой частотой кадров.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-med">Средний</span>. На старых драйверах может вызвать фризы. Требует перезагрузки.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">shaders.bat</td>
+                <td class="col-action" data-label="Что делает">Очистка кэша шейдеров для текущего пользователя.</td>
+                <td class="col-why" data-label="Зачем">Аналог cleaner-скриптов шейдеров, но в контексте фиксов.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-none">Безопасно</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">fortnite_gta.bat</td>
+                <td class="col-action" data-label="Что делает">Восстановление античитов Fortnite (<code>BEService</code>, <code>EasyAntiCheat</code>) и Xbox-зависимостей.</td>
+                <td class="col-why" data-label="Зачем">Если Fortnite/Rockstar-игры не запускаются с ошибкой античита или «отсутствует Xbox-компонент».</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-low">Низкий</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">valorant.bat</td>
+                <td class="col-action" data-label="Что делает">Включение CFG (Control Flow Guard) через <code>Set-ProcessMitigation -System -Enable CFG</code>.</td>
+                <td class="col-why" data-label="Зачем">Нужно для запуска Valorant (Riot Vanguard требует CFG включённым).</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-low">Низкий</span>. Меняет системную политику mitigations.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 5.6 Службы и реестр -->
+        <div class="subsec">
+          <div class="subsec-head">
+            <h3>Службы и реестр</h3>
+            <span class="count">~10 скриптов</span>
+          </div>
+          <p class="subsec-desc">
+            Восстановление работы ключевых служб: звук, питание, Defender,
+            Microsoft Store, Windows Update, WMI.
+          </p>
+          <table class="scripts-table">
+            <thead>
+              <tr>
+                <th>Имя</th>
+                <th>Что делает</th>
+                <th>Зачем</th>
+                <th>Риски</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-name" data-label="Имя">audio_reset.bat</td>
+                <td class="col-action" data-label="Что делает">Перезапуск <code>audiosrv</code> + <code>AudioEndpointBuilder</code>.</td>
+                <td class="col-why" data-label="Зачем">Если пропал звук или «зависли» устройства воспроизведения. Не требует перезагрузки.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-none">Безопасно</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">mouse.bat</td>
+                <td class="col-action" data-label="Что делает">Отключение акселерации мыши: <code>MouseSpeed=0</code>, <code>MouseThreshold1/2=0</code> в HKCU.</td>
+                <td class="col-why" data-label="Зачем">Для игр, где важна точность (CS2, Valorant). «Чистое» движение мыши без ускорения.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-low">Низкий</span>. Обратимо через реестр.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">power.bat</td>
+                <td class="col-action" data-label="Что делает">Восстановление схем питания: <code>powercfg -restoredefaultschemes</code> + PPM-службы (<code>AmdPPM</code>, <code>IntelPPM</code>).</td>
+                <td class="col-why" data-label="Зачем">Если пропали стандартные схемы питания или «зависли» настройки процессора.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-med">Средний</span>. Сбрасывает все кастомные схемы питания.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">security.bat</td>
+                <td class="col-action" data-label="Что делает">Снятие блокировок Defender: удаление политик <code>DisableAntiSpyware</code>, <code>DisableRealtimeMonitoring</code>. Включение <code>wscsvc</code>, <code>WinDefend</code>.</td>
+                <td class="col-why" data-label="Зачем">Если твик «отключить Defender» оставил систему без защиты. Возврат к заводскому состоянию.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-low">Низкий</span>. Восстановление безопасности.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">store_fix.bat</td>
+                <td class="col-action" data-label="Что делает">Сброс Microsoft Store: перезапуск <code>AppXSvc</code>, <code>ClipSVC</code>, <code>LicenseManager</code>.</td>
+                <td class="col-why" data-label="Зачем">Если Store не открывается, не устанавливает приложения, ошибки лицензирования.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-low">Низкий</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">update_reset.bat</td>
+                <td class="col-action" data-label="Что делает">Сброс Windows Update: остановка <code>wuauserv</code>/<code>bits</code>/<code>cryptSvc</code>, удаление <code>SoftwareDistribution</code>, <code>catroot2</code>.</td>
+                <td class="col-why" data-label="Зачем">Лечит большинство ошибок Windows Update. Жёстче, чем <code>wu_datastore.bat</code> из cleaner/.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-med">Средний</span>. Полный сброс центра обновлений.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">wmi_reset.bat</td>
+                <td class="col-action" data-label="Что делает">Ремонт WMI: <code>winmgmt /salvagerepository</code>.</td>
+                <td class="col-why" data-label="Зачем">Если WMI-запросы падают, не работают PowerShell-команды <code>Get-WmiObject</code>, ошибки 0x80041003.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-med">Средний</span>. Долгая операция, может потребовать перезагрузки.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">password_scripts.bat</td>
+                <td class="col-action" data-label="Что делает">Отключение принудительной смены пароля: <code>net accounts /maxpwage:unlimited</code> + <code>Set-ExecutionPolicy Unrestricted</code>.</td>
+                <td class="col-why" data-label="Зачем">Для скриптов и автоматизации — пароль не «протухает», PowerShell-скрипты запускаются без подтверждения.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-high">Высокий</span>. Снижает безопасность системы.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">system_services.bat</td>
+                <td class="col-action" data-label="Что делает">Восстановление всех критичных служб.</td>
+                <td class="col-why" data-label="Зачем">Сброс служб к заводским значениям после агрессивных твиков.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-med">Средний</span>. Перезаписывает старт-типы служб.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">sys_services.bat</td>
+                <td class="col-action" data-label="Что делает">То же + перезапуск.</td>
+                <td class="col-why" data-label="Зачем">Восстановление служб с немедленным применением — без перезагрузки.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-med">Средний</span>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 5.7 Прочее -->
+        <div class="subsec">
+          <div class="subsec-head">
+            <h3>Прочее</h3>
+            <span class="count">6 скриптов</span>
+          </div>
+          <p class="subsec-desc">
+            Диагностика, анализ BSOD, проверка диска, восстановление UI и сброс
+            Store/кэша обновлений.
+          </p>
+          <table class="scripts-table">
+            <thead>
+              <tr>
+                <th>Имя</th>
+                <th>Что делает</th>
+                <th>Зачем</th>
+                <th>Риски</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-name" data-label="Имя">auto_analysis.bat</td>
+                <td class="col-action" data-label="Что делает">Диагностика: показывает CPU, GPU, RAM, диск, температуру.</td>
+                <td class="col-why" data-label="Зачем">Быстрый «снапшот» системы перед твикингом — видно, что нагружено.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-none">Безопасно</span>. Только чтение.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">bsod_logs.bat</td>
+                <td class="col-action" data-label="Что делает">Анализ BSOD-дампов.</td>
+                <td class="col-why" data-label="Зачем">Показывает драйвер/модуль, вызвавший синий экран. Помогает локализовать проблему.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-none">Безопасно</span>. Только чтение.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">chkdsk.bat</td>
+                <td class="col-action" data-label="Что делает">Проверка диска: <code>chkdsk /f /r</code>.</td>
+                <td class="col-why" data-label="Зачем">Поиск и восстановление битых секторов. Лечит ошибки «CRC failed», «Disk read error».</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-med">Средний</span>. Требует перезагрузки. Длится 1–12 часов.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">ui_fonts.bat</td>
+                <td class="col-action" data-label="Что делает">Восстановление шрифтов и UI.</td>
+                <td class="col-why" data-label="Зачем">Если интерфейс «поплыл», шрифты слетели, текст отображается квадратами.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-low">Низкий</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">sys_store_reset.bat</td>
+                <td class="col-action" data-label="Что делает">Полный сброс Store.</td>
+                <td class="col-why" data-label="Зачем">Жёстче, чем <code>store_fix.bat</code> — сброс кэша, лицензий, перерегистрация пакетов.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-med">Средний</span>. Сбрасывает кэш Store и лицензии.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">sys_update_cache.bat</td>
+                <td class="col-action" data-label="Что делает">Очистка кэша обновлений.</td>
+                <td class="col-why" data-label="Зачем">Комбинированная чистка кэша WU в контексте фиксов.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-low">Низкий</span>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           6. УДАЛЕНИЕ ПРИЛОЖЕНИЙ (remove_apps/, 36 скриптов)
+           ==================================================================== -->
+      <section id="remove-apps">
+        <h2>🗑 Удаление приложений <span class="chip-soft">remove_apps/ · 36 скриптов</span></h2>
+        <p>
+          Категория <code>remove_apps/</code> — полное или частичное удаление
+          встроенных приложений Windows: Defender, Edge, OneDrive, Copilot, Xbox,
+          WSL, IE, Notepad, WMP, Remote Desktop. Многие скрипты требуют
+          <strong>NSudoLG.exe</strong> (TrustedInstaller), потому что системные
+          файлы защищены даже от админа.
+        </p>
+
+        <div class="callout danger">
+          <span class="callout-icon">🩸</span>
+          <div class="callout-body">
+            <div class="callout-title">Необратимые операции</div>
+            <p>
+              Скрипты с суффиксом <code>_hard</code> удаляют файлы физически через
+              NSudoLG. Возврат возможен только через <code>restore_*</code> или
+              SFC/DISM. Перед запуском убедитесь, что понимаете последствия.
+            </p>
+          </div>
+        </div>
+
+        <!-- 6.1 Defender -->
+        <div class="subsec">
+          <div class="subsec-head">
+            <h3>Defender</h3>
+            <span class="count">4 скрипта</span>
+          </div>
+          <p class="subsec-desc">
+            Отключение и хардкорное удаление Windows Defender. От обратимого
+            (через политики) до полного удаления системных файлов.
+          </p>
+          <table class="scripts-table">
+            <thead>
+              <tr>
+                <th>Имя</th>
+                <th>Что делает</th>
+                <th>Зачем</th>
+                <th>Риски</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-name" data-label="Имя">defender_off.bat</td>
+                <td class="col-action" data-label="Что делает">Отключение через политики (обратимо): <code>DisableAntiSpyware=1</code>, <code>DisableAntiVirus=1</code>, остановка служб <code>WinDefend</code>, <code>WdNisSvc</code>, <code>Sense</code>, <code>wscsvc</code>.</td>
+                <td class="col-why" data-label="Зачем">Если нужен сторонний антивирус, и Defender мешает. Обратимо через <code>defender_back.bat</code>.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-high">Высокий</span>. Система остаётся без защиты.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">defender_back.bat</td>
+                <td class="col-action" data-label="Что делает">Возврат: снятие политик, запуск служб.</td>
+                <td class="col-why" data-label="Зачем">Восстановление Defender после <code>defender_off.bat</code>.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-none">Безопасно</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">defender_hard.bat</td>
+                <td class="col-action" data-label="Что делает">Хардкорное удаление через NSudoLG (<code>takeown</code>, <code>icacls</code>, удаление файлов в <code>Program Files</code>/<code>ProgramData</code>).</td>
+                <td class="col-why" data-label="Зачем">Полное удаление Defender с диска. Для систем, где планируется только сторонний антивирус.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-high">Очень высокий</span>. Без SFC/DISM не вернуть.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">defender_xos.bat</td>
+                <td class="col-action" data-label="Что делает">Вариант от XOS-сборки.</td>
+                <td class="col-why" data-label="Зачем">Альтернативная последовательность удаления из XOS-профиля.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-high">Очень высокий</span>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 6.2 Edge -->
+        <div class="subsec">
+          <div class="subsec-head">
+            <h3>Edge</h3>
+            <span class="count">6 скриптов</span>
+          </div>
+          <p class="subsec-desc">
+            Удаление Microsoft Edge и WebView2. Внимание: полное удаление
+            WebView2 сломает Teams, Widgets, Office Web.
+          </p>
+          <table class="scripts-table">
+            <thead>
+              <tr>
+                <th>Имя</th>
+                <th>Что делает</th>
+                <th>Зачем</th>
+                <th>Риски</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-name" data-label="Имя">edge_appx_only.bat</td>
+                <td class="col-action" data-label="Что делает">Удаление только AppX-пакета Edge через <code>Remove-AppxPackage</code>.</td>
+                <td class="col-why" data-label="Зачем">WebView2 НЕ трогает — Teams/Widgets продолжат работать. Безопасный способ убрать браузер Edge.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-low">Низкий</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">edge_block_only.bat</td>
+                <td class="col-action" data-label="Что делает">Блокировка Edge через реестр (без удаления).</td>
+                <td class="col-why" data-label="Зачем">Edge остаётся на диске, но не запускается. Применяется, если Windows упорно открывает ссылки в Edge.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-low">Низкий</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">edge_xos.bat</td>
+                <td class="col-action" data-label="Что делает">Вариант от XOS-сборки.</td>
+                <td class="col-why" data-label="Зачем">Альтернативный набор команд.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-med">Средний</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">edge_sos.bat</td>
+                <td class="col-action" data-label="Что делает">Вариант от SOS-сборки.</td>
+                <td class="col-why" data-label="Зачем">Ещё один профиль удаления.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-med">Средний</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">edge_vainos.bat</td>
+                <td class="col-action" data-label="Что делает">Вариант от VainOS-сборки.</td>
+                <td class="col-why" data-label="Зачем">Профиль VainOS.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-med">Средний</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">edge_webview2_full.bat</td>
+                <td class="col-action" data-label="Что делает">Полное удаление WebView2.</td>
+                <td class="col-why" data-label="Зачем">Максимальная очистка компонентов Edge. Освобождает место.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-high">Высокий</span>. Сломает Teams, Widgets, Office Web!</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">edge_webview2_hard.bat</td>
+                <td class="col-action" data-label="Что делает">Хардкорное удаление WebView2 через NSudoLG.</td>
+                <td class="col-why" data-label="Зачем">Жёстче, чем <code>edge_webview2_full.bat</code> — удаляет системные файлы.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-high">Очень высокий</span>. Сломает Teams/Widgets/Office.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 6.3 OneDrive -->
+        <div class="subsec">
+          <div class="subsec-head">
+            <h3>OneDrive</h3>
+            <span class="count">7 скриптов</span>
+          </div>
+          <p class="subsec-desc">
+            Удаление OneDrive — от хардкорного до оптимизации без удаления.
+            Включает варианты от разных сборок.
+          </p>
+          <table class="scripts-table">
+            <thead>
+              <tr>
+                <th>Имя</th>
+                <th>Что делает</th>
+                <th>Зачем</th>
+                <th>Риски</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-name" data-label="Имя">onedrive_hard.bat</td>
+                <td class="col-action" data-label="Что делает">Хардкорное удаление: убийство процессов, <code>takeown</code>, <code>icacls</code>, WinSxS, политики, очистка HKCU.</td>
+                <td class="col-why" data-label="Зачем">Полное удаление OneDrive со всеми следами в реестре и WinSxS.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-high">Высокий</span>. Локальные файлы OneDrive могут быть потеряны.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">onedrive_atlas.bat</td>
+                <td class="col-action" data-label="Что делает">Вариант от AtlasOS-сборки.</td>
+                <td class="col-why" data-label="Зачем">Профиль AtlasOS.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-high">Высокий</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">onedrive_sos.bat</td>
+                <td class="col-action" data-label="Что делает">Вариант от SOS-сборки.</td>
+                <td class="col-why" data-label="Зачем">Профиль SOS.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-high">Высокий</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">onedrive_vainos.bat</td>
+                <td class="col-action" data-label="Что делает">Вариант от VainOS-сборки.</td>
+                <td class="col-why" data-label="Зачем">Профиль VainOS.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-high">Высокий</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">onedrive_xos.bat</td>
+                <td class="col-action" data-label="Что делает">Вариант от XOS-сборки.</td>
+                <td class="col-why" data-label="Зачем">Профиль XOS.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-high">Высокий</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">onedrive_martyfiles.bat</td>
+                <td class="col-action" data-label="Что делает">Вариант от MartyFiles-сборки.</td>
+                <td class="col-why" data-label="Зачем">Профиль MartyFiles.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-high">Высокий</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">onedrive_cleanup.bat</td>
+                <td class="col-action" data-label="Что делает">Зачистка следов после удаления OneDrive.</td>
+                <td class="col-why" data-label="Зачем">Удаляет остаточные ключи реестра, пустые папки, ссылки в навигации Проводника.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-low">Низкий</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">onedrive_optimizer.bat</td>
+                <td class="col-action" data-label="Что делает">Оптимизация (без удаления).</td>
+                <td class="col-why" data-label="Зачем">Если OneDrive нужен, но хочется уменьшить нагрузку: отключение автозапуска, телеметрии, фоновой синхронизации.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-low">Низкий</span>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 6.4 Прочие приложения -->
+        <div class="subsec">
+          <div class="subsec-head">
+            <h3>Прочие приложения</h3>
+            <span class="count">19 скриптов</span>
+          </div>
+          <p class="subsec-desc">
+            Удаление и восстановление Copilot, Photos, Teams, Mixed Reality,
+            Xbox, WSL, IE, Notepad, WMP, Remote Desktop, WebView2 (без Edge).
+          </p>
+          <table class="scripts-table">
+            <thead>
+              <tr>
+                <th>Имя</th>
+                <th>Что делает</th>
+                <th>Зачем</th>
+                <th>Риски</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-name" data-label="Имя">copilot.bat</td>
+                <td class="col-action" data-label="Что делает">Удаление Microsoft Copilot.</td>
+                <td class="col-why" data-label="Зачем">Отключение AI-ассистента в Windows 11.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-low">Низкий</span>. Обратимо.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">restore_сopilot.bat</td>
+                <td class="col-action" data-label="Что делает">Возврат Microsoft Copilot.</td>
+                <td class="col-why" data-label="Зачем">Восстановление после <code>copilot.bat</code>.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-none">Безопасно</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">microsoft_photos.bat</td>
+                <td class="col-action" data-label="Что делает">Удаление Photos с заменой на классический Photo Viewer.</td>
+                <td class="col-why" data-label="Зачем">Возврат к привычному Windows Photo Viewer вместо UWP-Photos.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-low">Низкий</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">microsoft_teams.bat</td>
+                <td class="col-action" data-label="Что делает">Удаление Teams.</td>
+                <td class="col-why" data-label="Зачем">Teams UWP занимает место и фоновые процессы, даже если не используется.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-low">Низкий</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">mixed_reality_portal.bat</td>
+                <td class="col-action" data-label="Что делает">Удаление Mixed Reality Portal.</td>
+                <td class="col-why" data-label="Зачем">Если у вас нет VR-гарнитуры Windows Mixed Reality.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-low">Низкий</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">xbox.bat</td>
+                <td class="col-action" data-label="Что делает">Удаление Xbox-приложений.</td>
+                <td class="col-why" data-label="Зачем">Xbox Game Bar, Console Companion и сопутствующие — освобождает несколько сотен МБ.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-med">Средний</span>. Может сломать запись клипов (Win+G).</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">wsl.bat</td>
+                <td class="col-action" data-label="Что делает">Удаление WSL (Windows Subsystem for Linux).</td>
+                <td class="col-why" data-label="Зачем">Если вы не используете WSL для Linux-окружения.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-med">Средний</span>. Удаляет все дистрибутивы Linux.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">restore_wsl.bat</td>
+                <td class="col-action" data-label="Что делает">Возврат WSL.</td>
+                <td class="col-why" data-label="Зачем">Восстановление после <code>wsl.bat</code>.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-none">Безопасно</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">internet_explorer.bat</td>
+                <td class="col-action" data-label="Что делает">Удаление IE через DISM.</td>
+                <td class="col-why" data-label="Зачем">IE официально устарел, но компонент остаётся в системе. Удаление через DISM — самый чистый способ.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-low">Низкий</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">restore_internet_explorer.bat</td>
+                <td class="col-action" data-label="Что делает">Возврат IE через DISM.</td>
+                <td class="col-why" data-label="Зачем">Восстановление IE для legacy-приложений.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-none">Безопасно</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">notepad.bat</td>
+                <td class="col-action" data-label="Что делает">Удаление UWP Notepad.</td>
+                <td class="col-why" data-label="Зачем">Если предпочитаете классический Notepad (notepad.exe из System32) или сторонний редактор.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-low">Низкий</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">restore_notepad.bat</td>
+                <td class="col-action" data-label="Что делает">Возврат UWP Notepad.</td>
+                <td class="col-why" data-label="Зачем">Восстановление после <code>notepad.bat</code>.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-none">Безопасно</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">windows_media_player.bat</td>
+                <td class="col-action" data-label="Что делает">Удаление WMP.</td>
+                <td class="col-why" data-label="Зачем">WMP устарел; если установлен VLC/mpv, WMP не нужен.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-low">Низкий</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">restore_windows_media_player.bat</td>
+                <td class="col-action" data-label="Что делает">Возврат WMP.</td>
+                <td class="col-why" data-label="Зачем">Восстановление WMP для legacy-приложений.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-none">Безопасно</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">rdp_mstsc.bat</td>
+                <td class="col-action" data-label="Что делает">Удаление Remote Desktop (mstsc).</td>
+                <td class="col-why" data-label="Зачем">Если не используете RDP-клиент и хотите освободить место.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-med">Средний</span>. Нельзя будет подключаться к RDP-серверам.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">rdp_mstsc_off.bat</td>
+                <td class="col-action" data-label="Что делает">Отключение Remote Desktop.</td>
+                <td class="col-why" data-label="Зачем">Запрет входящих RDP-подключений к этой машине.</td>
+                <td class="col-risk" data-label="Риски"><span class="risk-low">Низкий</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Имя">webview2_only.bat</td>
+                <td class="col-action" data-label="Что делает">Удаление только WebView2 (без Edge).</td>
+                <td class="col-why" data-label="Зачем">Если Edge нужен, а WebView2 — нет. <strong>Сломает Teams/Widgets/Office Web!</strong></td>
+                <td class="col-risk" data-label="Риски"><span class="risk-high">Высокий</span>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           7. УДАЛЕНИЕ КОМПОНЕНТОВ (remove_components/, 9+8 скриптов)
+           ==================================================================== -->
+      <section id="remove-components">
+        <h2>🧩 Удаление компонентов <span class="chip-soft">remove_components/ · 9 + 8 скриптов</span></h2>
+        <p>
+          Категория <code>remove_components/</code> — удаление опциональных
+          компонентов Windows через <code>dism /Online /Remove-Capability</code>.
+          Каждый скрипт удаления имеет парный <code>restore/</code> для возврата
+          компонента.
+        </p>
+
+        <div class="callout info">
+          <span class="callout-icon">ℹ️</span>
+          <div class="callout-body">
+            <div class="callout-title">Как это работает</div>
+            <p>
+              DISM <code>Remove-Capability</code> удаляет компонент «по-настоящему»
+              (не просто отключает), освобождая место. Для возврата используется
+              <code>Add-Capability</code> — Windows скачает компонент с Windows Update.
+            </p>
+          </div>
+        </div>
+
+        <div class="subsec">
+          <div class="subsec-head">
+            <h3>Список компонентов</h3>
+            <span class="count">9 пар (удаление + restore)</span>
+          </div>
+          <table class="scripts-table">
+            <thead>
+              <tr>
+                <th>Скрипт</th>
+                <th>Парный restore</th>
+                <th>Что удаляет</th>
+                <th>Зачем</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-name" data-label="Скрипт">extended_wallpapers.bat</td>
+                <td class="col-name" data-label="restore">restore/extended_wallpapers.bat</td>
+                <td class="col-action" data-label="Что удаляет">Расширенные обои Windows.</td>
+                <td class="col-why" data-label="Зачем">Если используете только свои обои — встроенные не нужны.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Скрипт">hello_face.bat</td>
+                <td class="col-name" data-label="restore">restore/hello_face.bat</td>
+                <td class="col-action" data-label="Что удаляет">Windows Hello (распознавание лиц).</td>
+                <td class="col-why" data-label="Зачем">Если нет веб-камеры с IR-датчиком или не используете вход по лицу.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Скрипт">math_recognizer.bat</td>
+                <td class="col-name" data-label="restore">restore/math_recognizer.bat</td>
+                <td class="col-action" data-label="Что удаляет">Распознавание математических формул.</td>
+                <td class="col-why" data-label="Зачем">Компонент для Ink-приложений. Если не рисуете формулы стилусом — не нужен.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Скрипт">openssh_client.bat</td>
+                <td class="col-name" data-label="restore">restore/openssh_client.bat</td>
+                <td class="col-action" data-label="Что удаляет">OpenSSH-клиент.</td>
+                <td class="col-why" data-label="Зачем">Если используете сторонний SSH-клиент (PuTTY, MobaXterm).</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Скрипт">powershell_ise.bat</td>
+                <td class="col-name" data-label="restore">restore/powershell_ise.bat</td>
+                <td class="col-action" data-label="Что удаляет">PowerShell ISE (старая среда).</td>
+                <td class="col-why" data-label="Зачем">ISE устарел и не развивается. Современный вариант — VS Code + PowerShell extension.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Скрипт">print_management_console.bat</td>
+                <td class="col-name" data-label="restore">restore/print_management_console.bat</td>
+                <td class="col-action" data-label="Что удаляет">Консоль управления печатью.</td>
+                <td class="col-why" data-label="Зачем">Если нет принтеров или они управляются через Параметры.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Скрипт">steps_recorder.bat</td>
+                <td class="col-name" data-label="restore">restore/steps_recorder.bat</td>
+                <td class="col-action" data-label="Что удаляет">Steps Recorder (<code>psr.exe</code>).</td>
+                <td class="col-why" data-label="Зачем">Устаревший инструмент записи шагов для воспроизведения багов.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Скрипт">vbscript.bat</td>
+                <td class="col-name" data-label="restore">restore/vbscipt.bat</td>
+                <td class="col-action" data-label="Что удаляет">VBScript.</td>
+                <td class="col-why" data-label="Зачем">VBScript устарел и представляет угрозу безопасности. Если не нужны legacy-скрипты — удалить.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="callout warn">
+            <span class="callout-icon">⚠️</span>
+            <div class="callout-body">
+              <div class="callout-title">Опечатка в имени restore-скрипта для VBScript</div>
+              <p>
+                Парный restore-скрипт называется <code>restore/vbscipt.bat</code>
+                (опечатка: пропущена буква <code>r</code> — <code>vbscipt</code>
+                вместо <code>vbscript</code>). Это намеренно сохранено для
+                совместимости с уже существующими JSON-каталогами. Не переименовывать!
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           8. БЕЗОПАСНОСТЬ (security/, 17 файлов)
+           ==================================================================== -->
+      <section id="security">
+        <h2>🛡 Безопасность <span class="chip-soft">security/ · 17 файлов</span></h2>
+        <p>
+          Категория <code>security/</code> — подсистема аудита безопасности.
+          Состоит из 3 независимых проверок (security/privacy/comfort),
+          PowerShell-аудита брандмауэра и 13 JS-модулей для интерфейса.
+        </p>
+
+        <div class="highlight">
+          <div class="highlight-text">
+            <h3>Три оси аудита</h3>
+            <p>
+              Anton Vampire оценивает систему с трёх сторон: <strong>безопасность</strong>
+              (что защищено), <strong>приватность</strong> (что собирается) и
+              <strong>удобство</strong> (что отключено ради комфорта). Каждый аудит
+              выводит результат в машиночитаемом формате, который парсится JS-модулями.
+            </p>
+            <p>
+              Это позволяет видеть «обратную сторону» каждого твика: то, что повышает
+              удобство, часто понижает безопасность.
+            </p>
+          </div>
+          <div class="highlight-visual">
+<span class="muted"># 3 независимых аудита</span>
+<span class="accent">security-check.bat</span>  <span class="ok">→</span> 21 пункт защиты
+<span class="accent">privacy-check.bat</span>   <span class="ok">→</span> 14 пунктов приватности
+<span class="accent">comfort-check.bat</span>   <span class="ok">→</span> 13 пунктов удобства
+
+<span class="muted"># PowerShell-аудит брандмауэра</span>
+<span class="accent">firewall-audit.ps1</span>  <span class="ok">→</span> профили + правила
+
+<span class="muted"># JS-модули (UI)</span>
+<span class="accent">13 файлов .js</span>       <span class="ok">→</span> панели, отчёты, toggles
+          </div>
+        </div>
+
+        <!-- 8.1 BAT-скрипты аудита -->
+        <div class="subsec">
+          <div class="subsec-head">
+            <h3>BAT-скрипты аудита</h3>
+            <span class="count">3 скрипта</span>
+          </div>
+          <p class="subsec-desc">
+            Основные аудиты защиты, приватности и удобства. Каждый выводит результат
+            в формате <code>ITEM|...|...</code>, который парсится JS-панелями.
+          </p>
+
+          <h4>security-check.bat <span class="chip-soft">278 строк</span></h4>
+          <p>
+            Аудит уровня защиты. Проверяет <strong>21 пункт</strong>: брандмауэр,
+            Defender real-time, UAC, SmartScreen, BitLocker, DEP/ASLR/SEHOP, LSA,
+            SMBv1, автозапуск, удалённый реестр, PowerShell v2, Telnet, WDigest,
+            ICMP, LLMNR/NetBIOS.
+          </p>
+          <p>Формат вывода: <code>ITEM|severity|id|name|result|expected</code>. Считает score: Passed/Low/Medium/High.</p>
+          <div class="audit-block">
+            <div class="audit-head"><span>Пример вывода</span><span class="label">security-check.bat</span></div>
+            <span class="line"><span class="field-pipe">ITEM|</span><span class="field-sev high">High</span><span class="field-pipe">|</span><span class="field-id">fw_domain</span><span class="field-pipe">|</span><span class="field-name">Firewall (Domain)</span><span class="field-pipe">|</span><span class="field-res">OFF</span><span class="field-pipe">|</span><span class="field-exp">ON</span></span>
+            <span class="line"><span class="field-pipe">ITEM|</span><span class="field-sev low">Low</span><span class="field-pipe">|</span><span class="field-id">uac_level</span><span class="field-pipe">|</span><span class="field-name">UAC level</span><span class="field-pipe">|</span><span class="field-res ok">AlwaysNotify</span><span class="field-pipe">|</span><span class="field-exp">AlwaysNotify</span></span>
+            <span class="line"><span class="field-pipe">ITEM|</span><span class="field-sev">Medium</span><span class="field-pipe">|</span><span class="field-id">defender_rt</span><span class="field-pipe">|</span><span class="field-name">Defender Real-time</span><span class="field-pipe">|</span><span class="field-res">DISABLED</span><span class="field-pipe">|</span><span class="field-exp">ON</span></span>
+            <span class="line"><span class="field-pipe">ITEM|</span><span class="field-sev high">High</span><span class="field-pipe">|</span><span class="field-id">smb1</span><span class="field-pipe">|</span><span class="field-name">SMBv1 protocol</span><span class="field-pipe">|</span><span class="field-res ok">DISABLED</span><span class="field-pipe">|</span><span class="field-exp">DISABLED</span></span>
+            <span class="line"><span class="field-pipe">SCORE|Passed=12|Low=3|Medium=4|High=2</span></span>
+          </div>
+
+          <h4>privacy-check.bat <span class="chip-soft">136 строк</span></h4>
+          <p>
+            Аудит приватности. <strong>14 проверок</strong>: телеметрия
+            (<code>AllowTelemetry=0</code>), <code>DiagTrack</code>,
+            <code>dmwappushservice</code>, рекламный ID, локация, Cortana,
+            Xbox-телеметрия, рукописный ввод, и т.д.
+          </p>
+          <p>Формат вывода: <code>P|id|name|result|expected|severity</code>.</p>
+          <div class="audit-block">
+            <div class="audit-head"><span>Пример вывода</span><span class="label">privacy-check.bat</span></div>
+            <span class="line"><span class="field-pipe">P|</span><span class="field-id">telemetry</span><span class="field-pipe">|</span><span class="field-name">AllowTelemetry</span><span class="field-pipe">|</span><span class="field-res ok">0</span><span class="field-pipe">|</span><span class="field-exp">0</span><span class="field-pipe">|</span><span class="field-sev low">Low</span></span>
+            <span class="line"><span class="field-pipe">P|</span><span class="field-id">diagtrack</span><span class="field-pipe">|</span><span class="field-name">DiagTrack service</span><span class="field-pipe">|</span><span class="field-res ok">STOPPED</span><span class="field-pipe">|</span><span class="field-exp">STOPPED</span><span class="field-pipe">|</span><span class="field-sev low">Low</span></span>
+            <span class="line"><span class="field-pipe">P|</span><span class="field-id">advertising_id</span><span class="field-pipe">|</span><span class="field-name">Advertising ID</span><span class="field-pipe">|</span><span class="field-res">ENABLED</span><span class="field-pipe">|</span><span class="field-exp">DISABLED</span><span class="field-pipe">|</span><span class="field-sev">Medium</span></span>
+            <span class="line"><span class="field-pipe">P|</span><span class="field-id">cortana</span><span class="field-pipe">|</span><span class="field-name">Cortana</span><span class="field-pipe">|</span><span class="field-res ok">DISABLED</span><span class="field-pipe">|</span><span class="field-exp">DISABLED</span><span class="field-pipe">|</span><span class="field-sev low">Low</span></span>
+          </div>
+
+          <h4>comfort-check.bat <span class="chip-soft">153 строки</span></h4>
+          <p>
+            Аудит удобства (зеркало безопасности). <strong>13 проверок</strong>: что
+            отключено ради удобства (брандмауэр, Defender, UAC, SmartScreen,
+            BitLocker, и т.д.) — те же пункты, что в <code>security-check</code>,
+            но с обратной семантикой.
+          </p>
+          <p>Формат вывода: <code>C|id|name|result|expected|severity|reason</code>.</p>
+          <div class="audit-block">
+            <div class="audit-head"><span>Пример вывода</span><span class="label">comfort-check.bat</span></div>
+            <span class="line"><span class="field-pipe">C|</span><span class="field-id">fw_off</span><span class="field-pipe">|</span><span class="field-name">Firewall disabled</span><span class="field-pipe">|</span><span class="field-res ok">YES</span><span class="field-pipe">|</span><span class="field-exp">YES</span><span class="field-pipe">|</span><span class="field-sev low">Low</span><span class="field-pipe">|</span><span class="field-exp">Нет фильтрации трафика</span></span>
+            <span class="line"><span class="field-pipe">C|</span><span class="field-id">defender_off</span><span class="field-pipe">|</span><span class="field-name">Defender disabled</span><span class="field-pipe">|</span><span class="field-res ok">YES</span><span class="field-pipe">|</span><span class="field-exp">YES</span><span class="field-pipe">|</span><span class="field-sev">Medium</span><span class="field-pipe">|</span><span class="field-exp">Нет фоновой проверки</span></span>
+            <span class="line"><span class="field-pipe">C|</span><span class="field-id">uac_off</span><span class="field-pipe">|</span><span class="field-name">UAC disabled</span><span class="field-pipe">|</span><span class="field-res">NO</span><span class="field-pipe">|</span><span class="field-exp">YES</span><span class="field-pipe">|</span><span class="field-sev low">Low</span><span class="field-pipe">|</span><span class="field-exp">Диалоги повышения остаются</span></span>
+          </div>
+        </div>
+
+        <!-- 8.2 PowerShell-скрипт -->
+        <div class="subsec">
+          <div class="subsec-head">
+            <h3>PowerShell-скрипт</h3>
+            <span class="count">1 файл</span>
+          </div>
+          <p class="subsec-desc">
+            Аудит брандмауэра через нативные командлеты Windows.
+          </p>
+          <h4>firewall-audit.ps1 <span class="chip-soft">56 строк</span></h4>
+          <p>
+            Аудит брандмауэра через <code>Get-NetFirewallProfile</code>,
+            <code>Get-NetFirewallRule</code>. Проверяет:
+          </p>
+          <ul>
+            <li>состояние профилей (Domain/Private/Public);</li>
+            <li>активные правила (inbound/outbound);</li>
+            <li>блокировку входящих по умолчанию.</li>
+          </ul>
+          <p>Формат вывода: <code>ITEM|name|result|expected|severity</code>.</p>
+          <div class="audit-block">
+            <div class="audit-head"><span>Пример вывода</span><span class="label">firewall-audit.ps1</span></div>
+            <span class="line"><span class="field-pipe">ITEM|</span><span class="field-name">Profile: Domain</span><span class="field-pipe">|</span><span class="field-res ok">Enabled</span><span class="field-pipe">|</span><span class="field-exp">Enabled</span><span class="field-pipe">|</span><span class="field-sev low">Low</span></span>
+            <span class="line"><span class="field-pipe">ITEM|</span><span class="field-name">Profile: Private</span><span class="field-pipe">|</span><span class="field-res ok">Enabled</span><span class="field-pipe">|</span><span class="field-exp">Enabled</span><span class="field-pipe">|</span><span class="field-sev low">Low</span></span>
+            <span class="line"><span class="field-pipe">ITEM|</span><span class="field-name">Profile: Public</span><span class="field-pipe">|</span><span class="field-res">Disabled</span><span class="field-pipe">|</span><span class="field-exp">Enabled</span><span class="field-pipe">|</span><span class="field-sev high">High</span></span>
+            <span class="line"><span class="field-pipe">ITEM|</span><span class="field-name">Default Inbound: Public</span><span class="field-pipe">|</span><span class="field-res ok">Block</span><span class="field-pipe">|</span><span class="field-exp">Block</span><span class="field-pipe">|</span><span class="field-sev low">Low</span></span>
+            <span class="line"><span class="field-pipe">ITEM|</span><span class="field-name">Active inbound rules</span><span class="field-pipe">|</span><span class="field-res ok">347</span><span class="field-pipe">|</span><span class="field-exp">N/A</span><span class="field-pipe">|</span><span class="field-sev low">Low</span></span>
+          </div>
+        </div>
+
+        <!-- 8.3 JS-модули -->
+        <div class="subsec">
+          <div class="subsec-head">
+            <h3>JS-модули</h3>
+            <span class="count">13 файлов</span>
+          </div>
+          <p class="subsec-desc">
+            JS-модули вкладки «Безопасность» — отвечают за интерфейс, парсинг
+            вывода BAT-аудитов, генерацию отчётов и применение security-твиков.
+          </p>
+          <table class="scripts-table">
+            <thead>
+              <tr>
+                <th>Файл</th>
+                <th>Назначение</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-name" data-label="Файл">index.js</td>
+                <td class="col-action" data-label="Назначение">Точка входа вкладки «Безопасность». Инициализирует панели, загружает состояние.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Файл">audit-shared.js</td>
+                <td class="col-action" data-label="Назначение">Общие функции аудита: парсинг строк <code>ITEM|...</code>, подсчёт score (Passed/Low/Medium/High).</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Файл">security-panel.js</td>
+                <td class="col-action" data-label="Назначение">UI-панель аудита защиты. Отображает результаты <code>security-check.bat</code> с цветовой индикацией severity.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Файл">privacy-panel.js</td>
+                <td class="col-action" data-label="Назначение">UI-панель аудита приватности. Отображает результаты <code>privacy-check.bat</code>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Файл">comfort-panel.js</td>
+                <td class="col-action" data-label="Назначение">UI-панель аудита удобства. Отображает результаты <code>comfort-check.bat</code>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Файл">comfort-toggles.js</td>
+                <td class="col-action" data-label="Назначение">Переключатели comfort-аудита. Позволяют включать/выключать пункты, которые «добавляют удобство за счёт безопасности».</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Файл">firewall.js</td>
+                <td class="col-action" data-label="Назначение">Управление брандмауэром: список правил, добавление/удаление через <code>netsh advfirewall</code>.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Файл">netmon.js</td>
+                <td class="col-action" data-label="Назначение">Network Monitor: снапшот активных соединений, порты, PTR-запросы, ip-api.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Файл">reporter.js</td>
+                <td class="col-action" data-label="Назначение">Генерация HTML-отчётов аудита. Сборный отчёт по всем трём аудитам + брандмауэр.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Файл">sources-config.js</td>
+                <td class="col-action" data-label="Назначение">Конфигурация источников аудита. Список BAT-скриптов и их парсеры.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Файл">tweaks.js</td>
+                <td class="col-action" data-label="Назначение">Применение security-твиков: восстановление Defender, UAC, брандмауэра, отключение SMBv1.</td>
+              </tr>
+              <tr>
+                <td class="col-name" data-label="Файл">ui.js</td>
+                <td class="col-action" data-label="Назначение">Общие UI-элементы: прогресс-бары, тосты, индикаторы severity.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           9. APPX-СКРИПТЫ (4 файла)
+           ==================================================================== -->
+      <section id="appx">
+        <h2>📱 Appx-скрипты <span class="chip-soft">PowerShell · 4 файла</span></h2>
+        <p>
+          Четыре PowerShell-скрипта в корне <code>src/renderer/tabs/</code> для
+          управления UWP-приложениями (Microsoft Store). Используются вкладкой
+          «Приложения» и подсистемой удаления Defender/Edge/OneDrive.
+        </p>
+
+        <div class="callout info">
+          <span class="callout-icon">ℹ️</span>
+          <div class="callout-body">
+            <div class="callout-title">Почему PowerShell, а не BAT</div>
+            <p>
+              UWP-приложения управляются командлетами <code>Get-AppxPackage</code> /
+              <code>Remove-AppxPackage</code>, которых нет в cmd. Кроме того,
+              PowerShell-native работа с JSON удобнее, чем парсинг вывода cmd.
+            </p>
+          </div>
+        </div>
+
+        <table class="scripts-table">
+          <thead>
+            <tr>
+              <th>Скрипт</th>
+              <th>Что делает</th>
+              <th>Вывод</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-name" data-label="Скрипт">appx-list.ps1</td>
+              <td class="col-action" data-label="Что делает">Список всех Appx-пакетов (исключая Edge, frameworks, non-removable).</td>
+              <td class="col-why" data-label="Вывод">JSON: <code>name</code>, <code>displayName</code> (base64), <code>packageFullName</code>, <code>logo</code>. Используется для вкладки «Приложения».</td>
+            </tr>
+            <tr>
+              <td class="col-name" data-label="Скрипт">appx-detect.ps1</td>
+              <td class="col-action" data-label="Что делает">Определение присутствия OneDrive, Edge, WebView2, Defender.</td>
+              <td class="col-why" data-label="Вывод">JSON с <code>present: bool</code> и массивом <code>reasons</code> (<code>process</code>, <code>file</code>, <code>reg</code>, <code>service</code>).</td>
+            </tr>
+            <tr>
+              <td class="col-name" data-label="Скрипт">appx-remove.ps1</td>
+              <td class="col-action" data-label="Что делает">Удаление одного Appx по <code>PackageFullName</code>. Использует <code>Remove-AppxPackage -AllUsers</code>.</td>
+              <td class="col-why" data-label="Вывод"><code>OK</code> или <code>ERR:message</code>.</td>
+            </tr>
+            <tr>
+              <td class="col-name" data-label="Скрипт">appx-actions.ps1</td>
+              <td class="col-action" data-label="Что делает">Специальные действия: <code>onedrive</code>, <code>rdp</code>, <code>edge</code>, <code>all-removable</code>. Использует NSudoLG.exe для takeown/icacls/удаления системных файлов.</td>
+              <td class="col-why" data-label="Вывод">Лог операций с результатами каждой команды.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="highlight">
+          <div class="highlight-text">
+            <h3>appx-detect.ps1 — как определяется наличие</h3>
+            <p>
+              Для каждого из 4 приложений (OneDrive, Edge, WebView2, Defender)
+              скрипт проверяет <strong>4 источника признаков</strong>:
+            </p>
+            <p>
+              <code>process</code> — запущен ли процесс?<br>
+              <code>file</code> — существуют ли файлы в Program Files / WindowsApps?<br>
+              <code>reg</code> — есть ли ключи в HKLM / HKCU?<br>
+              <code>service</code> — зарегистрирована ли служба?
+            </p>
+            <p>
+              Если хотя бы один признак есть — <code>present: true</code>. Массив
+              <code>reasons</code> показывает, какие именно признаки сработали.
+            </p>
+          </div>
+          <div class="highlight-visual">
+<span class="muted">// appx-detect.ps1 → JSON</span>
+{
+  <span class="accent">"onedrive"</span>: {
+    <span class="accent">"present"</span>: <span class="warn">true</span>,
+    <span class="accent">"reasons"</span>: [<span class="ok">"file"</span>, <span class="ok">"reg"</span>]
+  },
+  <span class="accent">"edge"</span>: {
+    <span class="accent">"present"</span>: <span class="warn">true</span>,
+    <span class="accent">"reasons"</span>: [<span class="ok">"process"</span>, <span class="ok">"file"</span>, <span class="ok">"reg"</span>]
+  },
+  <span class="accent">"webview2"</span>: {
+    <span class="accent">"present"</span>: <span class="warn">true</span>,
+    <span class="accent">"reasons"</span>: [<span class="ok">"file"</span>, <span class="ok">"reg"</span>]
+  },
+  <span class="accent">"defender"</span>: {
+    <span class="accent">"present"</span>: <span class="ok">false</span>,
+    <span class="accent">"reasons"</span>: []
+  }
+}
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           10. JS-МОДУЛИ ВКЛАДОК (27 файлов)
+           ==================================================================== -->
+      <section id="js-modules">
+        <h2>📋 JS-модули вкладок <span class="chip-soft">src/renderer/tabs/ · 27 файлов</span></h2>
+        <p>
+          Каждый <code>.js</code> файл в <code>src/renderer/tabs/</code> — это
+          модуль одной вкладки или её части. Модули связываются через
+          <code>sections.js</code> и общаются через IPC с главным процессом.
+        </p>
+
+        <div class="callout info">
+          <span class="callout-icon">ℹ️</span>
+          <div class="callout-body">
+            <div class="callout-title">Архитектура</div>
+            <p>
+              Каждый модуль экспортирует функцию <code>init()</code> или
+              <code>mount(container)</code>, которая вызывается при переключении
+              на вкладку. Состояние модуля изолировано, общие данные — через
+              <code>window.api</code> (preload-мост) и localStorage.
+            </p>
+          </div>
+        </div>
+
+        <table class="scripts-table">
+          <thead>
+            <tr>
+              <th>Модуль</th>
+              <th>Вкладка</th>
+              <th>Назначение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-name" data-label="Модуль">home.js</td>
+              <td class="col-why" data-label="Вкладка">Главная</td>
+              <td class="col-action" data-label="Назначение">Polling CPU/GPU/RAM/диск в реальном времени, быстрый переход к другим вкладкам, дашборд системы.</td>
+            </tr>
+            <tr>
+              <td class="col-name" data-label="Модуль">optimization.js</td>
+              <td class="col-why" data-label="Вкладка">Оптимизация</td>
+              <td class="col-action" data-label="Назначение">8 источников твиков + вендор-панель (NVIDIA, AMD, Intel, DX, OpenGL, QQNWR). Применение пакетов твиков по категориям.</td>
+            </tr>
+            <tr>
+              <td class="col-name" data-label="Модуль">cleaner.js</td>
+              <td class="col-why" data-label="Вкладка">Очистка</td>
+              <td class="col-action" data-label="Назначение">48 BAT-скриптов в 12 секциях. Запуск через TweakRunner, прогресс-бар, стрим вывода.</td>
+            </tr>
+            <tr>
+              <td class="col-name" data-label="Модуль">fixes.js</td>
+              <td class="col-why" data-label="Вкладка">Исправления</td>
+              <td class="col-action" data-label="Назначение">49 BAT-скриптов: DISM, SFC, CHKDSK, сеть, устройства, игры. Прогресс с ETA для долгих операций.</td>
+            </tr>
+            <tr>
+              <td class="col-name" data-label="Модуль">game-mode.js</td>
+              <td class="col-why" data-label="Вкладка">Игровой режим</td>
+              <td class="col-action" data-label="Назначение">Игровой режим 2.0: 14 планов электропитания, Power Killer, 200+ служб. Предустановки VampireOS/AtlasOS/ReviOS/XOS.</td>
+            </tr>
+            <tr>
+              <td class="col-name" data-label="Модуль">hard-optimization.js</td>
+              <td class="col-why" data-label="Вкладка">Смертельная оптимизация</td>
+              <td class="col-action" data-label="Назначение">VampireOS: 14 категорий, необратимо. Полное отключение телеметрии, служб, компонентов. Только для продвинутых.</td>
+            </tr>
+            <tr>
+              <td class="col-name" data-label="Модуль">power.js</td>
+              <td class="col-why" data-label="Вкладка">Электропитание</td>
+              <td class="col-action" data-label="Назначение">Power Killer + таблица планов (<code>power-table.json</code>) + разбор <code>powercfg</code>. Импорт .pow-файлов.</td>
+            </tr>
+            <tr>
+              <td class="col-name" data-label="Модуль">services.js</td>
+              <td class="col-why" data-label="Вкладка">Службы</td>
+              <td class="col-action" data-label="Назначение">Менеджер служб: таблица 200+ служб (<code>services-table.json</code>), поиск, статусы, бэкап .reg. Пакетное изменение start-типа.</td>
+            </tr>
+            <tr>
+              <td class="col-name" data-label="Модуль">customization.js</td>
+              <td class="col-why" data-label="Вкладка">Кастомизация</td>
+              <td class="col-action" data-label="Назначение">Курсоры с превью, 7 источников твиков. Применение тем оформления и наборов иконок.</td>
+            </tr>
+            <tr>
+              <td class="col-name" data-label="Модуль">app-uninstaller.js</td>
+              <td class="col-why" data-label="Вкладка">Приложения</td>
+              <td class="col-action" data-label="Назначение">Удаление приложений: Appx (через <code>appx-*.ps1</code>), Defender/Edge/OneDrive/WebView2 (через <code>remove_apps/</code>).</td>
+            </tr>
+            <tr>
+              <td class="col-name" data-label="Модуль">settings.js</td>
+              <td class="col-why" data-label="Вкладка">Настройки</td>
+              <td class="col-action" data-label="Назначение">6 под-вкладок: внешний вид, шрифты, интерфейс, утилиты, обои, о программе.</td>
+            </tr>
+            <tr>
+              <td class="col-name" data-label="Модуль">settings-tools.js</td>
+              <td class="col-why" data-label="Вкладка">Настройки → Утилиты</td>
+              <td class="col-action" data-label="Назначение">Системные утилиты: быстстрый доступ к <code>regedit</code>, <code>devmgmt</code>, <code>diskmgmt</code>, <code>msconfig</code>, и т.д.</td>
+            </tr>
+            <tr>
+              <td class="col-name" data-label="Модуль">sources.js</td>
+              <td class="col-why" data-label="Вкладка">Источники</td>
+              <td class="col-action" data-label="Назначение">Источники твиков (внутренний каталог). Управление 51 JSON-каталогом из <code>tweaks/jsons/</code>.</td>
+            </tr>
+            <tr>
+              <td class="col-name" data-label="Модуль">startup.js</td>
+              <td class="col-why" data-label="Вкладка">Автозагрузка</td>
+              <td class="col-action" data-label="Назначение">Автозагрузка: папки (<code>Startup</code>), реестр (Run keys), задачи (Task Scheduler), службы (auto-start).</td>
+            </tr>
+            <tr>
+              <td class="col-name" data-label="Модуль">glazewm-yasb.js</td>
+              <td class="col-why" data-label="Вкладка">GlazeWM + YASB</td>
+              <td class="col-action" data-label="Назначение">Редактор конфигов GlazeWM (tiling WM) + YASB (status bar). Синтаксис, шаблоны, hot-reload.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="callout tip">
+          <span class="callout-icon">✅</span>
+          <div class="callout-body">
+            <div class="callout-title">Связанные JSON-таблицы</div>
+            <p>
+              <code>power-table.json</code> и <code>services-table.json</code> лежат
+              рядом с <code>power.js</code> и <code>services.js</code> соответственно.
+              Это данные, а не код — их можно редактировать вручную, чтобы добавить
+              свои планы электропитания или службы в таблицу.
+            </p>
+          </div>
+        </div>
+
+        <div class="highlight">
+          <div class="highlight-text">
+            <h3>Подкапотная архитектура</h3>
+            <p>
+              Все 27 JS-модулей используют один и тот же паттерн: <strong>preload-мост
+              IPC</strong> для общения с главным процессом (TweakRunner, файловая
+              система, реестр) и <strong>localStorage</strong> для состояния UI.
+            </p>
+            <p>
+              <code>sections.js</code> в корне <code>src/renderer/</code> — реестр
+              всех вкладок: имя, иконка, модуль, порядок сортировки. Чтобы добавить
+              новую вкладку, достаточно создать <code>.js</code> и прописать его
+              в <code>sections.js</code>.
+            </p>
+          </div>
+          <div class="highlight-visual">
+<span class="muted">// Архитектура renderer</span>
+<span class="accent">sections.js</span>  <span class="ok">→</span> реестр вкладок
+   <span class="muted">└─</span> <span class="accent">tabs/*.js</span>  <span class="ok">→</span> модули вкладок
+        <span class="muted">└─</span> <span class="accent">window.api.*</span>  <span class="ok">→</span> IPC мост
+             <span class="muted">└─</span> <span class="accent">preload.js</span>  <span class="ok">→</span> safe bridge
+                  <span class="muted">└─</span> <span class="accent">main.js</span>  <span class="ok">→</span> Electron main
+                       <span class="muted">└─</span> <span class="accent">tweak-runner.js</span>  <span class="ok">→</span> spawn
+
+<span class="muted">// Сохранение состояния</span>
+localStorage <span class="ok">→</span> тема, расположение, настройки UI
+user_data/   <span class="ok">→</span> бэкапы .reg, логи, импорты .pow
+          </div>
+        </div>
+
+        <h3>Что читать дальше</h3>
+        <p>
+          После изучения встроенных твиков рекомендуется перейти к
+          <a href="docs.html">основной документации</a> — там подробно разобраны
+          VampireOS, ViVeTool 25H2/26H2, GlazeWM+YASB, механики запуска и
+          создание собственных твиков.
+        </p>
+      </section>
+
+      <!-- ====================================================================
+           🧛 VAMPIREOS — главный BAT-файл (2690 строк)
+           ==================================================================== -->
+      <section id="vampireos">
+        <h2>🧛 VampireOS — главный твик (2690 строк)</h2>
+        <p>
+          <code>VampireOS.bat</code> — это главный твик Anton Vampire, монолитный
+          BAT-файл на <strong>2690 строк</strong>, который применяет полный набор
+          оптимизаций к Windows 10/11. Лежит в <code>tweaks/GameMode/VampireOS.bat</code>.
+          Требует права администратора (проверка <code>net session</code>).
+          Идемпотентен: повторный запуск корректно обновляет настройки, не создаёт
+          дубликатов.
+        </p>
+
+        <div class="callout callout-warn">
+          <div class="callout-title">⚠️ ВАЖНО</div>
+          <p>
+            VampireOS вносит необратимые изменения в реестр, службы и системные файлы.
+            Часть изменений (Defender, OneDrive) нельзя откатить без бэкапа.
+            <strong>Всегда создавайте точку восстановления перед запуском.</strong>
+          </p>
+        </div>
+
+        <h3>Что делает VampireOS — 14 категорий</h3>
+
+        <table class="scripts-table">
+          <thead>
+            <tr>
+              <th>Категория</th>
+              <th>Что меняется</th>
+              <th>Зачем</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>📊 Телеметрия</strong></td>
+              <td>
+                <code>AllowTelemetry=0</code> во всех ветках реестра (HKLM Policies,
+                CurrentVersion, Wow6432Node, PolicyManager, CPSS). Отключение
+                <code>DiagTrack</code>, <code>dmwappushservice</code>,
+                <code>WdiServiceHost</code>, <code>WdiSystemHost</code>, <code>PcaSvc</code>,
+                <code>WerSvc</code>. WER: <code>Disabled=1</code>,
+                <code>LoggingDisabled=1</code>, <code>DontSendAdditionalData=1</code>.
+                AppCompat: <code>DisableEngine=1</code>, <code>AITEnable=0</code>.
+                CEIP/SQM: <code>CEIPEnable=0</code>, <code>UploadDisableFlag=1</code>.
+              </td>
+              <td>Windows перестаёт отправлять в Microsoft отчёты о работе системы,
+              ошибках и приложениях. Экономия CPU, сети и диска.</td>
+            </tr>
+            <tr>
+              <td><strong>🔄 Обновления</strong></td>
+              <td>
+                Отключение <code>wuauserv</code>, <code>UsoSvc</code>, <code>BITS</code>,
+                <code>DoSvc</code>. Блокировка Edge через IFEO (Image File Execution Options).
+                <code>NoAutoUpdate=1</code>, <code>AUOptions=2</code>.
+              </td>
+              <td>Windows больше не качает обновления сама. Проверять и ставить — вручную.
+              Защита от неожиданных перезагрузок и сброса твиков.</td>
+            </tr>
+            <tr>
+              <td><strong>🧠 Система и ядро</strong></td>
+              <td>
+                <code>Win32PrioritySeparation=38</code> (приоритет foreground-приложений).
+                <code>Memory Compression off</code> (через <code>Disable-MMAgent</code>).
+                <code>MSI mode=on</code> для PCI-устройств. BCD-твики:
+                <code>useplatformclock</code>, <code>disabledynamictick</code>,
+                <code>tscsyncpolicy</code>, <code>useplatformtick</code>.
+                <code>DisablePagingExecutive=1</code> (ядро не выгружается в pagefile).
+                <code>LargeSystemCache=1</code> (большой кэш файловой системы).
+              </td>
+              <td>Снижение DPC latency, ровный фреймтайм в играх, отзывчивость UI.
+              <strong>Требует ≥8 ГБ ОЗУ</strong> (DisablePagingExecutive)</td>
+            </tr>
+            <tr>
+              <td><strong>🌐 Сеть</strong></td>
+              <td>
+                <code>DefaultTTL=65</code>, <code>TCP No Delay=1</code>,
+                <code>TCP Ack Frequency=1</code>, <code>Wi-Fi Sense off</code>,
+                <code>AutoTuningLevel=disabled</code> (опционально).
+              </td>
+              <td>Чуть быстрее сетевые отклики, нет автоматической расшарки Wi-Fi.</td>
+            </tr>
+            <tr>
+              <td><strong>🖥 Проводник / UI</strong></td>
+              <td>
+                Классическое контекстное меню Win11 (пустой <code>InprocServer32</code>
+                для <code>{86ca1aa0-...}</code>). <code>MenuShowDelay=0</code>,
+                <code>MouseHoverTime=0</code>, <code>AutoEndTasks=1</code>,
+                <code>HungAppTimeout=2000</code>, <code>WaitToKillAppTimeOut=2000</code>,
+                <code>JPEGImportQuality=100</code>. <code>ShowSecondsInSystemClock=1</code>.
+                Скрытие Gallery/Home (3 CLSID). «Take Ownership» в контекстном меню.
+                Отключение анимаций: <code>MinAnimate=0</code>, <code>DragFullWindows=0</code>,
+                <code>VisualFXSetting=3</code>, <code>EnableAeroPeek=0</code>.
+                <code>HwSchMode=2</code> (HAGS) если build ≥19041.
+                <code>OverlayTestMode=5</code> (MPO off).
+              </td>
+              <td>Мгновенные меню, без задержек. Больше контроля над файлами.
+              Меньше визуального шума.</td>
+            </tr>
+            <tr>
+              <td><strong>🖱 Мышь</strong></td>
+              <td>
+                <code>MouseSpeed=0</code>, <code>MouseThreshold1=0</code>,
+                <code>MouseThreshold2=0</code> (отключение акселерации мыши).
+                Автозамена off. <code>MouseHoverTime=0</code>.
+              </td>
+              <td>1:1 отслеживание мыши — критично для шутеров и точного прицеливания.</td>
+            </tr>
+            <tr>
+              <td><strong>🖨 Службы</strong></td>
+              <td>
+                <code>Spooler</code> (Print Spooler), <code>Fax</code>,
+                <code>DPS</code> (Diagnostic Policy Service), <code>WerSvc</code> —
+                <code>Start=4</code> (disabled).
+              </td>
+              <td>Экономия ~50-80 МБ ОЗУ и снижение числа фоновых процессов.</td>
+            </tr>
+            <tr>
+              <td><strong>📜 Журналы</strong></td>
+              <td>
+                <code>AutoBackupLogFiles=0</code>. Очистка всех журналов через
+                <code>wevtutil el | wevtutil cl</code>. Отключение диагностических
+                журналов: <code>SleepStudy</code>, <code>Kernel-Processor-Power</code>,
+                <code>UserModePowerService</code>.
+              </td>
+              <td>Меньше записи на диск, экономия места, нет истории ошибок.</td>
+            </tr>
+            <tr>
+              <td><strong>🧹 Прочее</strong></td>
+              <td>
+                <code>ReserveManager</code> off, <code>Storage Sense</code> off,
+                <code>GameDVR</code> off, <code>FSO</code> (Fullscreen Optimizations) off.
+                <code>WinRE</code> (среда восстановления) — опционально.
+              </td>
+              <td>Нет автоочистки диска (контроль у пользователя), нет записи игр,
+              полноэкранные игры работают без оптимизаций Windows.</td>
+            </tr>
+            <tr>
+              <td><strong>📂 Меню «Создать»</strong></td>
+              <td>
+                Добавляет в правый клик → «Создать» пункты для <code>.bat</code>,
+                <code>.reg</code>, <code>.ps1</code>, <code>.vbs</code>, <code>.py</code>.
+                Использует <code>NullFile</code> в ветке <code>ShellNew</code>.
+              </td>
+              <td>Быстрое создание пустых скриптов из проводника.</td>
+            </tr>
+            <tr>
+              <td><strong>🔔 Уведомления и фон (11 твиков 1.2.1+)</strong></td>
+              <td>
+                Отключение <code>WpnService</code> (push-уведомления),
+                <code>Smart App Control</code>, <code>Search Indexing</code>,
+                <code>Xbox Game Bar</code>, <code>Store AutoUpdate</code>,
+                <code>Auto-Reboot</code>, <code>DevHome/Outlook</code> (блокировка),
+                <code>Kernel Paging</code> (<code>DisablePagingExecutive=1</code>),
+                <code>MSRT Telemetry</code>, фоновых UWP-приложений.
+              </td>
+              <td>Меньше фоновых процессов, ниже задержки, экономия ОЗУ.</td>
+            </tr>
+            <tr>
+              <td><strong>⚡ Питание (8 схем)</strong></td>
+              <td>
+                Создаёт 8 кастомных схем электропитания VampireOS через
+                <code>powercfg /duplicatescheme</code>. По умолчанию активируется
+                <code>Balanced Performance</code>. См. раздел
+                <a href="#blood-energy">🩸 Blood Energy</a> ниже.
+              </td>
+              <td>Готовые профили под разные сценарии: от экономии до экстремального FPS.</td>
+            </tr>
+            <tr>
+              <td><strong>🏷 Брендинг / OEM</strong></td>
+              <td>
+                <code>EditionSubManufacturer</code>, <code>EditionSubstring</code>,
+                <code>EditionSubVersion</code> = «VampireOS» в
+                <code>HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion</code>.
+                <code>OEMInformation</code>: Manufacturer, SupportProvider,
+                SupportAppURL, SupportURL. Метка диска C: → «VampireOS».
+                <code>bcdedit /set {current} description "VampireOS"</code>.
+              </td>
+              <td>Косметика — winver и «Параметры» показывают VampireOS вместо Windows.</td>
+            </tr>
+            <tr>
+              <td><strong>🖼 Обои</strong></td>
+              <td>
+                Если рядом с батником есть <code>wallpaper.jpg</code> — устанавливает
+                его как обои текущему пользователю и в профиль Default (для новых юзеров).
+              </td>
+              <td>Единая тема оформления для всех учётных записей.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>Дополнительные BAT-файлы VampireOS</h3>
+        <table class="scripts-table">
+          <thead>
+            <tr>
+              <th>Файл</th>
+              <th>Строк</th>
+              <th>Назначение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>VampireOS-Power-Max.bat</code></td>
+              <td>200</td>
+              <td>
+                <strong>Режим максимума</strong> — активирует Ultimate Performance
+                (<code>powercfg -duplicatescheme e9a42b02-...</code>), CPU 100% min/max,
+                idle off, core parking off, гибернация off, Fast Startup off,
+                Power Throttling off, <code>disabledynamictick</code>, USB selective
+                suspend off для всех устройств в реестре.
+                <strong>Только для десктопов!</strong>
+              </td>
+            </tr>
+            <tr>
+              <td><code>VampireOS-Power-Restore.bat</code></td>
+              <td>167</td>
+              <td>
+                <strong>Откат режима максимума</strong> — возвращается на Balanced
+                (<code>381b4222-...</code>), CPU 5%/100%, idle on, core parking on,
+                гибернация on, Fast Startup on, Power Throttling on,
+                <code>disabledynamictick</code> удалён, USB suspend on.
+              </td>
+            </tr>
+            <tr>
+              <td><code>VampireOS-Power-Save.bat</code></td>
+              <td>130</td>
+              <td>
+                <strong>«Режим Деда»</strong> — для ноутбуков и старых ПК.
+                Активирует Power Saver (<code>a1841308-...</code>), CPU 5% min / 50% max
+                (AC + DC), idle on, aggressive core parking, Boost mode disabled,
+                cool policy passive. Таймауты: monitor 5 мин, disk 5 мин, sleep 15 мин,
+                hibernate 60 мин. <strong>Максимальная автономность.</strong>
+              </td>
+            </tr>
+            <tr>
+              <td><code>VampireOS-Power-Save-Restore.bat</code></td>
+              <td>63</td>
+              <td>
+                Откат «режима Деда» — обратно на Balanced, CPU 5%/100%, idle on,
+                таймауты по умолчанию.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout-tip">
+          <div class="callout-title">💡 РЕЖИМ ДЕДА — что это?</div>
+          <p>
+            «Режим Деда» — это народное название максимально энергосберегающего
+            профиля, названного так потому, что даже «дед на старом ноуте» сможет
+            работать без подзарядки. CPU ограничивается до 50%, ядро паркуется
+            агрессивно, Boost отключён, охлаждение пассивное. Идеально для:
+          </p>
+          <ul>
+            <li>Старых ноутбуков с изношенной батареей</li>
+            <li>Нетбуков и планшетов на Atom/Celeron</li>
+            <li>Серверов и HTPC, где тишина важнее скорости</li>
+            <li>Временного режима «дотяну до розетки»</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           🩸 BLOOD ENERGY — 8 планов электропитания VampireOS
+           ==================================================================== -->
+      <section id="blood-energy">
+        <h2>🩸 Blood Energy — 8 планов электропитания</h2>
+        <p>
+          <code>Add_Blood_Energy.bat</code> (291 строка) — создаёт <strong>8 кастомных
+          схем электропитания VampireOS</strong> через <code>powercfg /duplicatescheme</code>
+          с уникальными GUID'ами. Идемпотентен: перед созданием проверяет
+          <code>powercfg /list | findstr</code> — если схема уже есть, пропускает.
+          После завершения активной становится <code>Balanced Performance</code>.
+        </p>
+
+        <p>
+          Также добавляет в контекстное меню рабочего стола подменю
+          «Выбор плана электропитания» (<code>HKCR\DesktopBackground\Shell\BloodEnergy</code>)
+          с пунктами для быстрого переключения между схемами.
+        </p>
+
+        <h3>8 схем VampireOS</h3>
+
+        <table class="scripts-table">
+          <thead>
+            <tr>
+              <th>План</th>
+              <th>База</th>
+              <th>GUID</th>
+              <th>Назначение</th>
+              <th>Агрессивность</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Balanced Performance</strong></td>
+              <td>Сбалансированная<br><code>381b4222-...</code></td>
+              <td><code>90a358c8-3bbc-4fb3-8b4e-d7ab065d2614</code></td>
+              <td>Повседневная работа. Экран: 15 мин (AC) / 5 мин (DC).</td>
+              <td>🟢 Безопасно</td>
+            </tr>
+            <tr>
+              <td><strong>Maximum Performance</strong></td>
+              <td>Высокая производительность<br><code>8c5e7fda-...</code></td>
+              <td><code>a1b2c3d4-e5f6-4789-a0ab-cdef12345678</code></td>
+              <td>Игры, тяжёлое ПО. Экран: 15 мин (AC) / 10 мин (DC).</td>
+              <td>🟢 Безопасно</td>
+            </tr>
+            <tr>
+              <td><strong>Power Saving</strong></td>
+              <td>Экономия энергии<br><code>a1841308-...</code></td>
+              <td><code>d8e76bb7-6943-4b7c-ab30-441296b72264</code></td>
+              <td>Максимум автономности. Экран: 5 мин (AC) / 2 мин (DC).</td>
+              <td>🟢 Безопасно</td>
+            </tr>
+            <tr>
+              <td><strong>NFS Racing</strong></td>
+              <td>Высокая производительность</td>
+              <td><code>b2c3d4e5-f6a7-4890-b1c2-def345678901</code></td>
+              <td>
+                Гонки, стабильный фреймтайм. CPU min/max=100%, core parking 100%.
+                Экран: 15 мин (AC) / 10 мин (DC).
+              </td>
+              <td>🟡 Средне</td>
+            </tr>
+            <tr>
+              <td><strong>Shooter Low-Latency</strong></td>
+              <td>Высокая производительность</td>
+              <td><code>c3d4e5f6-a7b8-4901-c2d3-ef4567890123</code></td>
+              <td>
+                Шутеры. CPU 100%, core parking 100%, <code>PERFBOOSTMODE=2</code>
+                (aggressive Turbo Boost), <code>PERFBOOSTPOL=1</code> (high).
+                Экран: 15 мин (AC) / 10 мин (DC).
+              </td>
+              <td>🟡 Средне</td>
+            </tr>
+            <tr>
+              <td><strong>Minimal Input Lag</strong></td>
+              <td>Высокая производительность</td>
+              <td><code>d4e5f6a7-b8c9-4012-d3e4-f56789012345</code></td>
+              <td>
+                Киберспорт. То же что Shooter + <code>IDLEDISABLE=1</code>
+                (запрет C-states, ядра всегда C0). Экран: 15 мин (AC) / 10 мин (DC).
+                <strong>Только десктопы!</strong>
+              </td>
+              <td>🔴 Агрессивно</td>
+            </tr>
+            <tr>
+              <td><strong>Energetic Death</strong></td>
+              <td>Высокая производительность</td>
+              <td><code>7f8e9d0c-1b2a-4c3d-9e8f-a0b1c2d3e4f5</code></td>
+              <td>
+                Экстрим / бенчмарки. Все агрессивные настройки: CPU 100%, idle off,
+                <code>PERFEPP=0</code> (performance), <code>PERFDISTRIBUTETYPE=2</code>,
+                <code>SYSCOOLPOL=1</code> (Active), <code>VIDEOIDLE=0</code>,
+                <code>DISKIDLE=0</code>, <code>USBSUSPEND=0</code>.
+              </td>
+              <td>🔴🔴 Экстрим</td>
+            </tr>
+            <tr>
+              <td><strong>Power Killer</strong></td>
+              <td>Высокая производительность</td>
+              <td><code>8f0a1b2c-3d4e-5f60-a1b2-c3d4e5f60718</code></td>
+              <td>
+                Абсолютный максимум. То же что Energetic Death +
+                <code>CPMAXCORES=100</code> (ни одно ядро не припарковано).
+                Разница с Energetic Death минимальна, заметна только на многоядерных CPU.
+              </td>
+              <td>🔴🔴🔴 Максимально</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>Скрипты активации (PK_Activate_*.bat)</h3>
+        <p>
+          Для каждой схемы есть отдельный <code>PK_Activate_*.bat</code> (21-45 строк),
+          который создаёт схему если её нет, и активирует через <code>powercfg /setactive</code>:
+        </p>
+        <table class="scripts-table">
+          <thead>
+            <tr>
+              <th>Скрипт</th>
+              <th>Схема</th>
+              <th>Строк</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>PK_Activate_BalancedPerformance.bat</code></td><td>Balanced Performance</td><td>21</td></tr>
+            <tr><td><code>PK_Activate_MaximumPerformance.bat</code></td><td>Maximum Performance</td><td>21</td></tr>
+            <tr><td><code>PK_Activate_PowerSaving.bat</code></td><td>Power Saving</td><td>21</td></tr>
+            <tr><td><code>PK_Activate_NFSRacing.bat</code></td><td>NFS Racing</td><td>27</td></tr>
+            <tr><td><code>PK_Activate_Shooter.bat</code></td><td>Shooter Low-Latency</td><td>31</td></tr>
+            <tr><td><code>PK_Activate_InputLag.bat</code></td><td>Minimal Input Lag</td><td>33</td></tr>
+            <tr><td><code>PK_Activate_EnergeticDeath.bat</code></td><td>Energetic Death</td><td>43</td></tr>
+            <tr><td><code>PK_Activate_PowerKiller.bat</code></td><td>Power Killer</td><td>45</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Управляющие скрипты</h3>
+        <table class="scripts-table">
+          <thead>
+            <tr>
+              <th>Скрипт</th>
+              <th>Строк</th>
+              <th>Назначение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Add_Blood_Energy.bat</code></td>
+              <td>291</td>
+              <td>Создаёт все 8 схем + контекстное меню рабочего стола.</td>
+            </tr>
+            <tr>
+              <td><code>PK_Create_All_Plans.bat</code></td>
+              <td>195</td>
+              <td>Только создание схем (без контекстного меню).</td>
+            </tr>
+            <tr>
+              <td><code>Remove_Blood_Energy.bat</code></td>
+              <td>4</td>
+              <td>Удаляет контекстное меню рабочего стола
+              (<code>reg delete HKCR\DesktopBackground\Shell\BloodEnergy</code>).
+              Сами схемы не удаляет — используйте <code>powercfg /delete &lt;GUID&gt;</code>.</td>
+            </tr>
+            <tr>
+              <td><code>Old_Blood_Energy.bat</code></td>
+              <td>85</td>
+              <td>Старая версия — создаёт только 3 безопасные схемы
+              (Balanced/Maximum/Power Saving) с безопасными твитами
+              (HDD idle=0, USB suspend=0, разумные таймауты экрана).</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>Ключевые GUID'ы powercfg</h3>
+        <p>Для справки — все GUID'ы, которые используют Blood Energy и PowerKiller:</p>
+
+        <h4>Подсистемы (Subgroup GUIDs)</h4>
+        <table class="scripts-table">
+          <thead>
+            <tr><th>GUID</th><th>Псевдоним</th><th>Назначение</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>54533251-82be-4824-96c1-47b60b740d00</code></td><td>SUB_PROCESSOR</td><td>Питание процессора</td></tr>
+            <tr><td><code>7516b95f-f776-4464-8c53-06167f40cc99</code></td><td>SUB_VIDEO</td><td>Питание дисплея</td></tr>
+            <tr><td><code>0012ee47-9041-4b5d-9b77-535fba8b1442</code></td><td>SUB_DISK</td><td>Питание дисков</td></tr>
+            <tr><td><code>2a737441-1930-4402-8d77-b2bebba308a3</code></td><td>SUB_USB</td><td>Питание USB</td></tr>
+          </tbody>
+        </table>
+
+        <h4>Настройки (Setting GUIDs)</h4>
+        <table class="scripts-table">
+          <thead>
+            <tr><th>GUID</th><th>Псевдоним</th><th>Описание</th><th>Значения</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>893dee8e-2bef-41e0-89c6-b55d0929964c</code></td><td>PROCTHROTTLEMIN</td><td>Мин. состояние CPU (%)</td><td>0–100</td></tr>
+            <tr><td><code>bc5038f7-23e0-4960-96da-33abaf5935ec</code></td><td>PROCTHROTTLEMAX</td><td>Макс. состояние CPU (%)</td><td>0–100</td></tr>
+            <tr><td><code>3c0bc021-c8a8-4e07-a973-6b14cbcb2b7e</code></td><td>VIDEOIDLE</td><td>Отключение дисплея (сек)</td><td>900=15м, 0=никогда</td></tr>
+            <tr><td><code>5d76a2ca-e8c0-402f-a133-2158492d58ad</code></td><td>IDLEDISABLE</td><td>Запрет простоя (C-states)</td><td>0=разрешён, 1=запрещён</td></tr>
+            <tr><td><code>465e1f50-b610-473a-ab58-00d1077dc418</code></td><td>PERFBOOSTMODE</td><td>Режим Turbo Boost</td><td>0=off, 1=on, 2=aggressive</td></tr>
+            <tr><td><code>40fbefc7-2e9d-4d25-a185-0cfd8574bac6</code></td><td>PERFBOOSTPOL</td><td>Политика Turbo Boost</td><td>0=низкая, 1=высокая</td></tr>
+            <tr><td><code>36687f9e-e3a5-4dbf-b1dc-15eb381c6863</code></td><td>PERFEPP</td><td>Energy Performance Preference</td><td>0=performance, 100=efficiency</td></tr>
+            <tr><td><code>be337238-0d82-4146-a960-4f3749d470c7</code></td><td>PERFDISTRIBUTETYPE</td><td>Распределение по ядрам</td><td>0=auto, 1=perf, 2=aggressive</td></tr>
+            <tr><td><code>94d3a615-a899-4ac5-ae2b-e4d8f634367f</code></td><td>SYSCOOLPOL</td><td>Политика охлаждения</td><td>0=passive, 1=active</td></tr>
+            <tr><td><code>0cc5b647-c1df-4637-891a-dec35c318583</code></td><td>CPMINCORES</td><td>Мин. непаркованных ядер (%)</td><td>0–100</td></tr>
+            <tr><td><code>ea062031-0e34-4ff1-9b6d-eb1059334028</code></td><td>CPMAXCORES</td><td>Макс. паркованных ядер (%)</td><td>0–100</td></tr>
+            <tr><td><code>6738e2c4-e8a5-4a42-b16a-e040e769756e</code></td><td>DISKIDLE</td><td>Отключение диска (сек)</td><td>0=никогда</td></tr>
+            <tr><td><code>48e6b7a6-50f5-4782-a5d4-53bb8f07e226</code></td><td>USBSUSPEND</td><td>Выборочная приостановка USB</td><td>0=off, 1=on</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ====================================================================
+           💀 POWERKILLER — 6 функций + MAXIMUM all-in-one
+           ==================================================================== -->
+      <section id="powerkiller">
+        <h2>💀 PowerKiller — 6 функций + MAXIMUM</h2>
+        <p>
+          <strong>PowerKiller</strong> — это набор из 13 BAT-файлов, которые применяют
+          агрессивные твики электропитания для максимальной производительности.
+          Лежат в <code>tweaks/Электропитание/PowerKiller/</code>. Все требуют права
+          администратора. Каждый скрипт можно запустить отдельно, либо использовать
+          <code>PK_Maximum.bat</code> для применения всех 6 функций разом.
+        </p>
+
+        <div class="callout callout-warn">
+          <div class="callout-title">⚠️ ВНИМАНИЕ</div>
+          <p>
+            PowerKiller отключает энергосбережение. На ноутбуках — быстрый разряд
+            батареи и возможный троттлинг по температуре. <strong>Только для
+            десктопов с хорошим охлаждением!</strong> Для ноутбуков используйте
+            <a href="#vampireos">«Режим Деда»</a> (<code>VampireOS-Power-Save.bat</code>).
+          </p>
+        </div>
+
+        <h3>6 функций PowerKiller</h3>
+
+        <table class="scripts-table">
+          <thead>
+            <tr>
+              <th>Скрипт</th>
+              <th>Строк</th>
+              <th>Что делает</th>
+              <th>Эффект</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>PK_Timeouts.bat</code></td>
+              <td>37</td>
+              <td>
+                <strong>Таймауты AC/DC = 0 (никогда).</strong>
+                <code>powercfg /x monitor-timeout-ac 0</code>,
+                <code>disk-timeout-ac 0</code>, <code>standby-timeout-ac 0</code>,
+                <code>hibernate-timeout-ac 0</code> (и DC аналоги).
+                Гибернация off: <code>powercfg /h off</code>.
+                Fast Startup off: <code>HiberbootEnabled=0</code>.
+                <code>WaitToKillServiceTimeout=1500</code> (быстрее убивает службы при выключении).
+              </td>
+              <td>Монитор, диск и система никогда не засыпают.
+              Быстрое выключение ПК.</td>
+            </tr>
+            <tr>
+              <td><code>PK_CPU_Throttle.bat</code></td>
+              <td>55</td>
+              <td>
+                <strong>CPU Throttle off.</strong>
+                Активирует Ultimate Performance (<code>e9a42b02-...</code>).
+                Раскрывает скрытые пункты электропитания (6 GUID'ов → <code>Attributes=0</code>).
+                CPU AC: <code>PROCTHROTTLEMIN=100</code>, <code>PROCTHROTTLEMAX=100</code>,
+                <code>IDLEDISABLE=1</code>, <code>CPMINCORES=100</code>.
+                Добавляет в контекстное меню рабочего стола пункты
+                «Disable Idle» / «Enable Idle» для быстрого переключения.
+              </td>
+              <td>CPU всегда на 100% частоты, без простоев, все ядра активны.
+              Ровный фреймтайм, но выше нагрев.</td>
+            </tr>
+            <tr>
+              <td><code>PK_Power_Throttling_DynamicTick.bat</code></td>
+              <td>29</td>
+              <td>
+                <strong>Power Throttling &amp; Dynamic Tick off.</strong>
+                <code>PowerThrottlingOff=1</code> (HKLM).
+                <code>bcdedit /set disabledynamictick yes</code>.
+                <code>Disable-MMAgent -MemoryCompression</code> (Memory Compression off).
+              </td>
+              <td>Фоновые процессы не троттлятся, нет динамического тика таймера
+              (ровнее latency), память не сжимается (быстрее, но больше расход ОЗУ).</td>
+            </tr>
+            <tr>
+              <td><code>PK_USB_Power.bat</code></td>
+              <td>45</td>
+              <td>
+                <strong>USB Power: LPM / D3Cold off.</strong>
+                Отключает для всех USB-устройств в реестре: <code>EnhancedPowerManagementEnabled</code>,
+                <code>AllowIdleIrpInD3</code>, <code>EnableSelectiveSuspend</code>,
+                <code>DeviceSelectiveSuspended</code>, <code>D3ColdSupported</code>,
+                <code>WaitWakeEnabled</code> (и ещё 6 параметров).
+                <code>USBHUB3\Parameters\DisableLPM=1</code>, <code>D3ColdSupported=0</code>.
+                <code>MSPower_DeviceEnable</code> → <code>false</code> через WMI.
+              </td>
+              <td>USB-порты не «засыпают». Мыши, клавиатуры, внешние диски
+              не дают задержек при простое.</td>
+            </tr>
+            <tr>
+              <td><code>PK_PCI_D3Cold.bat</code></td>
+              <td>34</td>
+              <td>
+                <strong>PCI D3Cold / MSI mode / DMA remapping / MPO.</strong>
+                <code>pci\Parameters\D3ColdSupported=0</code> и <code>D3ColdSupport=0</code>.
+                MSI mode enable для всех PCI-устройств (IDE, Video, Network) через PowerShell.
+                DMA remapping off (<code>DmaGuard\DeviceEnumerationPolicy=2</code>).
+                MPO off: <code>Dwm\OverlayTestMode=5</code>.
+              </td>
+              <td>GPU/NVMe не уходят в глубокий сон (D3Cold). MSI mode — ниже latency
+                прерываний. MPO off — фиксы артефактов и фризов в играх.</td>
+            </tr>
+            <tr>
+              <td><code>PK_Disable_Logs.bat</code></td>
+              <td>37</td>
+              <td>
+                <strong>Диагностические журналы питания off.</strong>
+                <code>wevtutil sl Microsoft-Windows-SleepStudy/Diagnostic /e:false</code>,
+                <code>Kernel-Processor-Power/Diagnostic /e:false</code>,
+                <code>UserModePowerService/Diagnostic /e:false</code>.
+                CEIP off: <code>CEIPEnable=0</code>, <code>UploadDisableFlag=1</code>.
+                <code>Teredo\AllowLowPowerMode=0</code>.
+                <code>NoMobilityCenter=1</code>.
+                <code>InsightsEnabled=0</code> (для всех пользователей).
+              </td>
+              <td>Меньше записи на диск, нет телеметрии энергопотребления,
+              отключён Центр мобильности.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>PK_Maximum.bat — all-in-one (237 строк)</h3>
+        <p>
+          <code>PK_Maximum.bat</code> объединяет ВСЕ 6 функций выше в один скрипт.
+          Запускает их по очереди: Ultimate Performance → CPU 100%/idle off →
+          таймауты 0 → Power Throttling off → USB LPM off → PCI D3Cold off →
+          диагностические журналы off. Идеально для разового применения всех
+          агрессивных настроек.
+        </p>
+
+        <h3>PK_Revert_All.bat — полный откат (196 строк)</h3>
+        <p>
+          <code>PK_Revert_All.bat</code> возвращает всё обратно: активирует Balanced
+          (<code>381b4222-...</code>), CPU 5%/100%, idle on, core parking on,
+          гибернация on, Fast Startup on, Power Throttling on,
+          <code>disabledynamictick</code> удалён, USB selective suspend on,
+          PCI D3Cold on, MSI mode reset, MPO on, диагностические журналы on.
+        </p>
+
+        <div class="callout callout-tip">
+          <div class="callout-title">💡 СОВЕТ</div>
+          <p>
+            Если после PowerKiller появились проблемы (фризы, BSOD, перегрев) —
+            запустите <code>PK_Revert_All.bat</code>. Это вернёт все настройки
+            электропитания к значениям по умолчанию Windows.
+          </p>
+        </div>
+
+        <h3>Дополнительные скрипты PowerKiller</h3>
+        <table class="scripts-table">
+          <thead>
+            <tr>
+              <th>Скрипт</th>
+              <th>Строк</th>
+              <th>Назначение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Add_Blood_Energy.bat</code></td>
+              <td>291</td>
+              <td>Создаёт все 8 схем VampireOS + контекстное меню. См.
+              <a href="#blood-energy">раздел Blood Energy</a> выше.</td>
+            </tr>
+            <tr>
+              <td><code>Remove_Blood_Energy.bat</code></td>
+              <td>4</td>
+              <td>Удаляет только контекстное меню (схемы остаются).</td>
+            </tr>
+            <tr>
+              <td><code>Old_Blood_Energy.bat</code></td>
+              <td>85</td>
+              <td>Старая версия — только 3 безопасные схемы (Balanced/Maximum/Power Saving).</td>
+            </tr>
+            <tr>
+              <td><code>PK_Create_All_Plans.bat</code></td>
+              <td>195</td>
+              <td>Создаёт 8 схем без контекстного меню.</td>
+            </tr>
+            <tr>
+              <td><code>PK_Activate_*.bat</code> × 8</td>
+              <td>21-45</td>
+              <td>Активация конкретной схемы. См. таблицу выше.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>Сводная таблица: что выбрать?</h3>
+        <table class="scripts-table">
+          <thead>
+            <tr>
+              <th>Сценарий</th>
+              <th>Что использовать</th>
+              <th>Почему</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Повседневная работа</td>
+              <td><code>Balanced Performance</code></td>
+              <td>Безопасно, баланс скорости и энергопотребления.</td>
+            </tr>
+            <tr>
+              <td>Игры на десктопе</td>
+              <td><code>Maximum Performance</code> или <code>Shooter Low-Latency</code></td>
+              <td>Высокий FPS, низкая задержка ввода.</td>
+            </tr>
+            <tr>
+              <td>Киберспорт (CS2, Valorant)</td>
+              <td><code>Minimal Input Lag</code></td>
+              <td>Минимальная задержка, ядра всегда C0.</td>
+            </tr>
+            <tr>
+              <td>Бенчмарки / оверклокинг</td>
+              <td><code>Energetic Death</code> или <code>Power Killer</code></td>
+              <td>Максимум производительности, ценой нагрева и шума.</td>
+            </tr>
+            <tr>
+              <td>Ноутбук от батареи</td>
+              <td><code>Power Saving</code> или «Режим Деда»</td>
+              <td>Максимум автономности.</td>
+            </tr>
+            <tr>
+              <td>Старый ПК / нетбук</td>
+              <td>«Режим Деда» (<code>VampireOS-Power-Save.bat</code>)</td>
+              <td>Щадящий режим, CPU 50%, пассивное охлаждение.</td>
+            </tr>
+            <tr>
+              <td>Разовое применение всех твиков</td>
+              <td><code>PK_Maximum.bat</code></td>
+              <td>Все 6 функций PowerKiller разом.</td>
+            </tr>
+            <tr>
+              <td>Откат всего</td>
+              <td><code>PK_Revert_All.bat</code></td>
+              <td>Вернуться к значениям Windows по умолчанию.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+    </div><!-- /docs-content -->
+  </div><!-- /docs-layout -->
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <div class="footer-brand">
+        <span class="bat">🩸</span>
+        <span>ANTON VAMPIRE</span>
+      </div>
+      <p class="footer-desc">
+        Готический Windows-оптимизатор на Electron 44. 158 встроенных твиков
+        в 6 категориях + 27 JS-модулей вкладок. Open Source под GPL-3.0.
+      </p>
+      <div class="chips">
+        <span class="chip">v1.3.0</span>
+        <span class="chip chip-accent">GPL-3.0</span>
+        <span class="chip">158 твиков</span>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Навигация</h4>
+      <ul>
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="transition.html">Переход</a></li>
+        <li><a href="docs.html">Документация</a></li>
+        <li><a href="tweaks.html">Твики</a></li>
+        <li><a href="changelog.html">Changelog</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Ресурсы</h4>
+      <ul>
+        <li><a href="https://github.com/ZikaSVG/Anton-Vampire" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://github.com/ZikaSVG/Anton-Vampire/releases" target="_blank" rel="noopener">Releases</a></li>
+        <li><a href="https://github.com/ZikaSVG/Anton-Vampire/issues" target="_blank" rel="noopener">Issues</a></li>
+        <li><a href="https://t.me/all_tweaker" target="_blank" rel="noopener">Telegram</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Поддержать</h4>
+      <ul>
+        <li><a href="https://www.tinkoff.ru/cf/2VBH9zSztcW" target="_blank" rel="noopener">Tinkoff</a></li>
+        <li><a href="https://github.com/ZikaSVG/Anton-Vampire" target="_blank" rel="noopener">Star on GitHub ⭐</a></li>
+        <li><a href="https://github.com/ZikaSVG/Anton-Vampire/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md</a></li>
+        <li><a href="https://github.com/ZikaSVG/Anton-Vampire/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE (GPL-3.0)</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 ZikaSVG · v1.3.0 · <span class="footer-license">⚖️ GPL-3.0</span></span>
+    <span>Material You · Gothic Vampire Edition · Built with 🩸</span>
+  </div>
+</footer>
+
+<script>
+  // ===================================================================
+  // 1. Mobile nav toggle
+  // ===================================================================
+  (function() {
+    var toggle = document.getElementById('navToggle');
+    var links = document.getElementById('navLinks');
+    if (toggle && links) {
+      toggle.addEventListener('click', function() {
+        links.classList.toggle('is-open');
+      });
+      links.querySelectorAll('a').forEach(function(a) {
+        a.addEventListener('click', function() {
+          links.classList.remove('is-open');
+        });
+      });
+    }
+
+    // Nav scrolled state
+    var nav = document.getElementById('nav');
+    function onScroll() {
+      if (window.scrollY > 8) nav.classList.add('is-scrolled');
+      else nav.classList.remove('is-scrolled');
+    }
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  })();
+
+  // ===================================================================
+  // 2. Mobile TOC toggle
+  // ===================================================================
+  (function() {
+    var tocToggle = document.getElementById('tocToggle');
+    var toc = document.getElementById('toc');
+    if (tocToggle && toc) {
+      tocToggle.addEventListener('click', function() {
+        toc.classList.toggle('is-open');
+      });
+      toc.querySelectorAll('a').forEach(function(a) {
+        a.addEventListener('click', function() {
+          toc.classList.remove('is-open');
+        });
+      });
+    }
+  })();
+
+  // ===================================================================
+  // 3. Sticky TOC active link via IntersectionObserver
+  // ===================================================================
+  (function() {
+    var tocLinks = document.querySelectorAll('.toc a[href^="#"]');
+    var sections = [];
+
+    tocLinks.forEach(function(link) {
+      var id = link.getAttribute('href').slice(1);
+      var section = document.getElementById(id);
+      if (section) {
+        sections.push({ id: id, el: section, link: link });
+      }
+    });
+
+    if (!('IntersectionObserver' in window) || sections.length === 0) return;
+
+    var activeLink = null;
+
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        var entryObj = sections.find(function(s) { return s.el === entry.target; });
+        if (!entryObj) return;
+
+        if (entry.isIntersecting) {
+          if (activeLink) activeLink.classList.remove('is-active');
+          entryObj.link.classList.add('is-active');
+          activeLink = entryObj.link;
+        }
+      });
+    }, {
+      // Верхний offset — высота nav + немного, нижний — большой, чтобы
+      // секция считалась «активной», когда её верх в верхней трети экрана.
+      rootMargin: '-80px 0px -65% 0px',
+      threshold: 0
+    });
+
+    sections.forEach(function(s) { observer.observe(s.el); });
+
+    // Fallback: если ничего не подсвечено, подсветить первую секцию.
+    if (!activeLink && tocLinks.length > 0) {
+      tocLinks[0].classList.add('is-active');
+      activeLink = tocLinks[0];
+    }
+  })();
+
+  // ===================================================================
+  // 4. Smooth scroll для TOC-ссылок (с учётом sticky nav)
+  // ===================================================================
+  (function() {
+    document.querySelectorAll('.toc a[href^="#"], .docs-content a[href^="#"]').forEach(function(a) {
+      a.addEventListener('click', function(e) {
+        var id = a.getAttribute('href').slice(1);
+        var target = document.getElementById(id);
+        if (!target) return;
+        e.preventDefault();
+        var navH = 72; // высота nav + отступ
+        var rect = target.getBoundingClientRect();
+        var top = rect.top + window.scrollY - navH;
+        window.scrollTo({ top: top, behavior: 'smooth' });
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
