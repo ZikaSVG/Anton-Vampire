@@ -3,6 +3,7 @@ node_modules/
 
 # Данные приложения
 extreme_data/
+user_data/
 
 # Логи
 npm-debug.log*
