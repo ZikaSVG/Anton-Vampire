@@ -1065,7 +1065,7 @@
    .splash-overlay { position: absolute; inset: 0; z-index: 1; background: radial-gradient(circle at 50% 40%, rgba(0, 229, 255, 0.15), transparent 60%), linear-gradient(180deg, rgba(9, 5, 7, 0.7), rgba(9, 5, 7, 0.95)); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
    .splash-content { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; padding: 20px; }
    
-   .splash-logo-wrap { width: 90px; height: 90px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: var(--card); border: 3px solid var(--accent); box-shadow: 0 0 30px rgba(0, 229, 255, 0.5); animation: splash-pulse 2.2s var(--ease-smooth) infinite; position: relative; clip-path: var(--cyber-clip); }
+   .splash-logo-wrap { width: min(580px, 48vh); height: min(580px, 48vh); overflow: hidden; display: flex; align-items: center; justify-content: center; background: var(--card); border: 3px solid var(--accent); box-shadow: 0 0 30px rgba(0, 229, 255, 0.5); animation: splash-pulse 2.2s var(--ease-smooth) infinite; position: relative; clip-path: var(--cyber-clip); }
    .splash-logo { width: 100%; height: 100%; object-fit: contain; display: block; padding: 6px; opacity: 0; transition: opacity 300ms ease; position: relative; z-index: 1; }
    .splash-logo.visible { opacity: 1; }
    @keyframes splash-pulse {

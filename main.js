@@ -33,20 +33,53 @@ function resolvePortableDataDir() {
   return path.join(app.getAppPath(), 'user_data');
 }
 
+/**
+ * Electron Chromium user-data (cache, session, GPU shaders, crash dumps) lives
+ * either in the OS temp dir (default) or inside the portable user_data/ folder,
+ * depending on the saved setting General.electron_data_location.
+ * A stable subfolder name is used so the same profile survives across restarts.
+ */
+function resolveElectronUserDataDir() {
+  return path.join(os.tmpdir(), 'AntonVampire_userdata');
+}
+
+/**
+ * Read General.electron_data_location from settings.json BEFORE ConfigManager
+ * exists (setupPortableMode runs before app.whenReady). Defaults to 'temp'.
+ */
+function readElectronDataLocation() {
+  try {
+    const file = path.join(resolvePortableDataDir(), 'settings.json');
+    if (fs.existsSync(file)) {
+      const raw = JSON.parse(fs.readFileSync(file, 'utf8'));
+      const v = raw && raw.General && raw.General.electron_data_location;
+      return v === 'user_data' ? 'user_data' : 'temp';
+    }
+  } catch { /* ignore */ }
+  return 'temp';
+}
+
 function setupPortableMode() {
   const dataDir = resolvePortableDataDir();
   fs.mkdirSync(dataDir, { recursive: true });
 
-  const userData = path.join(dataDir, 'electron_userdata');
+  // Electron/Chromium user-data — %TEMP%\AntonVampire_userdata (по умолчанию)
+  // или user_data\electron_userdata (настройка General.electron_data_location).
+  const userData = readElectronDataLocation() === 'user_data'
+    ? path.join(dataDir, 'electron_userdata')
+    : resolveElectronUserDataDir();
   fs.mkdirSync(userData, { recursive: true });
   app.setPath('userData', userData);
 
+  /* user_data\temp удалена (v1.3.1): папка создавалась при каждом запуске
+     (mkdirSync + app.setPath('temp')), но ни код приложения, ни Electron
+     никогда не читали app.getPath('temp') — мёртвая папка.
+     Chromium использует системный %TEMP% по умолчанию. */
   const sub = {
     sessionData: path.join(userData, 'session'),
     cache:       path.join(userData, 'cache'),
     logs:        path.join(userData, 'chromium_logs'),
     crashDumps:  path.join(userData, 'crashDumps'),
-    temp:        path.join(dataDir, 'temp'),
     userCache:   path.join(dataDir, 'userCache')
   };
 
@@ -322,6 +355,32 @@ function listImagesIn(dir, source) {
       .sort((a, b) => a.localeCompare(b, 'ru'))
       .map(name => ({ name, source, path: path.join(dir, name) }));
   } catch { return []; }
+}
+
+/* ---------- Встроенные фоны (assets/backgrounds/1.png .. 4.png) ---------- */
+function backgroundsBundledDir() {
+  const candidates = [
+    path.join(rootDir, 'assets', 'backgrounds'),
+    path.join(app.getAppPath(), 'assets', 'backgrounds'),
+    path.join(process.resourcesPath || '', 'assets', 'backgrounds'),
+    path.join(__dirname, 'assets', 'backgrounds')
+  ];
+  for (const p of candidates) { try { if (fs.existsSync(p)) return p; } catch {} }
+  return candidates[0];
+}
+function listBundledBackgrounds() {
+  const dir = backgroundsBundledDir();
+  const out = [];
+  for (let i = 1; i <= 4; i++) {
+    const p = path.join(dir, `${i}.png`);
+    if (fs.existsSync(p)) out.push({ id: String(i), name: `Фон ${i}`, path: p });
+  }
+  return out;
+}
+function bundledBackgroundPath(id) {
+  const dir = backgroundsBundledDir();
+  const p = path.join(dir, `${String(id || '1').replace(/[^\d]/g, '') || 1}.png`);
+  return fs.existsSync(p) ? p : null;
 }
 
 function downloadToFile(url, destPath) {
@@ -790,13 +849,6 @@ function registerIpc() {
     } catch { return null; }
   }
 
-  function safeBackupName(name) {
-    if (!name || typeof name !== 'string') return null;
-    if (name.includes('/') || name.includes('\\') || name.includes('..')) return null;
-    if (/[<>:"|?*\x00-\x1f]/.test(name)) return null;
-    return name;
-  }
-
   function safeIpv4(ip) {
     if (!ip || typeof ip !== 'string') return null;
     const m = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(ip);
@@ -816,6 +868,57 @@ function registerIpc() {
   ipcMain.handle('config:set',    (_e, key, value)    => { config.set(key, value); });
   ipcMain.handle('config:getAll', ()                  => config.getAll());
   ipcMain.handle('config:reset',  ()                  => { config.reset(); });
+
+  // ═══════ СИСТЕМНЫЕ ШРИФТЫ: полный список установленных гарнитур ═══════
+  // Для настроек шрифтов — «абсолютно любой установленный шрифт».
+  let _systemFontsCache = null;
+  ipcMain.handle('system:listFonts', () => {
+    if (_systemFontsCache) return _systemFontsCache;
+
+    // 1) PowerShell + GDI+ (InstalledFontCollection) — все гарнитуры,
+    //    включая пользовательские шрифты (HKCU). Основной путь.
+    try {
+      const psScript =
+        "Add-Type -AssemblyName System.Drawing;" +
+        "(New-Object System.Drawing.Text.InstalledFontCollection).Families |" +
+        " ForEach-Object { $_.Name }";
+      const r = spawnSync('powershell.exe',
+        ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-Command', psScript],
+        { encoding: 'utf8', timeout: 20000, windowsHide: true });
+      const names = [...new Set(String(r.stdout || '').split(/\r?\n/)
+        .map((s) => s.trim()).filter(Boolean))]
+        .sort((a, b) => a.localeCompare(b, 'en'));
+      if (names.length) { _systemFontsCache = names; return names; }
+    } catch (e) {
+      try { logger.warn('[fonts] powershell enumeration failed: ' + (e.message || e)); } catch {}
+    }
+
+    // 2) Резерв: реестр Windows (HKLM + HKCU, чтобы не потерять юзерские шрифты)
+    try {
+      const names = new Set();
+      const styleRe = /(\s+(Bold|Italic|Oblique|Regular|Light|SemiLight|SemiBold|Black|Medium|Thin|ExtraLight|ExtraBold|Heavy|Condensed|Narrow))+$/i;
+      for (const hive of ['HKLM', 'HKCU']) {
+        try {
+          const r = spawnSync('reg.exe',
+            ['query', `${hive}\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts`],
+            { encoding: 'utf8', timeout: 15000, windowsHide: true });
+          for (const line of String(r.stdout || '').split(/\r?\n/)) {
+            const m = line.match(/^\s{4}(.+?)\s+\((?:TrueType|OpenType|PostScript|Type1)\)\s+REG_SZ/);
+            if (!m) continue;
+            const n = m[1].replace(styleRe, '').trim();
+            if (n) names.add(n);
+          }
+        } catch {}
+      }
+      if (names.size) {
+        _systemFontsCache = [...names].sort((a, b) => a.localeCompare(b, 'en'));
+        return _systemFontsCache;
+      }
+    } catch {}
+
+    // 3) Пусто — renderer возьмёт встроенный запасной список
+    return [];
+  });
 
   ipcMain.handle('logger:info',  (_e, msg) => logger.info(typeof msg === 'string' ? msg.slice(0, 4000) : String(msg)));
   ipcMain.handle('logger:warn',  (_e, msg) => logger.warn(typeof msg === 'string' ? msg.slice(0, 4000) : String(msg)));
@@ -907,234 +1010,12 @@ function registerIpc() {
   });
 
   /* ============================================================
-     GLAZEWM + YASB: конфиги, бэкапы, перезагрузка
-     Пути:
-       C:\Users\<user>\.glzr\glazewm\config.yaml
-       C:\Users\<user>\.config\yasb\config.yaml
-       C:\Users\<user>\.config\yasb\styles.css
-     Бэкапы: <PORTABLE_DATA_DIR>\glazewm\  и  <PORTABLE_DATA_DIR>\yasb\
+     user_data: открытие portable-папки в проводнике
      ============================================================ */
-
-  const GLAZEWM_DIR    = path.join(os.homedir(), '.glzr', 'glazewm');
-  const GLAZEWM_CONFIG = path.join(GLAZEWM_DIR, 'config.yaml');
-
-  const YASB_DIR       = path.join(os.homedir(), '.config', 'yasb');
-  const YASB_CONFIG    = path.join(YASB_DIR, 'config.yaml');
-  const YASB_STYLES    = path.join(YASB_DIR, 'styles.css');
-
-  const BACKUP_GLAZEWM = path.join(PORTABLE_DATA_DIR, 'glazewm');
-  const BACKUP_YASB    = path.join(PORTABLE_DATA_DIR, 'yasb');
-
-  function ensureBackupDirs() {
-    for (const d of [BACKUP_GLAZEWM, BACKUP_YASB]) {
-      try { fs.mkdirSync(d, { recursive: true }); } catch {}
-    }
-  }
-  ensureBackupDirs();
-
-  function backupTimestamp() {
-    const d = new Date();
-    const p = (n) => String(n).padStart(2, '0');
-    return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`;
-  }
-
-  function backupCopy(srcPath, backupDir, label) {
-    try {
-      if (!fs.existsSync(srcPath)) return null;
-      const ext  = path.extname(srcPath);
-      const base = path.basename(srcPath, ext);
-      const name = `${base}_${label}_${backupTimestamp()}${ext}`;
-      const dest = path.join(backupDir, name);
-      fs.copyFileSync(srcPath, dest);
-      logger.info(`[backup] ${srcPath} -> ${dest}`);
-      return name;
-    } catch (e) {
-      logger.error('[backup] ' + e.message);
-      return null;
-    }
-  }
-
-  /* ---------- GlazeWM ---------- */
-  ipcMain.handle('glazewm:read-config', () => {
-    try {
-      if (!fs.existsSync(GLAZEWM_CONFIG)) return null;
-      return fs.readFileSync(GLAZEWM_CONFIG, 'utf8');
-    } catch (e) {
-      logger.error('[glazewm:read-config] ' + e.message);
-      return null;
-    }
-  });
-
-  ipcMain.handle('glazewm:write-config', (_e, content) => {
-    try {
-      if (typeof content !== 'string') return { ok: false, error: 'content must be string' };
-      if (!fs.existsSync(GLAZEWM_DIR)) fs.mkdirSync(GLAZEWM_DIR, { recursive: true });
-      backupCopy(GLAZEWM_CONFIG, BACKUP_GLAZEWM, 'auto');
-      fs.writeFileSync(GLAZEWM_CONFIG, content, 'utf8');
-      return { ok: true };
-    } catch (e) {
-      return { ok: false, error: e.message };
-    }
-  });
-
-  ipcMain.handle('glazewm:reload', async () => {
-    return new Promise((resolve) => {
-      // Пробуем glazewm в PATH
-      execFile('glazewm', ['command', 'wm-reload-config'], { windowsHide: true, timeout: 4000 }, (err) => {
-        if (!err) return resolve({ ok: true });
-        // Fallback: ищем glazewm.exe рядом с .glzr
-        const candidates = [
-          path.join(os.homedir(), '.glzr', 'glazewm', 'glazewm.exe'),
-          'C:\\Program Files\\glzr.io\\GlazeWM\\glazewm.exe',
-          'C:\\Program Files\\GlazeWM\\glazewm.exe'
-        ];
-        for (const exe of candidates) {
-          if (fs.existsSync(exe)) {
-            return execFile(exe, ['command', 'wm-reload-config'], { windowsHide: true, timeout: 4000 }, (err2) => {
-              if (!err2) return resolve({ ok: true });
-              return resolve({ ok: false, error: err2.message });
-            });
-          }
-        }
-        resolve({ ok: false, error: err.message || 'glazewm.exe not found' });
-      });
-    });
-  });
-
-  ipcMain.handle('glazewm:backup', () => {
-    ensureBackupDirs();
-    return backupCopy(GLAZEWM_CONFIG, BACKUP_GLAZEWM, 'manual');
-  });
-
-  ipcMain.handle('glazewm:list-backups', () => {
-    ensureBackupDirs();
-    try {
-      return fs.readdirSync(BACKUP_GLAZEWM)
-        .filter(f => /^config_.*\.yaml$/i.test(f))
-        .sort()
-        .reverse();
-    } catch { return []; }
-  });
-
-  ipcMain.handle('glazewm:restore', (_e, name) => {
-    if (!safeBackupName(name)) return { ok: false, error: 'Недопустимое имя бэкапа' };
-    try {
-      if (!name) return { ok: false, error: 'empty name' };
-      const src = path.join(BACKUP_GLAZEWM, name);
-      if (!fs.existsSync(src)) return { ok: false, error: 'backup not found: ' + name };
-      backupCopy(GLAZEWM_CONFIG, BACKUP_GLAZEWM, 'pre_restore');
-      fs.copyFileSync(src, GLAZEWM_CONFIG);
-      return { ok: true };
-    } catch (e) {
-      return { ok: false, error: e.message };
-    }
-  });
-
-  /* ---------- YASB ---------- */
-  ipcMain.handle('yasb:read-config', () => {
-    try {
-      if (!fs.existsSync(YASB_CONFIG)) return null;
-      return fs.readFileSync(YASB_CONFIG, 'utf8');
-    } catch (e) {
-      logger.error('[yasb:read-config] ' + e.message);
-      return null;
-    }
-  });
-
-  ipcMain.handle('yasb:read-styles', () => {
-    try {
-      if (!fs.existsSync(YASB_STYLES)) return null;
-      return fs.readFileSync(YASB_STYLES, 'utf8');
-    } catch (e) {
-      logger.error('[yasb:read-styles] ' + e.message);
-      return null;
-    }
-  });
-
-  ipcMain.handle('yasb:write-config', (_e, content) => {
-    try {
-      if (typeof content !== 'string') return { ok: false, error: 'content must be string' };
-      if (!fs.existsSync(YASB_DIR)) fs.mkdirSync(YASB_DIR, { recursive: true });
-      backupCopy(YASB_CONFIG, BACKUP_YASB, 'auto');
-      fs.writeFileSync(YASB_CONFIG, content, 'utf8');
-      return { ok: true };
-    } catch (e) {
-      return { ok: false, error: e.message };
-    }
-  });
-
-  ipcMain.handle('yasb:write-styles', (_e, content) => {
-    try {
-      if (typeof content !== 'string') return { ok: false, error: 'content must be string' };
-      if (!fs.existsSync(YASB_DIR)) fs.mkdirSync(YASB_DIR, { recursive: true });
-      backupCopy(YASB_STYLES, BACKUP_YASB, 'auto');
-      fs.writeFileSync(YASB_STYLES, content, 'utf8');
-      return { ok: true };
-    } catch (e) {
-      return { ok: false, error: e.message };
-    }
-  });
-
-  ipcMain.handle('yasb:backup', () => {
-    ensureBackupDirs();
-    const a = backupCopy(YASB_CONFIG, BACKUP_YASB, 'manual');
-    const b = backupCopy(YASB_STYLES, BACKUP_YASB, 'manual');
-    return [a, b].filter(Boolean);
-  });
-
-  ipcMain.handle('yasb:list-backups', () => {
-    ensureBackupDirs();
-    try {
-      const all = fs.readdirSync(BACKUP_YASB);
-      return {
-        yaml: all.filter(f => /^config_.*\.yaml$/i.test(f)).sort().reverse(),
-        css:  all.filter(f => /^styles_.*\.css$/i.test(f)).sort().reverse()
-      };
-    } catch { return { yaml: [], css: [] }; }
-  });
-
-  ipcMain.handle('yasb:restore', (_e, payload) => {
-    // payload может быть именем бэкапа или объектом {config, styles}
-    if (typeof payload === 'string') {
-      if (!safeBackupName(payload)) return { ok: false, error: 'Недопустимое имя бэкапа' };
-    } else if (payload && typeof payload === 'object') {
-      if (payload.config && !safeBackupName(payload.config)) return { ok: false, error: 'Недопустимое имя config-бэкапа' };
-      if (payload.styles && !safeBackupName(payload.styles)) return { ok: false, error: 'Недопустимое имя styles-бэкапа' };
-    } else {
-      return { ok: false, error: 'Недопустимый payload' };
-    }
-    try {
-      // payload: имя файла config_*.yaml  ИЛИ  { yamlName, cssName }
-      let yamlName = null, cssName = null;
-      if (typeof payload === 'string') yamlName = payload;
-      else if (payload && typeof payload === 'object') {
-        yamlName = payload.yamlName || null;
-        cssName  = payload.cssName  || null;
-      }
-      if (!yamlName && !cssName) return { ok: false, error: 'empty name' };
-
-      if (yamlName) {
-        const src = path.join(BACKUP_YASB, yamlName);
-        if (!fs.existsSync(src)) return { ok: false, error: 'backup not found: ' + yamlName };
-        backupCopy(YASB_CONFIG, BACKUP_YASB, 'pre_restore');
-        fs.copyFileSync(src, YASB_CONFIG);
-      }
-      if (cssName) {
-        const src = path.join(BACKUP_YASB, cssName);
-        if (!fs.existsSync(src)) return { ok: false, error: 'backup not found: ' + cssName };
-        backupCopy(YASB_STYLES, BACKUP_YASB, 'pre_restore');
-        fs.copyFileSync(src, YASB_STYLES);
-      }
-      return { ok: true };
-    } catch (e) {
-      return { ok: false, error: e.message };
-    }
-  });
 
   /* ---------- user_data ---------- */
   ipcMain.handle('extreme-data:open', () => {
     try {
-      ensureBackupDirs();
       shell.openPath(PORTABLE_DATA_DIR);
       return { ok: true, path: PORTABLE_DATA_DIR };
     } catch (e) {
@@ -1717,8 +1598,33 @@ $result | ConvertTo-Json -Compress -Depth 4
   ipcMain.handle('background:clear', () => { try { const bgDir = path.join(config.dir, 'backgrounds'); if (fs.existsSync(bgDir)) { for (const f of fs.readdirSync(bgDir)) fs.unlinkSync(path.join(bgDir, f)); } return true; } catch { return false; } });
   ipcMain.handle('background:get', () => { try { const bgDir = path.join(config.dir, 'backgrounds'); if (!fs.existsSync(bgDir)) return null; const files = fs.readdirSync(bgDir); return files.length ? path.join(bgDir, files[0]) : null; } catch { return null; } });
   ipcMain.handle('background:default', () => {
+    // Встроенный фон по настройке General.background_id ('1'..'4', по умолчанию '1')
+    try {
+      const p = bundledBackgroundPath(config.get('General.background_id', '1'));
+      if (p) return p;
+    } catch { /* ignore */ }
+    // Fallback: старый nord_background.png, если папка assets/backgrounds отсутствует
     const tryPaths = [path.join(rootDir, 'assets', 'nord_background.png'), path.join(app.getAppPath(), 'assets', 'nord_background.png'), path.join(process.resourcesPath || '', 'assets', 'nord_background.png'), path.join(__dirname, 'assets', 'nord_background.png')];
     for (const p of tryPaths) { try { if (p && fs.existsSync(p)) return p; } catch {} } return null;
+  });
+  // Список встроенных фонов 1..4 + сохранение выбора
+  ipcMain.handle('background:bundled', () => {
+    try {
+      return { items: listBundledBackgrounds(), current: String(config.get('General.background_id', '1')) };
+    } catch (e) {
+      return { items: [], current: '1', error: e.message };
+    }
+  });
+  ipcMain.handle('background:setBundled', (_e, id) => {
+    try {
+      const clean = String(id || '1').replace(/[^\d]/g, '') || '1';
+      if (!['1', '2', '3', '4'].includes(clean)) return { ok: false, error: 'Недопустимый id фона' };
+      if (!bundledBackgroundPath(clean)) return { ok: false, error: `Фон ${clean}.png не найден` };
+      config.set('General.background_id', clean);
+      return { ok: true, id: clean, path: bundledBackgroundPath(clean) };
+    } catch (e) {
+      return { ok: false, error: e.message };
+    }
   });
 
   ipcMain.handle('wallpapers:list', () => { const bundled = listImagesIn(wallpapersBundledDir(), 'bundled'); const user = listImagesIn(ensureWallpapersDir(), 'user'); return { bundled, user, userDir: wallpapersUserDir() }; });

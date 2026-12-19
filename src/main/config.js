@@ -28,12 +28,12 @@ const DEFAULTS = {
     logs_enabled: false,
     show_cancel_buttons: true,
 
-    /* ---------- ШРИФТЫ ---------- */
-    font_heading_latin: 'IBM Plex Mono',
-    font_heading_cyr: 'IBM Plex Mono',
-    font_body_latin: 'IBM Plex Mono',
-    font_body_cyr: 'IBM Plex Mono',
-    font_mono: 'JetBrains Mono',
+    /* ---------- ШРИФТЫ (только системные) ---------- */
+    font_heading_latin: 'Segoe UI',
+    font_heading_cyr: 'Segoe UI',
+    font_body_latin: 'Segoe UI',
+    font_body_cyr: 'Segoe UI',
+    font_mono: 'Consolas',
     ui_density: 'comfortable',
     corner_radius: 12,
     body_font_size: 13,
@@ -46,6 +46,17 @@ const DEFAULTS = {
     show_splash: true,
     preload_heavy_tabs: false,
     preload_audits: false,
+
+    /* ---------- ХРАНЕНИЕ ДАННЫХ ---------- */
+    /* Куда писать данные Chromium/Electron (cache, session, crashDumps):
+       'temp'      → %TEMP%\AntonVampire_userdata (по умолчанию),
+       'user_data' → user_data\electron_userdata рядом с .exe.
+       Читается ДО загрузки ConfigManager — см. main.js setupPortableMode(). */
+    electron_data_location: 'temp',
+
+    /* ---------- ФОН ---------- */
+    /* Встроенный фон: '1'..'4' (assets/backgrounds/<id>.png). */
+    background_id: '1',
 
     /* ---------- БЕЗОПАСНОСТЬ ---------- */
     security_auto_audit: true,

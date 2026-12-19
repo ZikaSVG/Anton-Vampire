@@ -2581,7 +2581,7 @@
    }
    
    .splash-logo-wrap {
-     width: 84px; height: 84px;
+     width: min(580px, 48vh); height: min(580px, 48vh);
      overflow: hidden;
      display: flex; align-items: center; justify-content: center;
      background: var(--card);

@@ -22,8 +22,6 @@ const UXTP_CHECK      = 'C:\\Program Files (x86)\\UltraUXThemePatcher\\Uninstall
 const SKIP_DIRS = new Set(['Установщики', 'Конфиги', '_backups']);
 
 const CONFIG_TARGETS = {
-  'Yasb':    '%USERPROFILE%\\.config\\yasb',
-  'GlazeWM': '%USERPROFILE%\\.glzr\\glazewm',
   'Nexus':   '%APPDATA%\\Winstep\\Nexus',
   'cava':    '%USERPROFILE%\\.config\\cava'
 };

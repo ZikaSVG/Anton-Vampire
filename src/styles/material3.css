@@ -75,9 +75,9 @@
     --md-sys-typescale-label-medium-size:   11px;
     --md-sys-typescale-label-small-size:    10px;
   
-    --font-heading: 'Jersey 10', 'IBM Plex Mono', system-ui, monospace;
-    --font-body: 'Pixelify Sans', 'IBM Plex Mono', 'Segoe UI', system-ui, sans-serif;
-    --font-mono: 'JetBrains Mono', 'IBM Plex Mono', Consolas, monospace;
+    --font-heading: 'Segoe UI', system-ui, sans-serif;
+    --font-body: 'Segoe UI', system-ui, sans-serif;
+    --font-mono: 'Consolas', 'Cascadia Mono', monospace;
     --body-font-size: 13px;
     --heading-font-size: 15px;
     --heading-font-weight: 700;
@@ -2675,7 +2675,7 @@
     gap: 10px; text-align: center; padding: 20px;
   }
   .splash-logo-wrap {
-    width: 100px; height: 100px;
+    width: min(580px, 48vh); height: min(580px, 48vh);
     border-radius: var(--md-sys-shape-corner-full);
     overflow: hidden;
     display: flex; align-items: center; justify-content: center;

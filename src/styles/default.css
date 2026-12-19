@@ -20,9 +20,9 @@
     --info: #a8c7fa;
   
     /* Шрифты (перезаписываются из applyFonts) */
-    --font-heading: 'Jersey 10', 'IBM Plex Mono', system-ui, monospace;
-    --font-body: 'Pixelify Sans', 'IBM Plex Mono', 'Segoe UI', system-ui, sans-serif;
-    --font-mono: 'JetBrains Mono', 'IBM Plex Mono', Consolas, monospace;
+    --font-heading: 'Segoe UI', system-ui, sans-serif;
+    --font-body: 'Segoe UI', system-ui, sans-serif;
+    --font-mono: 'Consolas', 'Cascadia Mono', monospace;
     --body-font-size: 13px;
     --heading-font-size: 15px;
     --heading-font-weight: 700;
@@ -2447,6 +2447,10 @@
     border-radius: var(--radius-sm); background: var(--bg-alt);
     display: block; flex-shrink: 0;
   }
+  .wallpaper-card.active {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent), 0 0 14px color-mix(in srgb, var(--accent) 35%, transparent);
+  }
   .wallpaper-name {
     font-family: var(--font-mono); font-size: 10.5px;
     color: var(--fg-muted);
@@ -2538,7 +2542,7 @@
   }
   
   .splash-logo-wrap {
-    width: 100px; height: 100px;
+    width: min(580px, 48vh); height: min(580px, 48vh);
     border-radius: 50%; overflow: hidden;
     display: flex; align-items: center; justify-content: center;
     background: color-mix(in srgb, var(--card) 80%, transparent);

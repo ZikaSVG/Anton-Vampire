@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Changelog · Anton Vampire v1.3.0 — Полная история версий</title>
-  <meta name="description" content="Полная история версий Anton Vampire: от 4.0.0-beta (бэкапы 1-44, внутренняя разработка) до v1.3.0 (GPL-3.0, 10 security-фиксов, переименование 293 файлов). 11 публичных релизов, 53 бэкапа репозитория." />
+  <title>Changelog · Anton Vampire v1.3.1 — Полная история версий</title>
+  <meta name="description" content="Полная история версий Anton Vampire: от 4.0.0-beta (бэкапы 1-44, внутренняя разработка) до v1.3.1 (лицензия CC BY-NC-SA 4.0, хранение данных Electron, встроенные фоны, любой системный шрифт). 12 публичных релизов, 53 бэкапа репозитория." />
   <meta name="theme-color" content="#0a0a0a" />
   <link rel="icon" type="image/png" href="../assets/icon.png" />
   <link rel="stylesheet" href="style.css" />
@@ -27,7 +27,7 @@
       <li><a href="https://github.com/ZikaSVG/Anton-Vampire" target="_blank" rel="noopener">GitHub</a></li>
     </ul>
     <div class="nav-actions">
-      <span class="nav-badge">v1.3.0</span>
+      <span class="nav-badge">v1.3.1</span>
       <a href="index.html#download" class="btn btn-filled btn-sm">📥 <span>Скачать</span></a>
       <button class="nav-toggle" id="navToggle" aria-label="Меню"><span></span></button>
     </div>
@@ -42,13 +42,13 @@
       <p>
         Полная история развития проекта на основе 53 бэкапов репозитория.
         Версии 4.0.0-beta — внутренняя нумерация периода миграции «Extreme Tweaker → Anton Vampire».
-        Публичные релизы начинаются с v1.0.1-beta (бэкап №45). Текущий стабильный релиз — v1.3.0.
+        Публичные релизы начинаются с v1.0.1-beta (бэкап №45). Текущий стабильный релиз — v1.3.1.
       </p>
       <div class="chips mt-md">
-        <span class="chip chip-accent">🆕 v1.3.0 — Latest</span>
+        <span class="chip chip-accent">🆕 v1.3.1 — Latest</span>
         <span class="chip">11 публичных релизов</span>
         <span class="chip">53 бэкапа</span>
-        <span class="chip">⚖️ GPL-3.0</span>
+        <span class="chip">⚖️ CC BY-NC-SA 4.0</span>
       </div>
     </div>
   </section>
@@ -58,7 +58,7 @@
     <div class="container">
       <div class="stats-grid">
         <div class="stat-card">
-          <div class="stat-value">v1.3.0</div>
+          <div class="stat-value">v1.3.1</div>
           <div class="stat-label">Текущая версия</div>
         </div>
         <div class="stat-card">
@@ -74,7 +74,7 @@
           <div class="stat-label">IPC-каналов</div>
         </div>
         <div class="stat-card">
-          <div class="stat-value">101</div>
+          <div class="stat-value">126</div>
           <div class="stat-label">Тем</div>
         </div>
         <div class="stat-card">
@@ -103,7 +103,8 @@
       </button>
       <div class="toc-title">Версии</div>
       <ul>
-        <li><a href="#v1.3.0">v1.3.0 · latest</a></li>
+        <li><a href="#v1.3.1">v1.3.1 · latest</a></li>
+        <li><a href="#v1.3.0">v1.3.0 · релиз</a></li>
         <li><a href="#v1.2.2">v1.2.2 · бэкап 59</a></li>
         <li><a href="#v1.2.1">v1.2.1 · бэкап 58</a></li>
         <li><a href="#v1.2.0-beta">v1.2.0-beta · бэкап 56</a></li>
@@ -121,11 +122,140 @@
     <!-- ============ CONTENT ============ -->
     <div class="docs-content">
 
-      <!-- ============ v1.3.0 (LATEST) ============ -->
-      <section id="v1.3.0" class="version latest">
+      <!-- ============ v1.3.1 (LATEST) ============ -->
+      <section id="v1.3.1" class="version latest">
+
+        <div class="version-head">
+          <span class="version-num">v1.3.1</span>
+          <span class="badge badge-latest">🆕 Latest</span>
+          <span class="badge badge-release">Release</span>
+          <span class="version-meta">2026 · автор: ZikaSVG · CC BY-NC-SA 4.0</span>
+        </div>
+
+        <p>
+          Правки кода после релиза 1.3.0 + <strong>лицензия CC BY-NC-SA 4.0</strong> (возврат с GPL-3.0),
+          <strong>выбор места хранения данных Electron</strong>, встроенные фоны 1–4,
+          в настройках — абсолютно любой установленный в системе шрифт, логотип на splash-экране
+          в 5 раз больше, +25 тем (итого 126), удаление мёртвых папок и вкладки GlazeWM + YASB.
+        </p>
+
+        <h3>📜 Лицензия — возврат к CC BY-NC-SA 4.0</h3>
+        <p>
+          <code>LICENSE</code> — снова официальный текст <strong>CC BY-NC-SA 4.0</strong>
+          (creativecommons.org) вместо GPL-3.0 из v1.3.0. Обновлены <code>package.json</code>
+          (<code>"license": "CC-BY-NC-SA-4.0"</code>), README.md и все страницы сайта.
+          Авторство All Tweaker не меняется: оригинал — scode18, лицензия MIT.
+        </p>
+
+        <div class="version-stats">
+          <span class="version-stat"><strong>CC</strong> BY-NC-SA 4.0</span>
+          <span class="version-stat"><strong>2</strong> места хранения Electron-данных</span>
+          <span class="version-stat"><strong>4</strong> встроенных фона</span>
+          <span class="version-stat"><strong>126</strong> тем (+25)</span>
+          <span class="version-stat"><strong>580</strong> px — splash-логотип (×5)</span>
+          <span class="version-stat"><strong>0</strong> кастомных шрифтов</span>
+        </div>
+
+        <h3>📦 Правки кода после релиза 1.3.0</h3>
+        <ul>
+          <li><strong><code>extreme_data/</code> → <code>user_data/</code></strong> — папка данных переименована по всему коду (<code>main.js</code>, renderer, подписи кнопок).</li>
+          <li><strong>Удалён встроенный антивирусный модуль</strong> (ClamAV + Loki): константы <code>AV_DIR</code> / <code>CLAM_DIR</code> / <code>LOKI_DIR</code> / <code>WATCH_CFG</code>, автосоздание <code>user_data/antivirus/</code>.</li>
+          <li><strong>В настройках включён подраздел «🛠 Утилиты»</strong> (раньше был закомментирован) и добавлен раздел «Сборка словарей» — документация build-системы прямо в приложении.</li>
+          <li><strong>Сайт обновлён:</strong> новые страницы <code>full-tweaks.html</code> и <code>tweaks.html</code>, обновлены index / docs / changelog / transition / style.css, добавлены screenshot.jpg и old_background.png. Папка <code>tools/</code> удалена из репозитория.</li>
+        </ul>
+
+        <h3>💾 Хранение данных Electron — выбор места</h3>
+        <p>
+          Новая настройка <code>General.electron_data_location</code>:
+          <code>temp</code> (<strong>по умолчанию</strong>) — данные Chromium (кэш, сессия,
+          GPU-шейдеры, дампы) пишутся в <code>%TEMP%\AntonVampire_userdata</code>;
+          <code>user_data</code> — в <code>user_data\electron_userdata</code> рядом с <code>.exe</code>.
+          Переключение — «Настройки → Интерфейс → 💾 Хранение данных Electron»,
+          применяется после перезапуска. Значение читается до загрузки ConfigManager
+          (<code>readElectronDataLocation()</code> в <code>main.js</code>). Настройки приложения
+          всегда остаются в <code>user_data/</code>.
+        </p>
+
+        <h3>🗑 user_data\temp — удалена (не использовалась)</h3>
+        <div class="callout fix">
+          <div class="callout-icon">🧹</div>
+          <div class="callout-body">
+            <div class="callout-title">Мёртвая папка</div>
+            <p style="margin:0">
+              Папка <code>user_data\temp</code> создавалась при каждом запуске
+              (<code>mkdirSync</code> + <code>app.setPath('temp')</code>), но ни код приложения,
+              ни Electron никогда не читали <code>app.getPath('temp')</code>. Запись удалена
+              из <code>sub</code> в <code>setupPortableMode()</code>. Существующую пустую
+              <code>user_data\temp</code> можно удалить вручную.
+            </p>
+          </div>
+        </div>
+
+        <h3>🩸 Встроенные фоны 1–4</h3>
+        <p>
+          Новая папка <code>assets/backgrounds/</code> с файлами <code>1.png</code> … <code>4.png</code>
+          (1920×1080). По умолчанию — фон <code>1</code> (настройка <code>General.background_id</code>).
+          Выбор — «Настройки → Обои → 🩸 Встроенные фоны». Кастомные обои добавляются и
+          удаляются как раньше и имеют приоритет над встроенными. Новые IPC-каналы:
+          <code>background:bundled</code>, <code>background:setBundled</code>.
+        </p>
+
+        <h3>🗳 Вкладка GlazeWM + YASB — удалена</h3>
+        <p>
+          Полностью: вкладка <code>glazewm-yasb.js</code>, 13 IPC-каналов <code>glazewm:*</code> /
+          <code>yasb:*</code>, API-объекты в preload, бэкап-папки <code>user_data/glazewm/</code> и
+          <code>user_data/yasb/</code> (создавались при старте), хелперы <code>backupCopy()</code> /
+          <code>backupTimestamp()</code> / <code>safeBackupName()</code>. Записи <code>'Yasb'</code> и
+          <code>'GlazeWM'</code> удалены из <code>CONFIG_TARGETS</code> в
+          <code>src/main/customization.js</code>.
+        </p>
+
+        <h3>🔤 Шрифты — любой установленный в системе</h3>
+        <p>
+          Все кастомные шрифты удалены: <code>src/styles/fonts.css</code>, 13 пакетов
+          <code>@fontsource/*</code> из <code>dependencies</code> (синхронизирован
+          <code>package-lock.json</code>). Дефолты: <code>Segoe UI</code> / <code>Consolas</code>.
+          В настройках — полноценный <strong>выпадающий список</strong>: клик по полю или кнопка
+          ▾ открывают сразу <strong>весь список всех гарнитур, установленных в Windows</strong>
+          (каждый пункт показан своим шрифтом, сверху счётчик), ввод — живой поиск,
+          ↑/↓ + Enter или клик — выбор. <code>main.js</code> собирает шрифты через
+          PowerShell + GDI+ (<code>InstalledFontCollection</code>, резерв — реестр HKLM/HKCU),
+          новый IPC-канал <code>system:listFonts</code>, в preload — <code>api.system.listFonts()</code>.
+          Первая версия поля на <code>datalist</code> показывала только один вариант
+          (Chromium фильтрует подсказки по уже введённому тексту) — заменена
+          на собственный список. Любую гарнитуру можно и вписать вручную.
+        </p>
+
+        <h3>🖼 Логотип splash-экрана ×5 и +25 тем</h3>
+        <p>
+          Логотип: круг 116×116 → <strong>580×580 px</strong> (5× от исходного; заглушка 🩸:
+          56 → 280 px). Размер задан во <strong>всех 8 стилях оформления</strong> — правила
+          <code>.splash-logo-wrap</code> в темных CSS перекрывали базовый размер кругами
+          80–100 px, из-за чего логотип становился меньше исходного; теперь все
+          стили дают один и тот же круг ×5. Темы: новая группа
+          «🩸 Новые тёмные 2.0» в <code>assets/themes.json</code> — вампирская серия
+          (<code>vampire_blood</code>, <code>blood_moon_pro</code>, <code>royal_vampire</code>,
+          <code>dark_crimson</code>, <code>wine_dark</code>), нейтральные (<code>obsidian</code>,
+          <code>carbon_fiber</code>, <code>slate_dark</code>, <code>steel_dark</code>,
+          <code>matte_noir</code>) и цветные тёмные (<code>midnight_blue</code>, <code>forest_noir</code>,
+          <code>tokyo_neon</code>, <code>electric_blue</code> и другие). Итого 126 тем.
+        </p>
+
+        <h3>📝 Авторство All Tweaker — исправлено</h3>
+        <p>
+          Создатель оригинала — <a href="https://github.com/scode18" target="_blank" rel="noopener">scode18</a>
+          (Nikita Solomon), репозиторий <a href="https://github.com/scode18/All-Tweaker" target="_blank" rel="noopener">scode18/All-Tweaker</a>,
+          лицензия <strong>MIT</strong>. Исправлено в README.md
+          и web/transition.html. Anton Vampire — самостоятельный проект ZikaSVG.
+        </p>
+
+      </section>
+
+      <!-- ============ v1.3.0 ============ -->
+      <section id="v1.3.0" class="version">
+
         <div class="version-head">
           <span class="version-num">v1.3.0</span>
-          <span class="badge badge-latest">🆕 Latest</span>
           <span class="badge badge-release">Release</span>
           <span class="version-meta">2026 · бэкап 60 · автор: ZikaSVG · GPL-3.0</span>
         </div>
@@ -811,7 +941,7 @@
           <li>Раньше было 4 стиля, стало 8</li>
         </ul>
 
-        <h4>🌈 ~100+ тем в 12 группах</h4>
+        <h4>🌈 ~126 тем в 15 группах</h4>
         <ul>
           <li>Material 3, светлые, тёмные ttkbootstrap, тёмные от разработчика, от Антона, от Русланчика, игровые (Vampire: The Masquerade, CS 1.6, CS 2, Diablo, Cyberpunk 2077 ×5), Catppuccin ×4, Dark Reader ×22, Curated 2.0 ×17</li>
           <li>В <code>assets/themes.json</code> стало 94 темы (+2 к 1.0.5: <code>cyberpunk_pink</code>, <code>cyberpunk_purple</code>)</li>
@@ -1256,11 +1386,11 @@
         </div>
 
         <h3>Сводная таблица эволюции</h3>
-        <p>Полная картина развития Anton Vampire от первой строки кода до v1.3.0:</p>
+        <p>Полная картина развития Anton Vampire от первой строки кода до v1.3.1:</p>
 
         <div class="stats-grid">
           <div class="stat-card">
-            <div class="stat-value">v1.3.0</div>
+            <div class="stat-value">v1.3.1</div>
             <div class="stat-label">Текущая версия</div>
           </div>
           <div class="stat-card">
@@ -1273,14 +1403,14 @@
           </div>
           <div class="stat-card">
             <div class="stat-value">~87 KB</div>
-            <div class="stat-label">main.js (v1.3.0)</div>
+            <div class="stat-label">main.js (v1.3.1)</div>
           </div>
           <div class="stat-card">
             <div class="stat-value">103</div>
             <div class="stat-label">IPC-каналов</div>
           </div>
           <div class="stat-card">
-            <div class="stat-value">101</div>
+            <div class="stat-value">126</div>
             <div class="stat-label">Тем</div>
           </div>
           <div class="stat-card">
@@ -1309,13 +1439,12 @@
         <p>Полный репозиторий твиков «1200+» хранится в build-артефактах и генерируется через <code>build_*</code> Python-скрипты. В репозитории оставлены только «активные» BAT-файлы + JSON-каталоги.</p>
 
         <div class="callout tip mt-lg">
-          <div class="callout-icon">🚀</div>
+          <div class="callout-icon">🩸</div>
           <div class="callout-body">
-            <div class="callout-title">Что дальше</div>
+            <div class="callout-title">Актуальная версия</div>
             <p>
-              Дальнейшие планы: расширение ViVeTool-твиков для 27H2, интеграция с Windows
-              Terminal, поддержка winget-пакетов, перевод UI на английский. Следите за
-              <a href="https://github.com/ZikaSVG/Anton-Vampire" target="_blank" rel="noopener">GitHub</a>.
+              Сейчас актуальна <strong>v1.3.1</strong>. История всех изменений — в разделах выше
+              и в <a href="https://github.com/ZikaSVG/Anton-Vampire/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md</a>.
             </p>
           </div>
         </div>
@@ -1334,12 +1463,12 @@
         <span>ANTON VAMPIRE</span>
       </div>
       <p class="footer-desc">
-        Готический Windows-оптимизатор на Electron 44. 1200+ твиков, 100+ тем,
-        VampireOS, ViVeTool 25H2/26H2, GlazeWM+YASB редактор. Open Source под GPL-3.0.
+        Готический Windows-оптимизатор на Electron 44. 1200+ твиков, 126 тем,
+        VampireOS, ViVeTool 25H2/26H2, встроенные фоны. Open Source под CC BY-NC-SA 4.0.
       </p>
       <div class="chips">
-        <span class="chip">v1.3.0</span>
-        <span class="chip chip-accent">GPL-3.0</span>
+        <span class="chip">v1.3.1</span>
+        <span class="chip chip-accent">CC BY-NC-SA 4.0</span>
         <span class="chip">Electron 44</span>
       </div>
     </div>
@@ -1370,13 +1499,13 @@
         <li><a href="https://www.tinkoff.ru/cf/2VBH9zSztcW" target="_blank" rel="noopener">Tinkoff</a></li>
         <li><a href="https://github.com/ZikaSVG/Anton-Vampire" target="_blank" rel="noopener">Star on GitHub ⭐</a></li>
         <li><a href="https://github.com/ZikaSVG/Anton-Vampire/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md</a></li>
-        <li><a href="https://github.com/ZikaSVG/Anton-Vampire/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE (GPL-3.0)</a></li>
+        <li><a href="https://github.com/ZikaSVG/Anton-Vampire/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE (CC BY-NC-SA 4.0)</a></li>
       </ul>
     </div>
   </div>
 
   <div class="footer-bottom">
-    <span>© 2026 ZikaSVG · v1.3.0 · <span class="footer-license">⚖️ GPL-3.0</span></span>
+    <span>© 2026 ZikaSVG · v1.3.1 · <span class="footer-license">⚖️ CC BY-NC-SA 4.0</span></span>
     <span>Material You · Gothic Vampire Edition · Built with 🩸</span>
   </div>
 </footer>

@@ -1,6 +1,6 @@
 # Changelog — Anton Vampire
 
-> Полная история развития проекта на основе 53 бэкапов репозитория + апдейт v1.3.0.
+> Полная история развития проекта на основе 53 бэкапов репозитория + апдейты v1.3.0 и v1.3.1.
 > Версии 4.0.0-beta — внутренняя нумерация периода миграции «Extreme Tweaker → Anton Vampire».
 > Публичные релизы начинаются с **v1.0.1-beta** (бэкап №45).
 
@@ -11,7 +11,8 @@
 
 ## Содержание
 
-- [v1.3.0 (latest, GPL3 + security + переименование + перевод)](#v130--latest-gpl3--security--переименование--перевод)
+- [v1.3.1 (latest, CC BY-NC-SA 4.0 + любой системный шрифт + splash ×5 + фоны + чистка)](#v131--latest-cc-by-nc-sa-40--любой-системный-шрифт--splash-5--фоны--чистка)
+- [v1.3.0 (GPL3 + security + переименование + перевод)](#v130--gpl3--security--переименование--перевод)
 - [v1.2.2 (бэкап 59)](#v122--бэкап-59)
 - [v1.2.1 (бэкап 58 — промежуточный, в репозиторий вошёл как 1.2.2)](#v121--бэкап-58)
 - [v1.2.0-beta (бэкап 56)](#v120-beta--бэкап-56)
@@ -25,7 +26,136 @@
 
 ---
 
-## v1.3.0  ·  latest, GPL3 + security + переименование + перевод
+## v1.3.1 · latest, CC BY-NC-SA 4.0 + любой системный шрифт + splash ×5 + фоны + чистка
+
+**Версия в `package.json`:** `1.3.1`  ·  **Автор:** `ZikaSVG`  ·  **Лицензия:** `CC BY-NC-SA 4.0` (в v1.3.0 была GPL-3.0)
+
+> Правки кода после релиза 1.3.0 + возврат лицензии CC BY-NC-SA 4.0,
+> выбор места хранения данных Electron, встроенные фоны 1–4, в настройках
+> шрифтов — абсолютно любой установленный в системе шрифт, логотип
+> на splash-экране в 5 раз больше, +25 тем (итого 126), удаление мёртвых
+> папок и вкладки GlazeWM + YASB.
+
+### 📜 Лицензия — возврат к CC BY-NC-SA 4.0
+
+- `LICENSE` — снова полный официальный текст CC BY-NC-SA 4.0 (20 850 байт,
+  загружен с creativecommons.org) вместо GPL-3.0 из v1.3.0.
+- `package.json`: `"license": "CC-BY-NC-SA-4.0"`, описание без упоминания GPL3.
+- README.md и все страницы сайта (`web/`) — бейджи, разделы лицензии
+  и футеры переведены на CC BY-NC-SA 4.0.
+- Авторство All Tweaker не меняется: оригинал — scode18, лицензия MIT.
+
+### 📦 Правки кода после релиза 1.3.0
+
+- **`extreme_data/` → `user_data/`.** Папка данных переименована по всему коду:
+  `main.js` (`PORTABLE_DATA_DIR`), renderer (`services.js` — `services_status.json`,
+  `customization.js` — `cursors_cache/`), подписи кнопок (`📂 user_data`).
+- **Удалён встроенный антивирусный модуль** (ClamAV + Loki): константы
+  `AV_DIR` / `CLAM_DIR` / `LOKI_DIR` / `WATCH_CFG`, автосоздание
+  `user_data/antivirus/`, чтение `watch.json`.
+- **В настройках включён подраздел «🛠 Утилиты»** (раньше был закомментирован)
+  и добавлен раздел «Сборка словарей» — документация build-системы
+  (`tweaks/jsons/`, `npm run build:tabs`) прямо в приложении.
+- **Сайт обновлён:** новые страницы `web/full-tweaks.html` (полный каталог твиков)
+  и `web/tweaks.html`, обновлены `index.html` / `docs.html` / `changelog.html` /
+  `transition.html` / `style.css`, добавлены `web/screenshot.jpg` и
+  `web/old_background.png`. Папка `tools/` удалена из репозитория.
+
+### 💾 Хранение данных Electron — выбор места
+
+Новая настройка `General.electron_data_location`:
+
+- `temp` (**по умолчанию**) — данные Chromium (кэш, сессия, GPU-шейдеры, дампы)
+  пишутся в `%TEMP%\AntonVampire_userdata`; не засоряют папку программы и
+  очищаются системной очисткой диска;
+- `user_data` — в `user_data\electron_userdata` рядом с `.exe` (полная автономность).
+
+Переключение — «Настройки → Интерфейс → 💾 Хранение данных Electron», применяется
+после перезапуска. Значение читается **до** загрузки ConfigManager:
+`readElectronDataLocation()` в `main.js` парсит `user_data/settings.json` напрямую.
+Настройки приложения (`settings.json`, логи) всегда остаются в `user_data/`.
+
+### 🗑 user_data\temp — удалена (не использовалась)
+
+Папка `user_data\temp` создавалась при каждом запуске (`mkdirSync` +
+`app.setPath('temp')`), но ни код приложения, ни Electron никогда не читали
+`app.getPath('temp')` — мёртвая папка. Запись удалена из `sub` в
+`setupPortableMode()`. Chromium по-прежнему использует системный `%TEMP%`
+по умолчанию. Существующую пустую `user_data\temp` можно удалить вручную.
+
+### 🩸 Встроенные фоны 1–4
+
+Новая папка `assets/backgrounds/` с файлами `1.png` … `4.png` (1920×1080).
+По умолчанию — фон `1` (настройка `General.background_id`). Выбор — «Настройки →
+Обои → 🩸 Встроенные фоны». Кастомные обои добавляются и удаляются как раньше
+и имеют приоритет над встроенными (кнопка «✕ Убрать фон» возвращает встроенный).
+Новые IPC-каналы: `background:bundled`, `background:setBundled`.
+
+### 🗳 Вкладка GlazeWM + YASB — удалена
+
+Полностью: вкладка `glazewm-yasb.js`, 13 IPC-каналов `glazewm:*` / `yasb:*`,
+API-объекты в preload, бэкап-папки `user_data/glazewm/` и `user_data/yasb/`
+(создавались при старте), хелперы `backupCopy()` / `backupTimestamp()` /
+`safeBackupName()`. Записи `'Yasb'` и `'GlazeWM'` удалены из `CONFIG_TARGETS`
+в `src/main/customization.js`.
+
+### 🔤 Шрифты — кастомные удалены, в настройках любой системный
+
+Все кастомные шрифты удалены: `src/styles/fonts.css`, 13 пакетов `@fontsource/*`
+из `dependencies` (и синхронизирован `package-lock.json`), записи в
+`package.json.build.files`. Дефолты: `Segoe UI` / `Consolas`.
+
+В настройках теперь можно выбрать **абсолютно любой шрифт, установленный
+в системе** — не короткий фиксированный список. `main.js` собирает полный
+список гарнитур через PowerShell + GDI+ (`InstalledFontCollection`, видит
+и пользовательские шрифты HKCU; резерв — реестр Windows HKLM/HKCU),
+новый IPC-канал `system:listFonts` (пустой результат не кэшируется —
+повторная попытка при следующем открытии), в preload —
+`api.system.listFonts()`.
+
+Поле выбора — полноценный **выпадающий список**: клик по полю или кнопка
+▾ открывают сразу **весь список шрифтов системы** (счётчик наверху —
+«Всего шрифтов в системе: N»), каждый пункт отрисован **своим шрифтом**;
+ввод — живой поиск по всем гарнитурам; стрелки ↑/↓ + Enter, выбор кликом,
+Esc — закрыть; живое превью «Aa Аа 123» и мгновенное применение.
+Встроенный короткий список остаётся только запасным вариантом на случай,
+если системный перечислить не удалось. Первая версия поля на `datalist`
+оказалась нерабочей — Chromium фильтровал подсказки по уже введённому
+тексту и показывал единственный вариант, поэтому заменена на
+собственный список.
+
+### 🖼 Логотип splash-экрана — больше в 5 раз
+
+Круг с логотипом: 116×116 → **580×580 px** (5× от исходного; на маленьких
+окнах — `min(580px, 48vh)`), заглушка 🩸: 56 → 280 px, внутренний отступ
+логотипа 8 → 18 px, усилено свечение рамки.
+
+Размер переопределён **во всех 8 стилях оформления** (`default`,
+`material3`, `materialmini`, `cyberpunk`, `minipunk`, `altpunk`, `kitty`,
+`pixel`) — их правила `.splash-logo-wrap` загружаются после базовых стилей
+из `index.html` и перекрывали размер кругами 80–100 px, из-за чего логотип
+на практике становился меньше исходного. Теперь все стили дают один и тот
+же круг ×5, сохраняя своё оформление (рамки, скругления, свечение).
+
+### 🎨 +25 новых тем (итого 126)
+
+Новая группа «🩸 Новые тёмные 2.0» в `assets/themes.json`: вампирская серия
+(`vampire_blood`, `blood_moon_pro`, `royal_vampire`, `dark_crimson`, `wine_dark`),
+нейтральные (`obsidian`, `carbon_fiber`, `slate_dark`, `steel_dark`, `matte_noir`),
+цветные (`midnight_blue`, `forest_noir`, `dark_tea`, `coffee_dark`, `olive_dark`,
+`amethyst`, `neon_orchid`, `electric_blue`, `tokyo_neon`, `sunset_dark`,
+`arctic_dark`, `mint_dark`, `lavender_dark`, `peach_dark`, `sand_dark`).
+
+### 📝 Авторство All Tweaker — исправлено
+
+Создатель оригинала — **scode18** (Nikita Solomon), репозиторий
+`github.com/scode18/All-Tweaker`, лицензия **MIT**. Исправлено
+в README.md и web/transition.html. Anton Vampire — самостоятельный
+проект ZikaSVG.
+
+---
+
+## v1.3.0  ·  GPL3 + security + переименование + перевод
 
 **Версия в `package.json`:** `1.3.0`  ·  **Автор:** `ZikaSVG`  ·  **Лицензия:** `GPL-3.0` (раньше CC BY-NC-SA 4.0)
 
@@ -70,12 +200,11 @@ function safeEnum(value, allowed) { /* whitelist enum */ }
 | 2 | SSRF | `wallpapers:addFromUrl` | `safeHttpUrl()` — запрет private/link-local IP |
 | 3 | Произвольное удаление файлов | `shell:deleteFile` | Только внутри `user_data/` |
 | 4 | Произвольное открытие путей | `shell:openPath` | Только `tweaks/`, `user_data/`, user home, `~/.glzr/`, `~/.config/` |
-| 5 | Path traversal в restore | `glazewm:restore`, `yasb:restore` | `safeBackupName()` — запрет `/`, `\\`, `..` |
-| 6 | Command injection | `buildTabs:run` (`options.only`) | Только `[a-z0-9_-]+` |
-| 7 | Command injection | `buildTools:run` (`scriptName`) | Только `[a-z0-9_-]+\.py` |
-| 8 | Невалидированный IP | `netmon:resolveHost` | `safeIpv4()` — 4 октета 0-255 |
-| 9 | Невалидированный enum | `security:audit` | `safeEnum()` — только `security/privacy/comfort` |
-| 10 | Logger переполнение | `logger:info/warn/error` | Обрезка до 4000 символов |
+| 5 | Command injection | `buildTabs:run` (`options.only`) | Только `[a-z0-9_-]+` |
+| 6 | Command injection | `buildTools:run` (`scriptName`) | Только `[a-z0-9_-]+\.py` |
+| 7 | Невалидированный IP | `netmon:resolveHost` | `safeIpv4()` — 4 октета 0-255 |
+| 8 | Невалидированный enum | `security:audit` | `safeEnum()` — только `security/privacy/comfort` |
+| 9 | Logger переполнение | `logger:info/warn/error` | Обрезка до 4000 символов |
 
 ### ✏️ Переименование файлов твиков (293 уникальных имени)
 

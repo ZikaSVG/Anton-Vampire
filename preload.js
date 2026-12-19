@@ -200,10 +200,16 @@ contextBridge.exposeInMainWorld('api', {
   },
 
   background: {
-    save:    (p) => ipcRenderer.invoke('background:save', p),
-    clear:   ()  => ipcRenderer.invoke('background:clear'),
-    get:     ()  => ipcRenderer.invoke('background:get'),
-    default: ()  => ipcRenderer.invoke('background:default')
+    save:       (p)  => ipcRenderer.invoke('background:save', p),
+    clear:      ()   => ipcRenderer.invoke('background:clear'),
+    get:        ()   => ipcRenderer.invoke('background:get'),
+    default:    ()   => ipcRenderer.invoke('background:default'),
+    bundled:    ()   => ipcRenderer.invoke('background:bundled'),
+    setBundled: (id) => ipcRenderer.invoke('background:setBundled', id)
+  },
+
+  system: {
+    listFonts: () => ipcRenderer.invoke('system:listFonts')
   },
 
   wallpapers: {
@@ -218,23 +224,6 @@ contextBridge.exposeInMainWorld('api', {
     stats: () => ipcRenderer.invoke('hardware:stats')
   },
 
-  glazewm: {
-    readConfig:  () => ipcRenderer.invoke('glazewm:read-config'),
-    writeConfig: (content) => ipcRenderer.invoke('glazewm:write-config', content),
-    reload:      () => ipcRenderer.invoke('glazewm:reload'),
-    backup:      () => ipcRenderer.invoke('glazewm:backup'),
-    listBackups: () => ipcRenderer.invoke('glazewm:list-backups'),
-    restore:     (name) => ipcRenderer.invoke('glazewm:restore', name),
-  },
-  yasb: {
-    readConfig:  () => ipcRenderer.invoke('yasb:read-config'),
-    readStyles:  () => ipcRenderer.invoke('yasb:read-styles'),
-    writeConfig: (content) => ipcRenderer.invoke('yasb:write-config', content),
-    writeStyles: (content) => ipcRenderer.invoke('yasb:write-styles', content),
-    backup:      () => ipcRenderer.invoke('yasb:backup'),
-    listBackups: () => ipcRenderer.invoke('yasb:list-backups'),
-    restore:     (name) => ipcRenderer.invoke('yasb:restore', name),
-  },
   extremeData: {
     openFolder: () => ipcRenderer.invoke('extreme-data:open'),
   },

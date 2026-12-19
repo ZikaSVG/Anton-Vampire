@@ -1,5 +1,5 @@
 import {
-  state, toast, Sound, clearBackground,
+  state, toast, Sound, clearBackground, setBackground,
   reapplyTheme, reapplyFontsAndShape, applyWallpaperAsBackground,
   navigate,
   setUiStyle,
@@ -14,7 +14,6 @@ import {
 } from '../themes.js';
 import { STYLES } from '../styles/style-loader.js';
 import { buildToolsSection } from './settings-tools.js';
-import { renderGlazeYasbTab } from './glazewm-yasb.js';
 
 export async function renderSettings() {
   const tabsNav = document.getElementById('tabs-nav');
@@ -39,7 +38,6 @@ export async function renderSettings() {
     { id: 'appearance', label: '🎨 Внешний вид' },
     { id: 'fonts',      label: '🔤 Шрифты' },
     { id: 'interface', label: '🖥 Интерфейс' },
-    { id: 'glazewm-yasb', label: '🪟 GlazeWM + YASB', render: renderGlazeYasbTab },
     { id: 'tools',      label: '🛠 Утилиты' },
     { id: 'wallpapers', label: '🖼 Обои' },
     { id: 'about',      label: 'ℹ О программе' }
@@ -77,7 +75,6 @@ export async function renderSettings() {
     else if (currentSubtab === 'fonts')     host.appendChild(sectionFonts());
     else if (currentSubtab === 'interface') host.appendChild(sectionInterface());
     else if (currentSubtab === 'tools') host.appendChild(sectionTools());
-    else if (currentSubtab === 'glazewm-yasb')  renderGlazeYasbTab(host);
     else if (currentSubtab === 'wallpapers') sectionWallpapers(host);
     else if (currentSubtab === 'about') host.appendChild(sectionAbout());
   }
@@ -126,21 +123,17 @@ export async function renderSettings() {
     const g = cfg.General || {};
 
     frag.appendChild(section('🔠 Шрифт заголовков', [
-      hint('Заголовки в приложении. Пиксельные шрифты (Jersey 10, Pixelify Sans, ' +
-           'Press Start 2P, VT323) содержат только латиницу — для русских букв ' +
-           'используется fallback-шрифт ниже.<br><br>' +
-           '<b>★</b> — variable-шрифты: поддерживают тонкую настройку веса (100–900) ' +
-           'одним файлом.'),
+      hint('Заголовки в приложении. Доступен <b>любой шрифт, установленный в системе</b> — нажми ▾ или кликни в поле: откроется полный список всех шрифтов, каждый показан своим шрифтом. Можно и искать вводом, и вписать имя вручную. Своих шрифтов приложение не поставляет.'),
       fontSelectField(
         'Заголовки — латиница (Aa Bb Cc)',
         'General.font_heading_latin',
-        g.font_heading_latin || 'Jersey 10',
+        g.font_heading_latin || 'Segoe UI',
         FONT_HEADING_LATIN_OPTIONS
       ),
       fontSelectField(
         'Заголовки — кириллица (Аа Бб Вв)',
         'General.font_heading_cyr',
-        g.font_heading_cyr || 'IBM Plex Mono',
+        g.font_heading_cyr || 'Segoe UI',
         FONT_HEADING_CYR_OPTIONS
       ),
       numberField('Размер заголовков (px)', 'General.heading_font_size',
@@ -151,18 +144,17 @@ export async function renderSettings() {
     ]));
 
     frag.appendChild(section('🔡 Шрифт основного текста', [
-      hint('Текст карточек, кнопок, описаний. Для русских букв используется ' +
-           'отдельный шрифт — пиксельные шрифты не имеют кириллицы.'),
+      hint('Текст карточек, кнопок, описаний. Доступен <b>любой шрифт, установленный в системе</b> — нажми ▾ или кликни в поле: откроется полный список всех шрифтов. Кастомные шрифты с приложением не поставляются.'),
       fontSelectField(
         'Текст — латиница (Aa Bb Cc)',
         'General.font_body_latin',
-        g.font_body_latin || 'Pixelify Sans',
+        g.font_body_latin || 'Segoe UI',
         FONT_BODY_LATIN_OPTIONS
       ),
       fontSelectField(
         'Текст — кириллица (Аа Бб Вв)',
         'General.font_body_cyr',
-        g.font_body_cyr || 'IBM Plex Mono',
+        g.font_body_cyr || 'Segoe UI',
         FONT_BODY_CYR_OPTIONS
       ),
       numberField('Размер основного текста (px)', 'General.body_font_size',
@@ -177,7 +169,7 @@ export async function renderSettings() {
       fontSelectField(
         'Моно-шрифт',
         'General.font_mono',
-        g.font_mono || 'JetBrains Mono',
+        g.font_mono || 'Consolas',
         FONT_MONO_OPTIONS
       ),
       previewField('Пример моно', 'mono')
@@ -259,6 +251,23 @@ export async function renderSettings() {
         cfg.General?.show_cancel_buttons !== false,
         'Рядом с твиками, у которых есть парный файл отмены, показывать кнопку ↩ для быстрого отката. ' +
         'Работает во вкладках XOS / ReviOS / Atlas / VainOS и других наборах.')
+    ]));
+
+    frag.appendChild(section('💾 Хранение данных Electron', [
+      selectField('Где хранить данные Chromium', 'General.electron_data_location',
+        cfg.General?.electron_data_location || 'temp',
+        ['temp', 'user_data'],
+        {
+          labels: {
+            'temp':      '%TEMP%\\AntonVampire_userdata (по умолчанию)',
+            'user_data': 'user_data\\electron_userdata (рядом с .exe)'
+          }
+        }),
+      hint('Куда писать кэш Chromium, сессию, дампы памяти и логи движка. ' +
+           '<b>%TEMP%</b> — не засоряет папку программы, очищается системой при очистке диска. ' +
+           '<b>user_data</b> — всё рядом с .exe (полная автономность, но папка растёт). ' +
+           'Настройки приложения (settings.json, логи) всегда остаются в user_data. ' +
+           '<b>Требуется перезапуск.</b>')
     ]));
 
     frag.appendChild(section('⚡ Загрузка вкладок', [
@@ -407,6 +416,66 @@ export async function renderSettings() {
       <button class="btn danger" id="wp-clear">✕ Убрать фон</button>
     `;
     body.appendChild(toolbar);
+
+    /* ---------- Встроенные фоны (assets/backgrounds/1.png .. 4.png) ---------- */
+    const bgTitle = document.createElement('h4');
+    bgTitle.textContent = '🩸 Встроенные фоны';
+    bgTitle.style.cssText = 'margin:14px 0 8px;font-size:13px;color:var(--accent)';
+    body.appendChild(bgTitle);
+
+    const bgHint = document.createElement('div');
+    bgHint.className = 'muted';
+    bgHint.style.fontSize = '11px';
+    bgHint.style.marginBottom = '8px';
+    bgHint.textContent = 'Фон по умолчанию — «Фон 1». Кастомные обои ниже имеют приоритет над встроенными: чтобы вернуть встроенный, нажмите «✕ Убрать фон».';
+    body.appendChild(bgHint);
+
+    const bgGrid = document.createElement('div');
+    bgGrid.className = 'wallpaper-grid';
+    body.appendChild(bgGrid);
+
+    let bgCurrent = '1';
+    async function reloadBundled() {
+      bgGrid.innerHTML = '<div class="muted">Загрузка...</div>';
+      let data = { items: [], current: '1' };
+      try { data = await window.api.background.bundled(); } catch { /* ignore */ }
+      bgCurrent = String(data.current || '1');
+      bgGrid.innerHTML = '';
+      if (!data.items.length) {
+        bgGrid.innerHTML = '<div class="muted">Папка assets/backgrounds не найдена.</div>';
+        return;
+      }
+      for (const b of data.items) {
+        const active = b.id === bgCurrent;
+        const card = document.createElement('div');
+        card.className = 'wallpaper-card' + (active ? ' active' : '');
+        card.innerHTML = `
+          <img src="file://${b.path.replace(/\\/g, '/')}" alt="">
+          <div class="wallpaper-name" title="${b.name}">${b.name}${active ? ' ✓' : ''}</div>
+          <div class="wallpaper-actions">
+            ${active
+              ? '<button class="btn success" disabled>Активен</button>'
+              : '<button class="btn success" data-role="apply">Применить</button>'}
+          </div>
+        `;
+        const applyBtn = card.querySelector('[data-role="apply"]');
+        if (applyBtn) {
+          applyBtn.addEventListener('click', async () => {
+            Sound.click();
+            const r = await window.api.background.setBundled(b.id);
+            if (r && r.ok) {
+              setBackground(r.path);
+              toast(`Фон ${r.id} применён`, 'success', 1500);
+              reloadBundled();
+            } else {
+              toast((r && r.error) || 'Не удалось применить фон', 'error');
+            }
+          });
+        }
+        bgGrid.appendChild(card);
+      }
+    }
+    reloadBundled();
 
     const grid = document.createElement('div');
     grid.className = 'wallpaper-grid';
@@ -672,29 +741,65 @@ export async function renderSettings() {
     return wrap;
   }
 
-  /* ---------- выбор шрифта с превью ---------- */
+  /* ---------- система: полный список установленных шрифтов ----------
+     Пустой результат НЕ кэшируется — повторная попытка при следующем открытии. */
+  let _systemFontsCache = null;
+  let _systemFontsPromise = null;
+  function loadSystemFonts() {
+    if (_systemFontsCache && _systemFontsCache.length) {
+      return Promise.resolve(_systemFontsCache);
+    }
+    if (!_systemFontsPromise) {
+      try {
+        _systemFontsPromise = (window.api.system && window.api.system.listFonts)
+          ? window.api.system.listFonts()
+          : Promise.resolve([]);
+      } catch { _systemFontsPromise = Promise.resolve([]); }
+      _systemFontsPromise = _systemFontsPromise.then((fonts) => {
+        if (Array.isArray(fonts) && fonts.length) {
+          _systemFontsCache = fonts;
+          return _systemFontsCache;
+        }
+        _systemFontsPromise = null; // пусто — попробуем ещё раз позже
+        return [];
+      }).catch(() => { _systemFontsPromise = null; return []; });
+    }
+    return _systemFontsPromise;
+  }
+
+  /* ---------- выбор ЛЮБОГО шрифта: выпадающий список СО ВСЕМИ шрифтами ----------
+     Фокус или ▾ — сразу полный список всех установленных шрифтов (без фильтра
+     по текущему значению). Печать — живой поиск. Клик — выбор. Enter — выбор
+     подсвеченного или введённого вручную. Каждый пункт показан своим шрифтом. */
   function fontSelectField(label, key, value, options) {
     const wrap = document.createElement('div');
     wrap.className = 'field';
     wrap.innerHTML = `<label class="field-label">${label}</label>`;
 
     const row = document.createElement('div');
-    row.style.display = 'flex';
-    row.style.gap = '8px';
-    row.style.alignItems = 'center';
+    row.style.cssText = 'display:flex;gap:8px;align-items:center;';
 
-    const sel = document.createElement('select');
-    sel.className = 'field-control';
-    sel.style.flex = '1';
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.className = 'field-control';
+    input.style.flex = '1';
+    input.setAttribute('autocomplete', 'off');
+    input.spellcheck = false;
+    input.value = String(value ?? '');
 
-    for (const opt of options) {
-      const o = document.createElement('option');
-      o.value = opt.id;
-      o.textContent = opt.label;
-      if (String(value) === String(opt.id)) o.selected = true;
-      sel.appendChild(o);
-    }
-    if (sel.selectedIndex < 0 && options.length) sel.selectedIndex = 0;
+    // Кнопка ▾ — открывает ПОЛНЫЙ список всех шрифтов
+    const dropBtn = document.createElement('button');
+    dropBtn.type = 'button';
+    dropBtn.textContent = '▾';
+    dropBtn.title = 'Показать все шрифты';
+    dropBtn.style.cssText = `
+      flex: 0 0 34px; width: 34px; height: 34px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: var(--radius-sm, 8px);
+      border: 1px solid color-mix(in srgb, var(--border) 40%, transparent);
+      background: color-mix(in srgb, var(--accent) 14%, transparent);
+      color: var(--fg); cursor: pointer; font-size: 13px;
+    `;
 
     const previewBox = document.createElement('span');
     previewBox.style.cssText = `
@@ -703,30 +808,212 @@ export async function renderSettings() {
       background: color-mix(in srgb, var(--bg-alt) 60%, transparent);
       border: 1px solid color-mix(in srgb, var(--border) 30%, transparent);
       border-radius: var(--radius-sm, 8px);
-      font-size: 13px;
-      color: var(--fg);
-      white-space: nowrap;
-      overflow: hidden;
+      font-size: 13px; color: var(--fg);
+      white-space: nowrap; overflow: hidden;
     `;
     previewBox.textContent = 'Aa Аа 123';
-    previewBox.style.fontFamily = `'${sel.value}', 'IBM Plex Mono', monospace`;
+    previewBox.style.fontFamily = `'${input.value}', Consolas, monospace`;
 
-    sel.addEventListener('change', async () => {
+    /* ---------- сохранение ---------- */
+    let committed = String(value ?? '');
+    const commit = async () => {
+      const v = input.value.trim();
+      if (!v) { input.value = committed; return; }
+      if (v === committed) return;
+      committed = v;
       Sound.click();
-      const v = sel.value;
       await window.api.config.set(key, v);
 
       const [sec, sub] = key.split('.');
       if (state.config[sec]) state.config[sec][sub] = v;
 
-      previewBox.style.fontFamily = `'${v}', 'IBM Plex Mono', monospace`;
+      previewBox.style.fontFamily = `'${v}', Consolas, monospace`;
 
       const g = state.config.General || {};
       applyFonts(g);
       toast('Шрифт сохранён: ' + v, 'success', 1200);
+    };
+
+    /* ---------- плавающая панель со всеми шрифтами ---------- */
+    let allFonts = options.map((o) => o.id); // запасной набор, пока не пришёл системный
+    const panel = document.createElement('div');
+    panel.style.cssText = `
+      position: fixed; display: none; z-index: 2147483000;
+      max-height: 300px; overflow-y: auto; padding: 4px;
+      background: var(--card, #1e1c22);
+      border: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+      border-radius: 10px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+      scrollbar-width: thin;
+    `;
+    const countBar = document.createElement('div');
+    countBar.className = 'muted';
+    countBar.style.cssText = 'font-size:10.5px;padding:4px 8px 6px;';
+    panel.appendChild(countBar);
+
+    let itemNodes = [];
+    let activeIndex = -1;
+
+    const onDocDown = (e) => {
+      if (!panel.contains(e.target) && e.target !== input && !dropBtn.contains(e.target)) closePanel();
+    };
+    const onDocScroll = (e) => {
+      if (panel.contains(e.target)) return; // скролл внутри самой панели не закрывает
+      closePanel();
+    };
+
+    function closePanel() {
+      panel.style.display = 'none';
+      panel.remove();
+      document.removeEventListener('mousedown', onDocDown, true);
+      window.removeEventListener('resize', closePanel);
+      window.removeEventListener('scroll', onDocScroll, true);
+      activeIndex = -1;
+    }
+
+    function paintItem(it, active) {
+      it.style.background = active
+        ? 'color-mix(in srgb, var(--accent) 26%, transparent)'
+        : 'transparent';
+    }
+
+    function renderItems(filter) {
+      itemNodes.forEach((n) => n.remove());
+      itemNodes = [];
+      activeIndex = -1;
+      const f = String(filter || '').trim().toLowerCase();
+      const list = f ? allFonts.filter((n) => n.toLowerCase().includes(f)) : allFonts;
+      countBar.textContent = f
+        ? `Найдено шрифтов: ${list.length}`
+        : `Всего шрифтов в системе: ${list.length}`;
+      const cur = input.value.trim();
+      for (const name of list) {
+        const it = document.createElement('div');
+        it.textContent = name;
+        it.dataset.font = name;
+        it.style.cssText = `
+          padding: 6px 10px; cursor: pointer; font-size: 13.5px;
+          color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+          border-radius: 6px;
+        `;
+        it.style.fontFamily = `'${name}', Consolas, monospace`; // каждый пункт своим шрифтом
+        paintItem(it, name === cur);
+        it.addEventListener('mouseenter', () => paintItem(it, true));
+        it.addEventListener('mouseleave', () => paintItem(it, name === cur));
+        it.addEventListener('mousedown', (e) => e.preventDefault()); // фокус остаётся в поле
+        it.addEventListener('click', () => {
+          input.value = name;
+          closePanel();
+          commit();
+        });
+        panel.appendChild(it);
+        itemNodes.push(it);
+      }
+      if (!list.length) {
+        const empty = document.createElement('div');
+        empty.className = 'muted';
+        empty.style.cssText = 'padding: 8px 10px; font-size: 12px;';
+        empty.textContent = 'Ничего не найдено — можно ввести имя шрифта вручную';
+        panel.appendChild(empty);
+        itemNodes.push(empty);
+      }
+    }
+
+    async function ensureFonts() {
+      try {
+        const fonts = await loadSystemFonts();
+        if (Array.isArray(fonts) && fonts.length && fonts.length !== allFonts.length) {
+          allFonts = fonts.slice();
+          return true;
+        }
+      } catch { /* остаёмся на запасном наборе */ }
+      return false;
+    }
+
+    async function openPanel(showAll) {
+      const r = input.getBoundingClientRect();
+      panel.style.left = Math.round(r.left) + 'px';
+      panel.style.width = Math.max(Math.round(r.width), 260) + 'px';
+      panel.style.top = Math.round(r.bottom + 4) + 'px';
+      renderItems(showAll ? '' : input.value);
+      panel.style.display = 'block';
+      document.body.appendChild(panel);
+      requestAnimationFrame(() => {
+        const ph = panel.getBoundingClientRect();
+        if (ph.bottom > window.innerHeight - 8) {
+          panel.style.top = Math.max(8, Math.round(r.top - ph.height - 4)) + 'px';
+        }
+        if (activeIndex >= 0 && itemNodes[activeIndex]) {
+          itemNodes[activeIndex].scrollIntoView({ block: 'nearest' });
+        } else {
+          panel.scrollTop = 0;
+        }
+      });
+      document.addEventListener('mousedown', onDocDown, true);
+      window.addEventListener('resize', closePanel);
+      window.addEventListener('scroll', onDocScroll, true);
+      if (await ensureFonts()) {
+        if (panel.style.display === 'block') renderItems(showAll ? '' : input.value);
+      }
+    }
+
+    function highlightActive() {
+      itemNodes.forEach((n, i) => {
+        if (!n.dataset.font) return;
+        paintItem(n, i === activeIndex || n.dataset.font === input.value.trim());
+        if (i === activeIndex) n.scrollIntoView({ block: 'nearest' });
+      });
+    }
+
+    dropBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      Sound.click();
+      if (panel.style.display === 'block') closePanel();
+      else openPanel(true); // ▾ — всегда полный список
     });
 
-    row.appendChild(sel);
+    input.addEventListener('focus', () => {
+      if (panel.style.display !== 'block') openPanel(true); // фокус — сразу все шрифты
+    });
+    input.addEventListener('input', () => {
+      if (panel.style.display !== 'block') openPanel(false);
+      else renderItems(input.value); // живой поиск по мере ввода
+    });
+    input.addEventListener('keydown', (e) => {
+      if (panel.style.display === 'block') {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          const max = itemNodes.filter((n) => n.dataset.font).length - 1;
+          if (max < 0) return;
+          activeIndex = e.key === 'ArrowDown'
+            ? Math.min(activeIndex + 1, max)
+            : Math.max(activeIndex - 1, 0);
+          highlightActive();
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          const act = itemNodes[activeIndex];
+          if (act && act.dataset.font) input.value = act.dataset.font;
+          closePanel();
+          commit();
+        } else if (e.key === 'Escape') {
+          e.preventDefault();
+          closePanel();
+        }
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        commit();
+      } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        openPanel(true);
+      }
+    });
+    input.addEventListener('blur', () => { commit(); }); // напечатал и ушёл — сохраняем
+
+    // Предзагрузка системного списка, чтобы первое открытие было мгновенным
+    ensureFonts();
+
+    row.appendChild(input);
+    row.appendChild(dropBtn);
     row.appendChild(previewBox);
     wrap.appendChild(row);
     return wrap;
@@ -753,7 +1040,7 @@ export async function renderSettings() {
     const sample = document.createElement('div');
     if (kind === 'heading') {
       sample.style.cssText = `
-        font-family: var(--font-heading, 'Jersey 10', 'IBM Plex Mono', monospace);
+        font-family: var(--font-heading, 'Segoe UI', system-ui, sans-serif);
         font-size: var(--heading-font-size, 15px);
         font-weight: var(--heading-font-weight, 700);
         color: var(--accent);
@@ -762,7 +1049,7 @@ export async function renderSettings() {
       sample.textContent = 'Anton Vampire — Оптимизация Windows 12345';
     } else if (kind === 'body') {
       sample.style.cssText = `
-        font-family: var(--font-body, 'Pixelify Sans', 'IBM Plex Mono', sans-serif);
+        font-family: var(--font-body, 'Segoe UI', system-ui, sans-serif);
         font-size: var(--body-font-size, 13px);
         font-weight: var(--body-font-weight, 400);
         color: var(--fg);
@@ -771,7 +1058,7 @@ export async function renderSettings() {
       sample.textContent = 'Быстрая настройка системы: твики, службы, автозагрузка. The quick brown fox jumps over the lazy dog. 12345';
     } else {
       sample.style.cssText = `
-        font-family: var(--font-mono, 'JetBrains Mono', monospace);
+        font-family: var(--font-mono, Consolas, monospace);
         font-size: 12px;
         color: var(--fg);
         background: rgba(0,0,0,.25);

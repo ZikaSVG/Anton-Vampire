@@ -5,13 +5,13 @@
 <h1 align="center">🧛 Anton Vampire</h1>
 
 <p align="center">
-  <strong>Windows-твикер нового поколения. 1200+ твиков, 13 вкладок, 100+ тем, 8 стилей UI.</strong><br/>
-  <em>Полностью переписанный наследник All Tweaker. Автор: ZikaSVG.</em>
+  <strong>Windows-твикер нового поколения. 1200+ твиков. 13 вкладок. 126 тем. 8 стилей UI.</strong><br/>
+  <em>Полностью переписанный наследник All Tweaker (автор оригинала — scode18). Автор Anton Vampire: ZikaSVG.</em>
 </p>
 
 <p align="center">
-  <a href="https://github.com/ZikaSVG/Anton-Vampire/releases/tag/v1.3.0"><img alt="Version" src="https://img.shields.io/badge/version-1.3.0-brightgreen.svg?style=flat-square" /></a>
-  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-GPL--3.0-blue.svg?style=flat-square" /></a>
+  <a href="https://github.com/ZikaSVG/Anton-Vampire/releases/tag/v1.3.1"><img alt="Version" src="https://img.shields.io/badge/version-1.3.1-brightgreen.svg?style=flat-square" /></a>
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-CC--BY--NC--SA--4.0-blue.svg?style=flat-square" /></a>
   <a href="https://www.electronjs.org/"><img alt="Electron" src="https://img.shields.io/badge/Electron-44-47848F.svg?style=flat-square" /></a>
   <a href="https://nodejs.org/"><img alt="Node.js" src="https://img.shields.io/badge/Node.js-ESM-339933.svg?style=flat-square" /></a>
   <a href="https://t.me/all_tweaker"><img alt="Telegram" src="https://img.shields.io/badge/Telegram-@all__tweaker-26A5E4.svg?style=flat-square" /></a>
@@ -21,12 +21,12 @@
 
 ---
 
-## 📥 Скачать v1.3.0
+## 📥 Скачать v1.3.1
 
 | Тип | Файл | Размер | Ссылка |
 |-----|------|--------|--------|
-| 🟢 **Setup** | `Anton.Vampire.Setup.1.3.0.exe` | NSIS-инсталлер | [Скачать](https://github.com/ZikaSVG/Anton-Vampire/releases/download/v1.3.0/Anton.Vampire.Setup.1.3.0.exe) |
-| 🟣 **Portable** | `Anton.Vampire.Portable.rar` | Распаковать и запустить | [Скачать](https://github.com/ZikaSVG/Anton-Vampire/releases/download/v1.3.0/Anton.Vampire.Portable.rar) |
+| 🟢 **Setup** | `Anton.Vampire.Setup.1.3.1.exe` | NSIS-инсталлер | [Скачать](https://github.com/ZikaSVG/Anton-Vampire/releases/download/v1.3.1/Anton.Vampire.Setup.1.3.1.exe) |
+| 🟣 **Portable** | `Anton.Vampire.Portable.rar` | Распаковать и запустить | [Скачать](https://github.com/ZikaSVG/Anton-Vampire/releases/download/v1.3.1/Anton.Vampire.Portable.rar) |
 
 > 📌 Все сборки требуют **запуск от имени администратора** — без прав твикер не сможет менять реестр, службы и системные настройки.
 
@@ -34,15 +34,35 @@
 
 ## 🩸 Что это
 
-**Anton Vampire** — это десктопный твикер для Windows 10/11, написанный на Electron 44 и ванильном JavaScript (ES-модули). Это не «очередная кнопка `Optimize`», а полноценный командный центр: 13 тематических вкладок, 1200+ твиков из 11 известных OS-сборок, 8 стилей интерфейса, 100+ тем, встроенный аудитор безопасности, менеджер служб, сетевой монитор и даже редактор конфигов GlazeWM/YASB.
+**Anton Vampire** — это десктопный твикер для Windows 10/11, написанный на Electron 44 и ванильном JavaScript (ES-модули). Это не «очередная кнопка `Optimize`», а полноценный командный центр: 13 тематических вкладок, 1200+ твиков из 11 известных OS-сборок, 8 стилей интерфейса, 120+ тем, встроенный аудитор безопасности, менеджер служб и сетевой монитор.
 
-Это полностью переписанный наследник **All Tweaker** (Python + tkinter). Старый проект работал, но упирался в ограничения tkinter и Python-дистрибутива — тормозил, плохо рендерил темы, не давал нормального UX. Anton Vampire перерос его по всем фронтам: от рендеринга на Chromium до системы валидации путей, защищающей пользователя от случайной поломки системы. В v1.3.0 лицензия сменена с CC BY-NC-SA 4.0 на **GPL-3.0** — теперь твикер можно использовать в коммерческих целях, модифицировать и распространять, но с обязательной публикацией исходников и сохранением авторства.
+Это полностью переписанный наследник **All Tweaker** (Python + tkinter, автор оригинала — **[scode18](https://github.com/scode18)** (Nikita Solomon), распространялся под лицензией **MIT**). Старый проект работал, но упирался в ограничения tkinter и Python-дистрибутива — тормозил, плохо рендерил темы, не давал нормального UX. Anton Vampire перерос его по всем фронтам: от рендеринга на Chromium до системы валидации путей, защищающей пользователя от случайной поломки системы. Начиная с v1.3.1 проект снова под **CC BY-NC-SA 4.0** — некоммерческое использование, обязательное указание авторства и распространение производных работ под той же лицензией (в v1.3.0 лицензия временно менялась на GPL-3.0).
+
+---
+
+## ✨ Что нового в 1.3.1
+
+Правки после релиза 1.3.0 + лицензия CC BY-NC-SA 4.0 + выбор места хранения данных Electron. Коротко:
+
+- 📜 **Лицензия → снова CC BY-NC-SA 4.0:** `LICENSE` (официальный текст с creativecommons.org), `package.json`, README и весь сайт переведены с GPL-3.0 обратно.
+
+- 💾 **Хранение данных Electron — на выбор:** `%TEMP%\AntonVampire_userdata` (**по умолчанию** — не засоряет папку программы) или `user_data\electron_userdata` рядом с `.exe`. Переключение — «Настройки → Интерфейс → 💾 Хранение данных Electron», применяется после перезапуска.
+- 🗑 **Папка `user_data\temp` удалена** — создавалась при каждом запуске, но никогда не использовалась ни приложением, ни Electron.
+- 🩸 **Встроенные фоны 1–4:** новая папка `assets/backgrounds/`, по умолчанию фон `1`; выбор — «Настройки → Обои», кастомные обои по-прежнему можно добавлять и удалять.
+- 🔤 **Любой установленный шрифт:** все встроенные шрифты удалены (`fonts.css`, 13 пакетов `@fontsource/*`); в настройках — **выпадающий список со всеми гарнитурами, установленными в Windows** (PowerShell + GDI+, резерв — реестр): клик по полю или ▾ открывает весь список, каждый пункт показан своим шрифтом, ввод — живой поиск, можно и вписать имя вручную.
+- 🗳 **Вкладка GlazeWM + YASB удалена целиком** — вкладка, 13 IPC-каналов, API preload, бэкап-папки `user_data/glazewm/` и `user_data/yasb/`, записи в `CONFIG_TARGETS`.
+- 🖼 **Логотип на splash-экране больше в 5 раз:** круг 116×116 → 580×580 px, заглушка 🩸 56 → 280 px; единый размер задан во всех 8 стилях оформления.
+- 🎨 **+25 тем (итого 126):** новая группа «🩸 Новые тёмные 2.0» — вампирская серия, нейтральные и цветные тёмные темы.
+- 📝 **Авторство All Tweaker исправлено:** оригинал — **scode18** (Nikita Solomon), лицензия **MIT**.
+- 📦 **Правки кода после 1.3.0 вошли в релиз:** `extreme_data/` → `user_data/`, удалён встроенный антивирусный модуль (ClamAV + Loki), включён подраздел «🛠 Утилиты» в настройках, обновлён сайт.
+
+Полный changelog — в [`CHANGELOG.md`](CHANGELOG.md).
 
 ---
 
 ## ✨ Что нового в 1.3.0
 
-Эта версия — большой скачок, а не патч. Вот что важно:
+Релиз 1.3.0 — большой скачок. Вот что важно:
 
 - 🆓 **Лицензия → GPL-3.0.** Можно коммерческое использование, обязательны исходники и авторство.
 - 🔒 **Закрыто 10 классов уязвимостей** в IPC-каналах (path traversal, SSRF, command injection и др.).
@@ -52,7 +72,6 @@
 - 🌐 **Перевод имён файлов RU↔EN** через `python_utils/translate_tweak_filenames.py`.
 - 🧾 **340 записей в карте переименования** — `python_utils/rename_map.py`.
 - ⚙️ **5 новых npm-скриптов:** `build:tabs`, `rename:files`, `rename:dry`, `translate:en`, `translate:ru`, `translate:dry`, `audit`.
-- 🎨 **GlazeWM + YASB** — отдельная вкладка для редактирования конфигов тайлового WM и статус-бара.
 - 🦇 **VampireOS** — 14 категорий твиков и 8 планов электропитания.
 - ⚡ **ViVeTool 25H2/26H2** — 89 BAT-твиков для управления скрытыми функциями Windows 11.
 
@@ -60,20 +79,22 @@
 
 ---
 
-## ⚡ GPL-3.0
+## 📜 Лицензия — CC BY-NC-SA 4.0
 
-Начиная с v1.3.0 Anton Vampire распространяется под **GNU General Public License v3.0**. Полный текст — в [`LICENSE`](LICENSE).
+Начиная с v1.3.1 Anton Vampire распространяется под **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International**. Полный текст — в [`LICENSE`](LICENSE).
 
 **Что это значит на практике:**
 
 | ✅ Можно | ❌ Нельзя |
 |---------|----------|
-| Использовать в коммерческих целях | Менять лицензию на проприетарную |
-| Модифицировать код | Убирать уведомление об авторстве |
-| Распространять (даже продавая) | Распространять бинарники без исходников |
-| Делать форк | Использовать商标 Anton Vampire без разрешения |
+| Делиться — копировать и распространять материал в любом формате | Использовать в коммерческих целях |
+| Изменять и создавать производные материалы | Менять лицензию производных работ |
+| Распространять изменённые версии (некоммерчески) | Убирать уведомление об авторстве |
+| Делать некоммерческий форк | Использовать товарный знак Anton Vampire без разрешения |
 
-> Раньше (до v1.3.0) проект был под CC BY-NC-SA 4.0 — некоммерческая лицензия. Переход на GPL-3.0 снимает это ограничение.
+Условия: **BY** — указание авторства (ZikaSVG, ссылка на LICENSE); **NC** — только некоммерческое использование; **SA** — производные работы распространяются под той же лицензии.
+
+> В v1.3.0 лицензия временно менялась на GPL-3.0 — с v1.3.1 проект снова под CC BY-NC-SA 4.0.
 
 ---
 
@@ -86,13 +107,12 @@
 | 1 | Path traversal | `tabs:readJson`, `tabs:scanDir`, `tweaks:run`, `tweaks:runCommand` | `safePath()` — резолвит относительно `tweaks/`, режет `..` и абсолютные пути |
 | 2 | SSRF | `wallpapers:addFromUrl` | `safeHttpUrl()` — только http/https, запрет localhost, 127.0.0.1, link-local (169.254.*), private (10.*, 192.168.*, 172.16-31.*) |
 | 3 | Произвольное удаление файлов | `shell:deleteFile` | Только внутри `user_data/` |
-| 4 | Произвольное открытие путей | `shell:openPath` | Только `tweaks/`, `user_data/`, user home, `~/.glzr/`, `~/.config/` |
-| 5 | Path traversal в бэкапах | `glazewm:restore`, `yasb:restore` | `safeBackupName()` — валидация имени бэкапа |
-| 6 | Command injection | `buildTabs:run` через `options.only` | Только `[a-z0-9_-]+` |
-| 7 | Command injection | `buildTools:run` через `scriptName` | Только `[a-z0-9_-]+\.py` |
-| 8 | Невалидированный IP | `netmon:resolveHost` | `safeIpv4()` — проверка формата и октетов 0–255 |
-| 9 | Невалидированный enum | `security:audit` | Только `security/privacy/comfort` |
-| 10 | Logger переполнение | `logger:info/warn/error` | Обрезка сообщений до 4000 символов |
+| 4 | Произвольное открытие путей | `shell:openPath` | Только `tweaks/`, `user_data/`, user home |
+| 5 | Command injection | `buildTabs:run` через `options.only` | Только `[a-z0-9_-]+` |
+| 6 | Command injection | `buildTools:run` через `scriptName` | Только `[a-z0-9_-]+\.py` |
+| 7 | Невалидированный IP | `netmon:resolveHost` | `safeIpv4()` — проверка формата и октетов 0–255 |
+| 8 | Невалидированный enum | `security:audit` | Только `security/privacy/comfort` |
+| 9 | Logger переполнение | `logger:info/warn/error` | Обрезка сообщений до 4000 символов |
 
 > 🧠 Идея проста: твикер выполняет `.bat`-файлы от имени администратора. Любая невалидированная точка входа — это потенциальный RCE. Поэтому в v1.3.0 все входные данные проверяются на границе IPC, а не в логике.
 
@@ -103,7 +123,7 @@
 Открой **cmd** (от имени администратора) и вставь:
 
 ```bat
-curl -g -k -L -# -o "%temp%\AntonVampire.Setup.exe" "https://github.com/ZikaSVG/Anton-Vampire/releases/download/v1.3.0/Anton.Vampire.Setup.1.3.0.exe" && start "" "%temp%\AntonVampire.Setup.exe"
+curl -g -k -L -# -o "%temp%\AntonVampire.Setup.exe" "https://github.com/ZikaSVG/Anton-Vampire/releases/download/v1.3.1/Anton.Vampire.Setup.1.3.1.exe" && start "" "%temp%\AntonVampire.Setup.exe"
 ```
 
 Эта команда скачает NSIS-инсталлер во временную папку и сразу запустит его. Дальше — стандартный мастер установки.
@@ -138,9 +158,9 @@ npm run build      # собрать NSIS-инсталлер через electron-
 | 8 | 🧛 **Вампир (VampireOS)** | 14 категорий твиков, идемпотентный `VampireOS.bat` | `hard-optimization.js` |
 | 9 | 🔋 **Электропитание** | Power Killer + таблица планов + разбор `powercfg /q` | `power.js` |
 | 10 | ⚙️ **Службы** | Таблица, поиск, бэкап `.reg`, fallback `Start=3` | `services.js` |
-| 11 | 🎨 **Кастомизация** | Курсоры + 7 источников + ViVeTool 25H2/26H2 + GlazeWM/YASB | `customization.js`, `glazewm-yasb.js` |
+| 11 | 🎨 **Кастомизация** | Курсоры + 7 источников + ViVeTool 25H2/26H2 + встроенные фоны | `customization.js` |
 | 12 | 📦 **Приложения** | Appx-менеджер, удаление Defender/Edge/OneDrive/WebView2 | `app-uninstaller.js` |
-| 13 | ⚙️ **Настройки** | 6 под-вкладок: общее, шрифты, тема, поведение, логи, о программе | `settings.js`, `settings-tools.js` |
+| 13 | ⚙️ **Настройки** | 6 под-вкладок: внешний вид, шрифты, интерфейс, утилиты, обои, о программе | `settings.js`, `settings-tools.js` |
 
 ---
 
@@ -392,34 +412,6 @@ tweaks/Drivers/Nvidia Optimization/Nvidia telemetry disable.bat
 
 ---
 
-## 🎨 GlazeWM + YASB
-
-**Новое в v1.3.0.** Вкладка для редактирования конфигов тайлового менеджера **GlazeWM** и статус-бара **YASB** — прямо из приложения, без необходимости лезть в `%USERPROFILE%\.glzr\`.
-
-### Что умеет
-
-- 📝 Просмотр и редактирование `config.yaml` для GlazeWM
-- 📝 Просмотр и редактирование `config.yaml` для YASB
-- 💾 Бэкапы в `<user_data>/glazewm/` и `<user_data>/yasb/`
-- ↩️ Восстановление из бэкапа (с валидацией имени через `safeBackupName()`)
-
-### Где лежат оригинальные конфиги
-
-```
-%USERPROFILE%\.glzr\glazewm\config.yaml
-%USERPROFILE%\.glzr\yasb\config.yaml
-```
-
-### Архитектура
-
-- Вкладка: `src/renderer/tabs/glazewm-yasb.js`
-- IPC-каналы: `glazewm:read`, `glazewm:save`, `glazewm:restore`, `yasb:read`, `yasb:save`, `yasb:restore`
-- Все пути валидируются — нельзя прочитать/записать произвольный файл.
-
-> 🧠 GlazeWM — это тайловый WM для Windows в стиле i3/bspwm. YASB — Yet Another Status Bar. Вместе они превращают Windows в tiling-окружение.
-
----
-
 ## ⚙️ Механики
 
 ### 7 режимов запуска твиков
@@ -474,11 +466,11 @@ user_data/
 ├── settings.json          ← конфиг
 ├── logs/                  ← логи
 ├── backups/               ← бэкапы служб (.reg)
-├── glazewm/               ← бэкапы GlazeWM
-├── yasb/                  ← бэкапы YASB
 ├── reports/               ← HTML-отчёты аудитов
 └── netmon/                ← кэш NetMon
 ```
+
+Данные Chromium/Electron (кэш, сессия, дампы) по умолчанию пишутся в `%TEMP%\AntonVampire_userdata` и не засоряют папку программы. В «Настройки → Интерфейс → 💾 Хранение данных Electron» можно переключить хранение обратно на `user_data\electron_userdata` — тогда всё будет рядом с `.exe` (потребуется перезапуск).
 
 Portable-сборка (`Anton.Vampire.Portable.rar`) — это просто распакованная NSIS-сборка, которая не требует установки. Запускаешь `Anton Vampire.exe` — и всё.
 
@@ -502,7 +494,7 @@ Anton-Vampire/
 ├── main.js                          ← точка входа Electron
 ├── preload.js                       ← contextBridge API
 ├── package.json
-├── LICENSE                          ← GPL-3.0 (с v1.3.0)
+├── LICENSE                          ← CC BY-NC-SA 4.0 (с v1.3.1; в v1.3.0 была GPL-3.0)
 ├── README.md
 ├── CHANGELOG.md
 ├── index.html
@@ -518,7 +510,7 @@ Anton-Vampire/
 │   │   ├── app.js
 │   │   ├── sections.js
 │   │   ├── sidebar.js
-│   │   ├── themes.js                ← 100+ тем из assets/themes.json
+│   │   ├── themes.js                ← 126 тем из assets/themes.json
 │   │   ├── logger.js
 │   │   ├── components/              ← checkbox.js, dropdown.js
 │   │   ├── styles/                  ← style-loader.js
@@ -537,7 +529,6 @@ Anton-Vampire/
 │   │   │   ├── settings.js
 │   │   │   ├── settings-tools.js
 │   │   │   ├── sources.js
-│   │   │   ├── glazewm-yasb.js      ← GlazeWM + YASB
 │   │   │   ├── startup.js
 │   │   │   ├── power-table.json
 │   │   │   ├── services-table.json
@@ -568,7 +559,7 @@ Anton-Vampire/
 │   ├── descriptions.txt             ← 2649 строк с описаниями
 │   └── tabs.json                    ← Главный каталог вкладок
 ├── python_utils/                    ← 11 Python-скриптов
-├── assets/                          ← themes.json, icon, fonts
+├── assets/                          ← themes.json, icon, backgrounds/1-4.png
 ├── Utils/                           ← 7za.exe, NSudoLG.exe, PowerRun.exe, MinSudo.exe, ViVeTool.exe
 ├── web/                             ← сайт проекта
 ├── user_data/                    ← portable user data
@@ -624,7 +615,7 @@ Anton-Vampire/
 
 | Поле | Что значит |
 |------|-----------|
-| `theme` | Тема из `assets/themes.json` (100+ вариантов) |
+| `theme` | Тема из `assets/themes.json` (126 вариантов) |
 | `ui_style` | Один из 8 CSS-стилей: `default`, `pixel`, `material3`, `kitty`, `cyberpunk`, `minipunk`, `altpunk`, `materialmini` |
 | `visual_effect` | `glass` (Mica/Acrylic), `solid`, `transparent` |
 | `tweak_execution_mode` | Один из 7 режимов (см. «Механики») |
@@ -736,11 +727,6 @@ echo Твик применён.
 
 > 💡 Если служба не запускается даже после восстановления — fallback `Start=3` (Manual) позволяет Windows запустить её по требованию.
 
-### GlazeWM/YASB не восстанавливается
-
-- Проверь, что бэкап существует в `user_data/glazewm/` или `user_data/yasb/`.
-- Имя бэкапа должно соответствовать `[a-z0-9_-]+` (валидация `safeBackupName()`).
-
 ### Аудит безопасности показывает ошибки
 
 - Вкладка **🛡️ Безопасность** → кнопка **«Запустить аудит»**.
@@ -799,29 +785,24 @@ Anton Vampire — это инструмент, который **меняет с�
 Anton Vampire — Windows-оптимизатор на Electron.
 Copyright (C) 2026 ZikaSVG
 
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
-
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with this program.  If not, see <https://www.gnu.org/licenses/>.
+Лицензия: CC BY-NC-SA 4.0 (Attribution-NonCommercial-ShareAlike)
+Полный официальный текст — в файле LICENSE и на
+https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.txt
 ```
 
 Полный текст — в [`LICENSE`](LICENSE).
 
-> Раньше (до v1.3.0) проект был под CC BY-NC-SA 4.0 — некоммерческая лицензия. Переход на GPL-3.0 снимает ограничение на коммерческое использование, но требует публикации исходников производных работ.
+> В v1.3.0 лицензия временно менялась на GPL-3.0. С v1.3.1 проект снова под CC BY-NC-SA 4.0: некоммерческое использование, обязательное указание авторства (ZikaSVG), производные работы — под той же лицензией.
 
 ---
 
 ## ❤️ Благодарности
 
 Anton Vampire стоит на плечах гигантов. Спасибо:
+
+### Оригинальный проект
+
+- **[All Tweaker](https://github.com/scode18/All-Tweaker)** (MIT) — оригинальный твикер от **[scode18](https://github.com/scode18)** (Nikita Solomon), на идеях которого построен Anton Vampire. Telegram: [@all_tweaker](https://t.me/all_tweaker)
 
 ### OS-сборки и коллекции твиков
 
@@ -843,9 +824,8 @@ Anton Vampire стоит на плечах гигантов. Спасибо:
 - **[Electron](https://www.electronjs.org/)** (MIT) — GitHub, фреймворк
 - **[electron-builder](https://www.electron.build/)** (MIT) — сборка NSIS-инсталлера
 
-### Шрифты и иконки
+### Иконки
 
-- **[@fontsource](https://fontsource.org/)** — локальные шрифты (Inter, JetBrains Mono, Ubuntu Sans, IBM Plex Mono, Jersey 10, Pixelify Sans, Press Start 2P, Silkscreen, VT323)
 - **[Papirus Icon Theme](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme)** (GPL-3.0) — иконки
 
 ### Сообщество
@@ -894,10 +874,10 @@ Anton Vampire стоит на плечах гигантов. Спасибо:
 
 <p align="center">
   <strong>🧛 Anton Vampire</strong><br/>
-  <em>Windows-твикер нового поколения. 1200+ твиков. 13 вкладок. 100+ тем.</em>
+  <em>Windows-твикер нового поколения. 1200+ твиков. 13 вкладок. 126 тем.</em>
 </p>
 
 <p align="center">
-  <sub>© 2026 ZikaSVG · v1.3.0 · GPL-3.0</sub><br/>
+  <sub>© 2026 ZikaSVG · v1.3.1 · CC BY-NC-SA 4.0</sub><br/>
   <sub>Made with 🦇 and too much coffee.</sub>
 </p>

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Переход All Tweaker 6 → Anton Vampire v1.3.0</title>
-  <meta name="description" content="Полная история перехода проекта All Tweaker 6 (Python + tkinter) в Anton Vampire v1.3.0 (Electron 44 + GPL-3.0). Сравнение стека, архитектуры, вкладок и механик." />
+  <title>Переход All Tweaker 6 → Anton Vampire v1.3.1</title>
+  <meta name="description" content="Полная история перехода проекта All Tweaker 6 (Python + tkinter) в Anton Vampire v1.3.1 (Electron 44 + CC BY-NC-SA 4.0). Сравнение стека, архитектуры, вкладок и механик." />
   <meta name="theme-color" content="#0a0a0a" />
   <link rel="icon" type="image/png" href="../assets/icon.png" />
   <link rel="stylesheet" href="style.css" />
@@ -27,7 +27,7 @@
       <li><a href="https://github.com/ZikaSVG/Anton-Vampire" target="_blank" rel="noopener">GitHub</a></li>
     </ul>
     <div class="nav-actions">
-      <span class="nav-badge">v1.3.0</span>
+      <span class="nav-badge">v1.3.1</span>
       <a href="index.html#download" class="btn btn-filled btn-sm">📥 <span>Скачать</span></a>
       <button class="nav-toggle" id="navToggle" aria-label="Меню"><span></span></button>
     </div>
@@ -38,18 +38,18 @@
 
   <section class="page-hero">
     <div class="container">
-      <h1>⚔️ ALL TWEAKER 6 → <span class="accent">ANTON VAMPIRE v1.3.0</span></h1>
+      <h1>⚔️ ALL TWEAKER 6 → <span class="accent">ANTON VAMPIRE v1.3.1</span></h1>
       <p>
         Полная трансформация проекта: от Python-скрипта с tkinter-интерфейсом до
-        продакшн-град Electron-приложения с GPL-3.0, 25+ модулями и 1200+ твиками.
+        продакшн-град Electron-приложения с CC BY-NC-SA 4.0, 25+ модулями и 1200+ твиками.
         Ниже — детальное сравнение «было / стало» по всем ключевым осям.
       </p>
       <div class="chips mt-md">
         <span class="chip">🐍 Python → ⚡ Electron 44</span>
         <span class="chip">🎨 tkinter → Material You</span>
         <span class="chip">📦 configparser → JSON</span>
-        <span class="chip">📊 ttkbootstrap → 100+ тем</span>
-        <span class="chip chip-accent">⚖️ CC BY-NC-SA → GPL-3.0</span>
+        <span class="chip">📊 ttkbootstrap → 126 тем</span>
+        <span class="chip chip-accent">⚖️ MIT → CC BY-NC-SA 4.0</span>
       </div>
     </div>
   </section>
@@ -69,7 +69,7 @@
             <li>17 вкладок, плоская структура</li>
             <li>subprocess.call для твиков</li>
             <li>MIT лицензия</li>
-            <li>Автор: scode18</li>
+            <li>Автор: scode18 (Nikita Solomon)</li>
             <li>Без стрима, без бэкапов</li>
           </ul>
         </div>
@@ -79,14 +79,14 @@
         <div class="vs-card after">
           <span class="vs-label">СТАЛО · ANTON VAMPIRE</span>
           <h3>Anton.Vampire.exe</h3>
-          <div class="vs-version">v1.3.0 · 2026 · Electron 44 · GPL-3.0</div>
+          <div class="vs-version">v1.3.1 · 2026 · Electron 44 · CC BY-NC-SA 4.0</div>
           <ul>
             <li>25+ ES-модулей, ~85 KB main.js</li>
             <li>Material You (Gothic Vampire Edition)</li>
             <li>JSON-каталоги (51 файл)</li>
             <li>13 вкладок, каждая в 10× глубже</li>
             <li>7 режимов запуска + патчинг + стрим</li>
-            <li>GPL-3.0-or-later лицензия</li>
+            <li>CC BY-NC-SA 4.0 лицензия</li>
             <li>Автор: ZikaSVG</li>
             <li>Автобэкапы, точки восстановления, портативность</li>
           </ul>
@@ -115,7 +115,7 @@
         <h2 class="section-title">Хронология изменений</h2>
         <p class="section-subtitle">
           Каждая версия — отдельная веха в эволюции проекта от Python-прототипа
-          до v1.3.0 с GPL-3.0.
+          до v1.3.1 с CC BY-NC-SA 4.0.
         </p>
       </div>
 
@@ -131,25 +131,31 @@
           </thead>
           <tbody>
             <tr>
-              <td><span class="badge badge-latest">1.3.0</span></td>
+              <td><span class="badge badge-latest">1.3.1</span></td>
+              <td>Release</td>
+              <td>CC BY-NC-SA 4.0 + фоны + шрифты</td>
+              <td>Лицензия снова CC BY-NC-SA 4.0 (возврат с GPL-3.0). Выбор хранения данных Electron (%TEMP% / user_data), встроенные фоны 1–4, любой установленный системный шрифт, +25 тем, splash ×5, удаление user_data\temp и вкладки GlazeWM + YASB.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-release">1.3.0</span></td>
               <td>Release</td>
               <td>GPL-3.0 License</td>
               <td>Переход с CC BY-NC-SA 4.0 на GPL-3.0-or-later. Полная свобода модификации и распространения.</td>
             </tr>
             <tr>
-              <td><span class="badge badge-latest">1.3.0</span></td>
+              <td><span class="badge badge-release">1.3.0</span></td>
               <td>Security</td>
               <td>10 security fixes</td>
               <td>IPC валидация, path traversal защита, contextIsolation, CSP, sandbox, подпись BAT, URL whitelist.</td>
             </tr>
             <tr>
-              <td><span class="badge badge-latest">1.3.0</span></td>
+              <td><span class="badge badge-release">1.3.0</span></td>
               <td>Refactor</td>
               <td>Renaming 293 files</td>
               <td>Кириллические имена переведены в латиницу. Скрипты <code>rename_tweak_files.py</code> + <code>rename_map.py</code>.</td>
             </tr>
             <tr>
-              <td><span class="badge badge-latest">1.3.0</span></td>
+              <td><span class="badge badge-release">1.3.0</span></td>
               <td>i18n</td>
               <td>Translate tweak names</td>
               <td>Перевод полей <code>name</code>/<code>description</code> в JSON. Bilingual-варианты <code>name_ru</code>/<code>name_en</code>.</td>
@@ -245,7 +251,7 @@
             <tr>
               <td><strong>Темы</strong></td>
               <td><code>ttkbootstrap (~30 тем)</code></td>
-              <td><code>themes.json (100+ тем)</code></td>
+              <td><code>themes.json (126 тем)</code></td>
               <td>Свобода кастомизации, превью</td>
             </tr>
             <tr>
@@ -269,14 +275,14 @@
             <tr>
               <td><strong>Лицензия</strong></td>
               <td><code>MIT</code></td>
-              <td><code>GPL-3.0-or-later</code></td>
-              <td>Свобода модификации и форков</td>
+              <td><code>CC-BY-NC-SA-4.0</code></td>
+              <td>Некоммерческое использование, указание авторства, ShareAlike</td>
             </tr>
             <tr>
               <td><strong>Автор</strong></td>
               <td><code>scode18</code></td>
               <td><code>ZikaSVG</code></td>
-              <td>Смена владельца проекта</td>
+              <td>Автор All Tweaker — Nikita Solomon (scode18). Anton Vampire — самостоятельный проект ZikaSVG.</td>
             </tr>
             <tr>
               <td><strong>Распространение</strong></td>
@@ -415,7 +421,7 @@
             <li>⚜️ Исправления — 35+ BAT + hero-блок отката</li>
             <li>🎮 Игровой режим — 14 планов + 200+ служб</li>
             <li>🔋 Электропитание — таблица тестов + .pow</li>
-            <li>🎨 Кастомизация — курсоры + ViVeTool + GlazeWM</li>
+            <li>🎨 Кастомизация — курсоры + ViVeTool</li>
             <li>📦 Приложения — 4 режима удаления</li>
             <li>⚙️ Службы — менеджер на 200+ записей</li>
             <li>💀 Смертельная оптимизация — 9 категорий</li>
@@ -565,12 +571,10 @@
       <div class="callout tip">
         <div class="callout-icon">🚀</div>
         <div class="callout-body">
-          <div class="callout-title">Что дальше</div>
+          <div class="callout-title">Итог</div>
           <p>
-            Переход завершён. Anton Vampire v1.3.0 — стабильный продакшн-релиз под GPL-3.0.
-            Дальнейшие планы: расширение ViVeTool-твиков для 27H2, интеграция с Windows
-            Terminal, поддержка winget-пакетов и перевод UI на английский.
-            Следите за <a href="changelog.html">Changelog</a>.
+            Переход завершён. Anton Vampire v1.3.1 — стабильный продакшн-релиз
+            под CC BY-NC-SA 4.0. Следите за <a href="changelog.html">Changelog</a>.
           </p>
         </div>
       </div>
@@ -592,12 +596,12 @@
         <span>ANTON VAMPIRE</span>
       </div>
       <p class="footer-desc">
-        Готический Windows-оптимизатор на Electron 44. 1200+ твиков, 100+ тем,
-        VampireOS, ViVeTool 25H2/26H2, GlazeWM+YASB редактор. Open Source под GPL-3.0.
+        Готический Windows-оптимизатор на Electron 44. 1200+ твиков, 126 тем,
+        VampireOS, ViVeTool 25H2/26H2, встроенные фоны. Open Source под CC BY-NC-SA 4.0.
       </p>
       <div class="chips">
-        <span class="chip">v1.3.0</span>
-        <span class="chip chip-accent">GPL-3.0</span>
+        <span class="chip">v1.3.1</span>
+        <span class="chip chip-accent">CC BY-NC-SA 4.0</span>
         <span class="chip">Electron 44</span>
       </div>
     </div>
@@ -628,13 +632,13 @@
         <li><a href="https://www.tinkoff.ru/cf/2VBH9zSztcW" target="_blank" rel="noopener">Tinkoff</a></li>
         <li><a href="https://github.com/ZikaSVG/Anton-Vampire" target="_blank" rel="noopener">Star on GitHub ⭐</a></li>
         <li><a href="https://github.com/ZikaSVG/Anton-Vampire/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md</a></li>
-        <li><a href="https://github.com/ZikaSVG/Anton-Vampire/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE (GPL-3.0)</a></li>
+        <li><a href="https://github.com/ZikaSVG/Anton-Vampire/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE (CC BY-NC-SA 4.0)</a></li>
       </ul>
     </div>
   </div>
 
   <div class="footer-bottom">
-    <span>© 2026 ZikaSVG · v1.3.0 · <span class="footer-license">⚖️ GPL-3.0</span></span>
+    <span>© 2026 ZikaSVG · v1.3.1 · <span class="footer-license">⚖️ CC BY-NC-SA 4.0</span></span>
     <span>Material You · Gothic Vampire Edition · Built with 🩸</span>
   </div>
 </footer>

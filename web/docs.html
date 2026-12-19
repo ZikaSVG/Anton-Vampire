@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Документация · Anton Vampire v1.3.0</title>
-  <meta name="description" content="Полная документация Anton Vampire v1.3.0: установка, 13 вкладок, VampireOS, ViVeTool 25H2/26H2, GlazeWM+YASB, 7 режимов запуска, Python-утилиты, переименование файлов, перевод имён, безопасность, GPL-3.0." />
+  <title>Документация · Anton Vampire v1.3.1</title>
+  <meta name="description" content="Полная документация Anton Vampire v1.3.1: установка, 13 вкладок, VampireOS, ViVeTool 25H2/26H2, встроенные фоны, 7 режимов запуска, Python-утилиты, переименование файлов, перевод имён, безопасность, CC BY-NC-SA 4.0." />
   <meta name="theme-color" content="#0a0a0a" />
   <link rel="icon" type="image/png" href="../assets/icon.png" />
   <link rel="stylesheet" href="style.css" />
@@ -27,7 +27,7 @@
       <li><a href="https://github.com/ZikaSVG/Anton-Vampire" target="_blank" rel="noopener">GitHub</a></li>
     </ul>
     <div class="nav-actions">
-      <span class="nav-badge">v1.3.0</span>
+      <span class="nav-badge">v1.3.1</span>
       <a href="index.html#download" class="btn btn-filled btn-sm">📥 <span>Скачать</span></a>
       <button class="nav-toggle" id="navToggle" aria-label="Меню"><span></span></button>
     </div>
@@ -40,7 +40,7 @@
     <div class="container">
       <h1>📚 <span class="accent">Документация</span> Anton Vampire</h1>
       <p>
-        Полное руководство по v1.3.0: от установки до написания собственных твиков.
+        Полное руководство по v1.3.1: от установки до написания собственных твиков.
         25 разделов покрывают все 13 вкладок, механики запуска, Python-утилиты,
         переименование файлов и новые security-фиксы.
       </p>
@@ -48,9 +48,9 @@
         <span class="chip chip-accent">📖 25 разделов</span>
         <span class="chip">🧛 VampireOS</span>
         <span class="chip">🚀 ViVeTool 25H2/26H2</span>
-        <span class="chip">🪟 GlazeWM + YASB</span>
+        <span class="chip">🩸 Встроенные фоны</span>
         <span class="chip">🐍 11 Python-утилит</span>
-        <span class="chip">⚖️ GPL-3.0</span>
+        <span class="chip">⚖️ CC BY-NC-SA 4.0</span>
       </div>
     </div>
   </section>
@@ -66,7 +66,8 @@
       <div class="toc-title">Содержание</div>
       <ul>
         <li><a href="#intro">Введение</a></li>
-        <li><a href="#whats-new">Что нового в 1.3.0</a></li>
+        <li><a href="#whats-new">Что нового в 1.3.1</a></li>
+        <li><a href="#whats-new-130">Что нового в 1.3.0</a></li>
         <li><a href="#requirements">Требования</a></li>
         <li><a href="#install">Установка</a></li>
         <li><a href="#interface">Интерфейс</a></li>
@@ -88,8 +89,7 @@
         <li><a href="#game-mode">Игровой режим 2.0</a></li>
         <li><a href="#services">Менеджер служб</a></li>
         <li><a href="#vivetool">ViVeTool 25H2/26H2</a></li>
-        <li><a href="#glazewm-yasb">GlazeWM + YASB</a></li>
-        <li><a href="#mechanics">Механики запуска</a></li>
+                <li><a href="#mechanics">Механики запуска</a></li>
         <li><a href="#python-utils">Python-утилиты</a></li>
         <li><a href="#dicts">Сборка словарей</a></li>
         <li><a href="#renaming">Переименование файлов</a></li>
@@ -100,7 +100,7 @@
         <li><a href="#troubleshooting">Troubleshooting</a></li>
         <li><a href="#hotkeys">Горячие клавиши</a></li>
         <li><a href="#security">Безопасность</a></li>
-        <li><a href="#license">Лицензия GPL-3.0</a></li>
+        <li><a href="#license">Лицензия CC BY-NC-SA 4.0</a></li>
       </ul>
     </aside>
 
@@ -118,12 +118,12 @@
         <p>
           Ключевые отличия от других твикеров: 7 режимов запуска (включая TrustedInstaller
           через NSudoLG), стрим вывода BAT-файлов в реальном времени, пары «твик ↔ отмена»,
-          визуальный редактор GlazeWM/YASB, встроенный ViVeTool для скрытых фич Windows 11
-          25H2/26H2, 8 уникальных планов электропитания Blood Energy и система из 100+ тем.
+          встроенные фоны, выбор любого установленного шрифта, встроенный ViVeTool для скрытых фич Windows 11
+          25H2/26H2, 8 уникальных планов электропитания Blood Energy и система из 126 тем.
         </p>
         <div class="kv-list">
-          <div class="kv"><span class="k">Версия</span><span class="v">1.3.0</span></div>
-          <div class="kv"><span class="k">Лицензия</span><span class="v">GPL-3.0-or-later</span></div>
+          <div class="kv"><span class="k">Версия</span><span class="v">1.3.1</span></div>
+          <div class="kv"><span class="k">Лицензия</span><span class="v">CC-BY-NC-SA-4.0</span></div>
           <div class="kv"><span class="k">Автор</span><span class="v">ZikaSVG</span></div>
           <div class="kv"><span class="k">Платформа</span><span class="v">Win 10/11</span></div>
           <div class="kv"><span class="k">Фреймворк</span><span class="v">Electron 44</span></div>
@@ -134,6 +134,47 @@
       </section>
 
       <section id="whats-new">
+        <h2>🆕 Что нового в 1.3.1</h2>
+        <p>
+          Правки после релиза 1.3.0: лицензия снова CC BY-NC-SA 4.0,
+          выбор места хранения данных Electron, встроенные фоны,
+          любой установленный шрифт и чистка мёртвого кода.
+        </p>
+
+        <h3>💾 Хранение данных Electron — выбор места</h3>
+        <p>
+          Новая настройка <code>General.electron_data_location</code>: <code>temp</code>
+          (<strong>по умолчанию</strong>) — данные Chromium (кэш, сессия, GPU-шейдеры,
+          дампы) пишутся в <code>%TEMP%\AntonVampire_userdata</code>; <code>user_data</code> —
+          в <code>user_data\electron_userdata</code> рядом с <code>.exe</code>. Переключение —
+          «Настройки → Интерфейс → 💾 Хранение данных Electron», требуется перезапуск.
+          Значение читается до загрузки ConfigManager (<code>readElectronDataLocation()</code>
+          в <code>main.js</code>). Настройки приложения всегда остаются в <code>user_data/</code>.
+        </p>
+
+        <h3>🧹 Чистка</h3>
+        <ul>
+          <li><strong>Папка <code>user_data\temp</code> удалена</strong> — создавалась при каждом запуске, но никогда не использовалась.</li>
+          <li><strong>Вкладка GlazeWM + YASB удалена целиком</strong> — вкладка, 13 IPC-каналов, API preload, бэкап-папки <code>user_data/glazewm/</code> и <code>user_data/yasb/</code>, записи в <code>CONFIG_TARGETS</code>.</li>
+        </ul>
+
+        <h3>🩸 Встроенные фоны и шрифты</h3>
+        <ul>
+          <li><strong>Фоны 1–4:</strong> папка <code>assets/backgrounds/</code>, по умолчанию фон 1, выбор в «Настройки → Обои»; кастомные обои работают как раньше.</li>
+          <li><strong>Любой установленный шрифт:</strong> удалены <code>fonts.css</code> и 13 пакетов <code>@fontsource/*</code>; в настройках — выпадающий список со <strong>всеми гарнитурами, установленными в Windows</strong> (клик или ▾ — весь список, каждый пункт своим шрифтом; ввод — живой поиск; можно вписать вручную).</li>
+        </ul>
+
+        <h3>🎨 Темы, логотип, авторство</h3>
+        <ul>
+          <li><strong>+25 тем (итого 126)</strong> — группа «🩸 Новые тёмные 2.0» в <code>assets/themes.json</code>.</li>
+          <li><strong>Splash-логотип ×5:</strong> круг 116×116 → 580×580 px, единый размер во всех 8 стилях оформления.</li>
+          <li><strong>Лицензия — возврат к CC BY-NC-SA 4.0:</strong> LICENSE, package.json, README и сайт переведены обратно с GPL-3.0.</li>
+          <li><strong>Авторство All Tweaker:</strong> оригинал — scode18 (Nikita Solomon), лицензия MIT.</li>
+          <li><strong>Правки после 1.3.0 вошли в релиз:</strong> <code>extreme_data/</code> → <code>user_data/</code>, удалён антивирусный модуль (ClamAV + Loki), включён подраздел «🛠 Утилиты».</li>
+        </ul>
+      </section>
+
+      <section id="whats-new-130">
         <h2>🆕 Что нового в 1.3.0</h2>
         <p>
           Главный релиз года. Четыре направления: лицензирование, безопасность,
@@ -234,8 +275,7 @@
           <li>SSD для ускорения обработки твиков</li>
           <li>Точка восстановления системы перед применением</li>
           <li>Python 3.11+ для запуска build-скриптов из интерфейса</li>
-          <li>GlazeWM + YASB установлены (для редактора конфигов)</li>
-        </ul>
+                  </ul>
         <div class="callout warn">
           <div class="callout-icon">⚠️</div>
           <div class="callout-body">
@@ -254,14 +294,14 @@
         <h2>📦 Установка</h2>
         <h3>Вариант 1: NSIS Setup</h3>
         <ol>
-          <li>Скачайте <code>Anton.Vampire.Setup.1.3.0.exe</code> с GitHub Releases.</li>
+          <li>Скачайте <code>Anton.Vampire.Setup.1.3.1.exe</code> с GitHub Releases.</li>
           <li>Запустите установщик (требуется UAC).</li>
           <li>Следуйте мастеру: выбор папки, ярлыки, ассоциации.</li>
           <li>Запустите Anton Vampire из меню Пуск.</li>
         </ol>
         <h3>Вариант 2: Portable RAR</h3>
         <ol>
-          <li>Скачайте <code>Anton.Vampire.Portable.1.3.0.rar</code>.</li>
+          <li>Скачайте <code>Anton.Vampire.Portable.1.3.1.rar</code>.</li>
           <li>Распакуйте в любую папку (например, <code>C:\AntonVampire\</code>).</li>
           <li>Запустите <code>Anton.Vampire.exe</code> с правами администратора.</li>
           <li>Все настройки сохраняются в <code>user_data/</code> рядом с <code>.exe</code>.</li>
@@ -272,10 +312,10 @@
             <button class="copy-btn" data-copy-target="install-cmd">📋 Copy</button>
           </div>
 <pre id="install-cmd"><span class="c">:: Тихая установка NSIS</span>
-Anton.Vampire.Setup.1.3.0.exe /S /D=C:\AntonVampire
+Anton.Vampire.Setup.1.3.1.exe /S /D=C:\AntonVampire
 
 <span class="c">:: Portable — распаковка и запуск</span>
-7z x Anton.Vampire.Portable.1.3.0.rar -o"C:\AntonVampire"
+7z x Anton.Vampire.Portable.1.3.1.rar -o"C:\AntonVampire"
 cd /d C:\AntonVampire
 Anton.Vampire.exe --admin</pre>
         </div>
@@ -448,7 +488,7 @@ Anton.Vampire.exe --admin</pre>
 
       <section id="tab-09">
         <h3>🎨 09 · Кастомизация</h3>
-        <p>Курсоры с превью + ViVeTool + GlazeWM/YASB редактор.</p>
+        <p>Курсоры с превью + ViVeTool + встроенные фоны рабочего стола.</p>
         <h4>Курсоры</h4>
         <ul>
           <li>Скачивание с GitHub (репозиторий <code>ZikaSVG/Pretty-Cursors</code>)</li>
@@ -458,8 +498,6 @@ Anton.Vampire.exe --admin</pre>
         </ul>
         <h4>ViVeTool (25H2 / 26H2)</h4>
         <p>См. раздел <a href="#vivetool">ViVeTool 25H2/26H2</a>.</p>
-        <h4>GlazeWM + YASB</h4>
-        <p>См. раздел <a href="#glazewm-yasb">GlazeWM + YASB редактор</a>.</p>
       </section>
 
       <section id="tab-10">
@@ -717,44 +755,6 @@ Anton.Vampire.exe --admin</pre>
         </div>
       </section>
 
-      <section id="glazewm-yasb">
-        <h2>🪟 GlazeWM + YASB редактор</h2>
-        <p>Визуальный редактор конфигураций тайлового менеджера GlazeWM и статус-бара YASB.</p>
-
-        <h3>GlazeWM</h3>
-        <ul>
-          <li>Чтение <code>~/.glzr/glazewm/config.yaml</code></li>
-          <li>Запись конфига через <code>glazewm:write-config</code></li>
-          <li>Резервное копирование в <code>&lt;user_data&gt;/glazewm/</code></li>
-          <li>Восстановление из бэкапа по имени</li>
-          <li>Перезагрузка GlazeWM через IPC (<code>taskkill</code> + <code>start</code>)</li>
-        </ul>
-
-        <h3>YASB</h3>
-        <ul>
-          <li>Чтение <code>~/.config/yasb/config.yaml</code> и <code>styles.css</code></li>
-          <li>Запись обоих файлов через раздельные IPC-каналы</li>
-          <li>Отдельные бэкапы в <code>&lt;user_data&gt;/yasb/</code></li>
-          <li>Восстановление принимает объект payload (config + styles)</li>
-        </ul>
-
-        <h3>Визуальный редактор виджетов</h3>
-        <ul>
-          <li>Три зоны: <code>left</code>, <code>center</code>, <code>right</code></li>
-          <li>Парсер YAML-массивов виджетов</li>
-          <li>Добавление/удаление виджетов из списка <code>ADDABLE</code></li>
-          <li>Drag-and-drop между зонами</li>
-        </ul>
-
-        <div class="callout info">
-          <div class="callout-icon">ℹ️</div>
-          <div class="callout-body">
-            <div class="callout-title">Новые IPC-каналы (v1.2.2 / v1.3.0)</div>
-            <p>Добавлено 14 каналов: <code>glazewm:read-config</code>, <code>glazewm:write-config</code>, <code>glazewm:reload</code>, <code>glazewm:backup</code>, <code>glazewm:list-backups</code>, <code>glazewm:restore</code>, <code>yasb:read-config</code>, <code>yasb:read-styles</code>, <code>yasb:write-config</code>, <code>yasb:write-styles</code>, <code>yasb:backup</code>, <code>yasb:list-backups</code>, <code>yasb:restore</code>, <code>extreme-data:open</code>.</p>
-          </div>
-        </div>
-      </section>
-
       <section id="mechanics">
         <h2>⚙️ Механики запуска</h2>
         <p>Anton Vampire поддерживает 7 режимов запуска твиков + патчинг BAT + стрим вывода.</p>
@@ -996,13 +996,12 @@ bun run translate:tweaks</pre>
           <li><code>user_data/config.json</code> — конфигурация</li>
           <li><code>user_data/logs/</code> — логи</li>
           <li><code>user_data/backups/</code> — бэкапы реестра и служб</li>
-          <li><code>user_data/glazewm/</code> — бэкапы GlazeWM</li>
-          <li><code>user_data/yasb/</code> — бэкапы YASB</li>
           <li><code>user_data/_patched/</code> — патченные BAT</li>
           <li><code>user_data/wallpapers/</code> — загруженные обои</li>
           <li><code>user_data/cursors/</code> — установленные курсоры</li>
         </ul>
         <p>Определение portable-режима: если рядом с <code>.exe</code> есть <code>user_data/</code> или <code>portable.flag</code>, активируется portable mode. IPC-канал <code>app:portableDir</code> возвращает путь.</p>
+        <p><strong>Данные Electron:</strong> кэш Chromium, сессия и дампы по умолчанию пишутся в <code>%TEMP%\AntonVampire_userdata</code>. В «Настройки → Интерфейс → 💾 Хранение данных Electron» можно переключить хранение на <code>user_data/electron_userdata</code> (потребуется перезапуск).</p>
       </section>
 
       <section id="custom-tweaks">
@@ -1035,8 +1034,6 @@ bun run translate:tweaks</pre>
         <h3>«ViVeTool.exe not found»</h3>
         <p>BAT автоматически ищет <code>ViVeTool.exe</code> вверх по дереву (1-5 уровней). Положите ViVeTool в <code>tweaks/</code> или на уровень выше.</p>
 
-        <h3>GlazeWM не перезагружается</h3>
-        <p>Проверьте, что GlazeWM запущен. IPC <code>glazewm:reload</code> использует <code>taskkill /f /im glazewm.exe</code> + <code>start glazewm.exe</code>.</p>
 
         <h3>Твики не применяются</h3>
         <ul>
@@ -1092,29 +1089,30 @@ bun run translate:tweaks</pre>
       </section>
 
       <section id="license">
-        <h2>⚖️ Лицензия GPL-3.0</h2>
+        <h2>⚖️ Лицензия CC BY-NC-SA 4.0</h2>
         <p>
-          Начиная с v1.3.0 Anton Vampire распространяется под лицензией
-          <strong>GNU General Public License v3.0 or later</strong> (GPL-3.0-or-later).
+          Начиная с v1.3.1 Anton Vampire распространяется под лицензией
+          <strong>Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International</strong>
+          (CC BY-NC-SA 4.0).
         </p>
         <p>Это значит, что вы можете:</p>
         <ul>
-          <li>✅ Использовать программу в любых целях</li>
+          <li>✅ Делиться — копировать и распространять материал в любом формате</li>
           <li>✅ Изучать исходный код и адаптировать под свои нужды</li>
-          <li>✅ Распространять копии</li>
-          <li>✅ Модифицировать и публиковать форки</li>
+          <li>✅ Изменять и создавать производные материалы (некоммерчески)</li>
+          <li>✅ Распространять изменённые версии с указанием авторства</li>
         </ul>
         <p>При условии:</p>
         <ul>
-          <li>📌 Сохранения лицензии GPL-3.0 в производных работах</li>
-          <li>📌 Публикации исходного кода производных работ</li>
-          <li>📌 Указания автора оригинала (ZikaSVG)</li>
+          <li>📌 <strong>BY</strong> — указания автора оригинала (ZikaSVG) и ссылки на LICENSE</li>
+          <li>📌 <strong>NC</strong> — только некоммерческого использования</li>
+          <li>📌 <strong>SA</strong> — распространения производных работ под той же лицензии</li>
         </ul>
         <div class="callout info">
           <div class="callout-icon">ℹ️</div>
           <div class="callout-body">
-            <div class="callout-title">Сравнение с прошлой лицензией</div>
-            <p>До 1.3.0 проект использовал CC BY-NC-SA 4.0 (запрет коммерческого использования). GPL-3.0 разрешает коммерческое использование, но требует открытости производных работ.</p>
+            <div class="callout-title">Сравнение с прошлыми лицензиями</div>
+            <p>До 1.3.0 проект использовал CC BY-NC-SA 4.0. В v1.3.0 лицензия временно менялась на GPL-3.0-or-later. С v1.3.1 проект снова под CC BY-NC-SA 4.0.</p>
           </div>
         </div>
         <p>Полный текст лицензии — в файле <code>LICENSE</code> в корне репозитория.</p>
@@ -1133,12 +1131,12 @@ bun run translate:tweaks</pre>
         <span>ANTON VAMPIRE</span>
       </div>
       <p class="footer-desc">
-        Готический Windows-оптимизатор на Electron 44. 1200+ твиков, 100+ тем,
-        VampireOS, ViVeTool 25H2/26H2, GlazeWM+YASB редактор. Open Source под GPL-3.0.
+        Готический Windows-оптимизатор на Electron 44. 1200+ твиков, 126 тем,
+        VampireOS, ViVeTool 25H2/26H2, встроенные фоны. Open Source под CC BY-NC-SA 4.0.
       </p>
       <div class="chips">
-        <span class="chip">v1.3.0</span>
-        <span class="chip chip-accent">GPL-3.0</span>
+        <span class="chip">v1.3.1</span>
+        <span class="chip chip-accent">CC BY-NC-SA 4.0</span>
         <span class="chip">Electron 44</span>
       </div>
     </div>
@@ -1169,13 +1167,13 @@ bun run translate:tweaks</pre>
         <li><a href="https://www.tinkoff.ru/cf/2VBH9zSztcW" target="_blank" rel="noopener">Tinkoff</a></li>
         <li><a href="https://github.com/ZikaSVG/Anton-Vampire" target="_blank" rel="noopener">Star on GitHub ⭐</a></li>
         <li><a href="https://github.com/ZikaSVG/Anton-Vampire/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md</a></li>
-        <li><a href="https://github.com/ZikaSVG/Anton-Vampire/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE (GPL-3.0)</a></li>
+        <li><a href="https://github.com/ZikaSVG/Anton-Vampire/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE (CC BY-NC-SA 4.0)</a></li>
       </ul>
     </div>
   </div>
 
   <div class="footer-bottom">
-    <span>© 2026 ZikaSVG · v1.3.0 · <span class="footer-license">⚖️ GPL-3.0</span></span>
+    <span>© 2026 ZikaSVG · v1.3.1 · <span class="footer-license">⚖️ CC BY-NC-SA 4.0</span></span>
     <span>Material You · Gothic Vampire Edition · Built with 🩸</span>
   </div>
 </footer>

@@ -55,51 +55,83 @@ export const THEME_NAMES = Object.keys(THEMES);
    СПИСКИ ШРИФТОВ
    ============================================================ */
 export const FONT_HEADING_LATIN_OPTIONS = [
-  { id: 'Jersey 10',        label: 'Jersey 10 (пиксельный)' },
-  { id: 'Pixelify Sans',    label: 'Pixelify Sans (пиксельный)' },
-  { id: 'Press Start 2P',   label: 'Press Start 2P (пиксельный)' },
-  { id: 'VT323',            label: 'VT323 (терминальный)' },
-  { id: 'Silkscreen',       label: 'Silkscreen (пиксельный)' },
-  { id: 'Inter',            label: '★ Inter (variable 100-900)' },
-  { id: 'JetBrains Mono',   label: '★ JetBrains Mono (variable 100-800)' },
-  { id: 'Ubuntu',           label: '★ Ubuntu Sans (variable 100-900)' },
-  { id: 'IBM Plex Mono',    label: 'IBM Plex Mono' }
+  { id: 'Segoe UI',       label: 'Segoe UI (системный)' },
+  { id: 'Segoe UI Black', label: 'Segoe UI Black' },
+  { id: 'Arial',          label: 'Arial' },
+  { id: 'Tahoma',         label: 'Tahoma' },
+  { id: 'Verdana',        label: 'Verdana' },
+  { id: 'Trebuchet MS',   label: 'Trebuchet MS' },
+  { id: 'Calibri',        label: 'Calibri' },
+  { id: 'Candara',        label: 'Candara' },
+  { id: 'Corbel',         label: 'Corbel' },
+  { id: 'Franklin Gothic Medium', label: 'Franklin Gothic Medium' },
+  { id: 'Impact',         label: 'Impact' },
+  { id: 'Georgia',        label: 'Georgia (с засечками)' },
+  { id: 'Times New Roman', label: 'Times New Roman (с засечками)' },
+  { id: 'Cambria',        label: 'Cambria (с засечками)' },
+  { id: 'Palatino Linotype', label: 'Palatino Linotype (с засечками)' },
+  { id: 'system-ui',      label: 'System UI' }
 ];
 
 export const FONT_HEADING_CYR_OPTIONS = [
-  { id: 'IBM Plex Mono',    label: 'IBM Plex Mono (моно)' },
-  { id: 'JetBrains Mono',   label: '★ JetBrains Mono (моно)' },
-  { id: 'Ubuntu',           label: '★ Ubuntu Sans' },
-  { id: 'Inter',            label: '★ Inter' },
-  { id: 'system-ui',        label: 'System UI' },
-  { id: 'Segoe UI',         label: 'Segoe UI (системный)' }
+  { id: 'Segoe UI',       label: 'Segoe UI (системный)' },
+  { id: 'Segoe UI Black', label: 'Segoe UI Black' },
+  { id: 'Arial',          label: 'Arial' },
+  { id: 'Tahoma',         label: 'Tahoma' },
+  { id: 'Verdana',        label: 'Verdana' },
+  { id: 'Trebuchet MS',   label: 'Trebuchet MS' },
+  { id: 'Calibri',        label: 'Calibri' },
+  { id: 'Candara',        label: 'Candara' },
+  { id: 'Corbel',         label: 'Corbel' },
+  { id: 'Franklin Gothic Medium', label: 'Franklin Gothic Medium' },
+  { id: 'Impact',         label: 'Impact' },
+  { id: 'Georgia',        label: 'Georgia (с засечками)' },
+  { id: 'Times New Roman', label: 'Times New Roman (с засечками)' },
+  { id: 'Cambria',        label: 'Cambria (с засечками)' },
+  { id: 'Palatino Linotype', label: 'Palatino Linotype (с засечками)' },
+  { id: 'system-ui',      label: 'System UI' }
 ];
 
 export const FONT_BODY_LATIN_OPTIONS = [
-  { id: 'Pixelify Sans',    label: 'Pixelify Sans (пиксельный)' },
-  { id: 'Inter',            label: '★ Inter (variable 100-900)' },
-  { id: 'JetBrains Mono',   label: '★ JetBrains Mono (variable)' },
-  { id: 'Ubuntu',           label: '★ Ubuntu Sans (variable)' },
-  { id: 'IBM Plex Mono',    label: 'IBM Plex Mono' },
-  { id: 'system-ui',        label: 'System UI' }
+  { id: 'Segoe UI',       label: 'Segoe UI (системный)' },
+  { id: 'Arial',          label: 'Arial' },
+  { id: 'Tahoma',         label: 'Tahoma' },
+  { id: 'Verdana',        label: 'Verdana' },
+  { id: 'Trebuchet MS',   label: 'Trebuchet MS' },
+  { id: 'Calibri',        label: 'Calibri' },
+  { id: 'Candara',        label: 'Candara' },
+  { id: 'Corbel',         label: 'Corbel' },
+  { id: 'Georgia',        label: 'Georgia (с засечками)' },
+  { id: 'Times New Roman', label: 'Times New Roman (с засечками)' },
+  { id: 'Cambria',        label: 'Cambria (с засечками)' },
+  { id: 'Consolas',       label: 'Consolas (моно)' },
+  { id: 'system-ui',      label: 'System UI' }
 ];
 
 export const FONT_BODY_CYR_OPTIONS = [
-  { id: 'IBM Plex Mono',    label: 'IBM Plex Mono' },
-  { id: 'JetBrains Mono',   label: '★ JetBrains Mono' },
-  { id: 'Ubuntu',           label: '★ Ubuntu Sans' },
-  { id: 'Inter',            label: '★ Inter' },
-  { id: 'Segoe UI',         label: 'Segoe UI (системный)' },
-  { id: 'system-ui',        label: 'System UI' }
+  { id: 'Segoe UI',       label: 'Segoe UI (системный)' },
+  { id: 'Arial',          label: 'Arial' },
+  { id: 'Tahoma',         label: 'Tahoma' },
+  { id: 'Verdana',        label: 'Verdana' },
+  { id: 'Trebuchet MS',   label: 'Trebuchet MS' },
+  { id: 'Calibri',        label: 'Calibri' },
+  { id: 'Candara',        label: 'Candara' },
+  { id: 'Corbel',         label: 'Corbel' },
+  { id: 'Georgia',        label: 'Georgia (с засечками)' },
+  { id: 'Times New Roman', label: 'Times New Roman (с засечками)' },
+  { id: 'Cambria',        label: 'Cambria (с засечками)' },
+  { id: 'Consolas',       label: 'Consolas (моно)' },
+  { id: 'system-ui',      label: 'System UI' }
 ];
 
 export const FONT_MONO_OPTIONS = [
-  { id: 'JetBrains Mono',   label: '★ JetBrains Mono (variable)' },
-  { id: 'IBM Plex Mono',    label: 'IBM Plex Mono' },
-  { id: 'Ubuntu',           label: '★ Ubuntu Sans Mono' },
-  { id: 'Consolas',         label: 'Consolas (системный)' },
-  { id: 'Cascadia Mono',    label: 'Cascadia Mono' },
-  { id: 'monospace',        label: 'monospace' }
+  { id: 'Consolas',        label: 'Consolas (системный)' },
+  { id: 'Cascadia Mono',   label: 'Cascadia Mono' },
+  { id: 'Cascadia Code',   label: 'Cascadia Code' },
+  { id: 'Courier New',     label: 'Courier New' },
+  { id: 'Lucida Console',  label: 'Lucida Console' },
+  { id: 'Segoe UI Mono',   label: 'Segoe UI Mono' },
+  { id: 'monospace',       label: 'monospace' }
 ];
 
 export const DENSITY_OPTIONS = [
@@ -163,19 +195,19 @@ export function applySidebarOpacity(opacityPercent) {
 export function applyFonts(cfg = {}) {
   const root = document.documentElement.style;
 
-  const hLatin = cfg.font_heading_latin || 'Jersey 10';
-  const hCyr   = cfg.font_heading_cyr   || 'IBM Plex Mono';
-  const bLatin = cfg.font_body_latin    || 'Pixelify Sans';
-  const bCyr   = cfg.font_body_cyr      || 'IBM Plex Mono';
-  const mono   = cfg.font_mono          || 'JetBrains Mono';
+  const hLatin = cfg.font_heading_latin || 'Segoe UI';
+  const hCyr   = cfg.font_heading_cyr   || 'Segoe UI';
+  const bLatin = cfg.font_body_latin    || 'Segoe UI';
+  const bCyr   = cfg.font_body_cyr      || 'Segoe UI';
+  const mono   = cfg.font_mono          || 'Consolas';
   const bodySz = Number(cfg.body_font_size) || 13;
   const headSz = Number(cfg.heading_font_size) || 15;
   const headWt = Number(cfg.heading_font_weight) || 700;
   const bodyWt = Number(cfg.body_font_weight) || 400;
 
-  const headingStack = `'${hLatin}', '${hCyr}', 'IBM Plex Mono', system-ui, monospace`;
-  const bodyStack    = `'${bLatin}', '${bCyr}', 'IBM Plex Mono', 'Segoe UI', system-ui, sans-serif`;
-  const monoStack    = `'${mono}', 'IBM Plex Mono', Consolas, 'Cascadia Mono', monospace`;
+  const headingStack = `'${hLatin}', '${hCyr}', 'Segoe UI', system-ui, sans-serif`;
+  const bodyStack    = `'${bLatin}', '${bCyr}', 'Segoe UI', system-ui, sans-serif`;
+  const monoStack    = `'${mono}', Consolas, 'Cascadia Mono', monospace`;
 
   root.setProperty('--font-heading', headingStack);
   root.setProperty('--font-body',    bodyStack);

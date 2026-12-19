@@ -25,9 +25,9 @@
     --px-shadow-accent-1: 2px 2px 0 color-mix(in srgb, var(--accent) 50%, transparent);
   
     /* Шрифты (перезаписываются из applyFonts) */
-    --font-heading: 'Jersey 10', 'Pixelify Sans', 'Press Start 2P', 'IBM Plex Mono', monospace;
-    --font-body: 'Pixelify Sans', 'Jersey 10', 'VT323', 'IBM Plex Mono', 'Segoe UI', sans-serif;
-    --font-mono: 'VT323', 'JetBrains Mono', 'IBM Plex Mono', 'Cascadia Mono', Consolas, monospace;
+    --font-heading: 'Segoe UI', system-ui, sans-serif;
+    --font-body: 'Segoe UI', system-ui, sans-serif;
+    --font-mono: 'Consolas', 'Cascadia Mono', monospace;
     --body-font-size: 13px;
     --heading-font-size: 15px;
     --heading-font-weight: 700;
@@ -2738,7 +2738,7 @@
   }
   
   .splash-logo-wrap {
-    width: 96px; height: 96px;
+    width: min(580px, 48vh); height: min(580px, 48vh);
     border-radius: var(--radius-md);
     overflow: hidden;
     display: flex; align-items: center; justify-content: center;

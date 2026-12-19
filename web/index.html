@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Anton Vampire v1.3.0</title>
-  <meta name="description" content="Anton Vampire — продвинутый Windows-оптимизатор на Electron 44. 1200+ твиков, 100+ тем, 8 CSS-стилей, VampireOS, игровой режим 2.0, ViVeTool 25H2/26H2, GlazeWM+YASB. Новое в 1.3.0: GPL-3.0, переименование 293 файлов, перевод имён, 10 security-фиксов." />
+  <title>Anton Vampire v1.3.1 — Gothic Windows Optimizer · CC BY-NC-SA 4.0</title>
+  <meta name="description" content="Anton Vampire — продвинутый Windows-оптимизатор на Electron 44. 1200+ твиков, 126 тем, 8 CSS-стилей, VampireOS, игровой режим 2.0, ViVeTool 25H2/26H2, встроенные фоны. Новое в 1.3.1: лицензия CC BY-NC-SA 4.0, выбор места данных Electron (%TEMP% по умолчанию), встроенные фоны 1–4, любой установленный шрифт, splash-логотип ×5." />
   <meta name="theme-color" content="#0a0a0a" />
   <link rel="icon" type="image/png" href="../assets/icon.png" />
   <link rel="stylesheet" href="style.css" />
@@ -27,7 +27,7 @@
       <li><a href="https://github.com/ZikaSVG/Anton-Vampire" target="_blank" rel="noopener">GitHub</a></li>
     </ul>
     <div class="nav-actions">
-      <span class="nav-badge">v1.3.0</span>
+      <span class="nav-badge">v1.3.1</span>
       <a href="#download" class="btn btn-filled btn-sm">📥 <span>Скачать</span></a>
       <button class="nav-toggle" id="navToggle" aria-label="Меню"><span></span></button>
     </div>
@@ -43,7 +43,7 @@
         <div class="hero-content fade-up">
           <div class="hero-badge">
             <span class="dot"></span>
-            v1.3.0 · Electron 44 · GPL-3.0 · Windows 10/11
+            v1.3.1 · Electron 44 · CC BY-NC-SA 4.0 · Windows 10/11
           </div>
           <h1>
             <span class="gradient-text">ANTON</span>
@@ -51,22 +51,23 @@
           </h1>
           <p class="hero-tagline">
             Готический <strong>Windows-оптимизатор</strong> с кроваво-красной эстетикой.
-            <strong>1200+ твиков</strong>, <strong>100+ тем</strong>,
+            <strong>1200+ твиков</strong>, <strong>126 тем</strong>,
             <strong>8 CSS-стилей</strong>, <strong>VampireOS</strong>, игровой режим 2.0,
-            <strong>ViVeTool 25H2/26H2</strong>, GlazeWM+YASB редактор.
+            <strong>ViVeTool 25H2/26H2</strong>, встроенные фоны рабочего стола.
             <br><br>
-            <span class="text-primary font-mono">🆕 NEW в 1.3.0:</span>
-            переход на <strong>GPL-3.0</strong>, переименование <strong>293 файлов</strong>,
-            перевод имён твигов, <strong>10 security-фиксов</strong>, переезд build-скриптов
-            в <code>tweaks/jsons/</code>.
+            <span class="text-primary font-mono">🆕 NEW в 1.3.1:</span>
+            лицензия снова <strong>CC BY-NC-SA 4.0</strong>, данные Electron — в
+            <strong>%TEMP%</strong> или <strong>user_data</strong> (на выбор),
+            встроенные <strong>фоны 1–4</strong>, <strong>любой установленный шрифт</strong>,
+            <strong>+25 тем</strong> (126 всего), splash-логотип ×5, чистка мёртвых папок.
           </p>
           <div class="hero-actions">
-            <a href="#download" class="btn btn-filled btn-lg">📥 Скачать v1.3.0</a>
+            <a href="#download" class="btn btn-filled btn-lg">📥 Скачать v1.3.1</a>
             <a href="docs.html" class="btn btn-outlined btn-lg">📖 Документация</a>
             <a href="changelog.html" class="btn btn-tonal btn-lg">📜 Changelog</a>
           </div>
           <div class="hero-meta">
-            <span><span class="ok">●</span> Open Source GPL-3.0</span>
+            <span><span class="ok">●</span> Open Source CC BY-NC-SA 4.0</span>
             <span><span class="ok">●</span> Portable</span>
             <span><span class="ok">●</span> Admin Required</span>
             <span><span class="ok">●</span> No telemetry</span>
@@ -82,9 +83,9 @@
           </div>
           <div class="term-body"><span class="prompt">❯</span> <span class="cmd">anton-vampire.exe --admin</span>
 
-<span class="info">ℹ</span> <span class="muted">Anton Vampire v1.3.0</span>
+<span class="info">ℹ</span> <span class="muted">Anton Vampire v1.3.1</span>
 <span class="info">ℹ</span> <span class="muted">Electron 44 · Node.js · Portable</span>
-<span class="info">ℹ</span> <span class="muted">License: GPL-3.0-or-later</span>
+<span class="info">ℹ</span> <span class="muted">License: CC-BY-NC-SA-4.0</span>
 
 <span class="ok">✓</span> fltmc — <span class="muted">admin privileges verified</span>
 <span class="ok">✓</span> <span class="muted">Portable data → user_data/</span>
@@ -145,69 +146,78 @@
     </div>
   </section>
 
-  <!-- ============== WHAT'S NEW IN 1.3.0 ============== -->
+  <!-- ============== WHAT'S NEW IN 1.3.1 ============== -->
   <section class="section" id="whats-new">
     <div class="container">
       <div class="section-head">
-        <span class="section-eyebrow">🆕 v1.3.0 Release</span>
-        <h2 class="section-title">Что нового в 1.3.0</h2>
+        <span class="section-eyebrow">🆕 v1.3.1 Release</span>
+        <h2 class="section-title">Что нового в 1.3.1</h2>
         <p class="section-subtitle">
-          Главный релиз года: открытая лицензия, тотальная очистка кодовой базы,
-          10 security-фиксов и перевод всего репозитория на английские имена файлов.
+          Правки после релиза 1.3.0: выбор места хранения данных Electron,
+          встроенные фоны, системные шрифты, +25 тем и чистка мёртвого кода.
         </p>
       </div>
 
       <div class="card-grid cols-4">
         <div class="card-feature">
-          <div class="card-icon">📜</div>
-          <h3>GPL-3.0 License</h3>
+          <div class="card-icon">💾</div>
+          <h3>Хранение данных Electron</h3>
           <p>
-            Полный переход с CC BY-NC-SA 4.0 на <strong>GPL-3.0-or-later</strong>.
-            Теперь проект можно свободно форкать, модифицировать и распространять
-            с условием сохранения лицензии. Файл <code>LICENSE</code> обновлён.
+            На выбор: <strong>%TEMP%\AntonVampire_userdata</strong> (по умолчанию —
+            не засоряет папку программы) или <code>user_data\electron_userdata</code>
+            рядом с <code>.exe</code>. Настройки приложения всегда остаются в
+            <code>user_data/</code>. Переключение — «Настройки → Интерфейс».
           </p>
         </div>
 
         <div class="card-feature">
-          <div class="card-icon tonal-blue">🛡️</div>
-          <h3>10 Security Fixes</h3>
+          <div class="card-icon tonal-blue">🩸</div>
+          <h3>Встроенные фоны 1–4</h3>
           <p>
-            Закрыты 10 уязвимостей: валидация IPC-каналов, экранирование путей,
-            изоляция рендерера, проверка подписи BAT-файлов, ограничения
-            <code>nodeIntegration</code> и другие харденинг-патчи.
+            Новая папка <code>assets/backgrounds/</code> с четырьмя обоями 1920×1080.
+            По умолчанию — фон <strong>1</strong>. Кастомные обои добавляются и удаляются
+            как раньше и имеют приоритет над встроенными.
           </p>
         </div>
 
         <div class="card-feature">
           <div class="card-icon tonal-ice">🔤</div>
-          <h3>Renaming 293 files</h3>
+          <h3>Любой установленный шрифт</h3>
           <p>
-            Переименовано <strong>293 файла</strong> твиков: кириллические имена
-            переведены в латиницу для совместимости с NSIS, 7-Zip и кроссплатформенными
-            сборками. Скрипт <code>rename_tweak_files.py</code> прилагается.
+            Все встроенные шрифты удалены (<code>fonts.css</code>, 13 пакетов
+            <code>@fontsource/*</code>). В настройках — <strong>выпадающий список со всеми
+            гарнитурами, установленными в Windows</strong>: клик по полю или ▾ открывает
+            весь список (каждый пункт показан своим шрифтом), ввод — живой поиск,
+            можно и вписать имя вручную.
           </p>
         </div>
 
         <div class="card-feature">
-          <div class="card-icon tonal-gray">🌐</div>
-          <h3>Translation Pass</h3>
+          <div class="card-icon tonal-gray">🎨</div>
+          <h3>+25 тем · 126 всего</h3>
           <p>
-            Переведены имена твигов и описания в JSON-каталогах. Добавлен скрипт
-            <code>translate_tweak_filenames.py</code>. Бэкапы старых имён сохранены
-            в <code>tweaks/_backups_rename_2026-12-14_22-13-08/</code>.
+            Новая группа «🩸 Новые тёмные 2.0»: вампирская серия (<code>vampire_blood</code>,
+            <code>blood_moon_pro</code>, <code>royal_vampire</code>), нейтральные
+            (<code>obsidian</code>, <code>carbon_fiber</code>) и цветные тёмные темы.
+            Плюс: логотип splash-экрана больше в 5 раз — круг 580×580 px.
           </p>
         </div>
       </div>
 
       <div class="callout tip mt-lg">
-        <div class="callout-icon">💡</div>
+        <div class="callout-icon">🧹</div>
         <div class="callout-body">
-          <div class="callout-title">Migration Note</div>
+          <div class="callout-title">Чистка и правки после 1.3.0</div>
           <p>
+            Удалены мёртвая папка <code>user_data\temp</code> (создавалась при каждом запуске,
+            но не использовалась) и вкладка GlazeWM + YASB вместе с 13 IPC-каналами и
+            бэкап-папками. Вошли правки кода после 1.3.0: <code>extreme_data/</code> →
+            <code>user_data/</code>, удалён встроенный антивирусный модуль (ClamAV + Loki),
+            включён подраздел «🛠 Утилиты» в настройках. Лицензия возвращена
+            к <strong>CC BY-NC-SA 4.0</strong> (в 1.3.0 была GPL-3.0).
+            Авторство All Tweaker исправлено:
+            оригинал — <a href="https://github.com/scode18" target="_blank" rel="noopener">scode18</a>, лицензия MIT.
             Если у вас установлена v1.2.2 — обновление полностью совместимо.
-            Старые имена твиков автоматически маппятся на новые через
-            <code>rename_map.py</code>. Пользовательские конфиги в
-            <code>user_data/</code> сохраняются.
           </p>
         </div>
       </div>
@@ -279,7 +289,7 @@
           <span class="tab-emoji">🎨</span>
           <span class="tab-num">TAB 09</span>
           <h4>Кастомизация</h4>
-          <p>Курсоры + ViVeTool 25H2/26H2 + GlazeWM/YASB редактор.</p>
+          <p>Курсоры + ViVeTool 25H2/26H2 + встроенные фоны.</p>
         </div>
         <div class="tab-card">
           <span class="tab-emoji">📦</span>
@@ -332,10 +342,8 @@
         <span class="chip">🔑 NSudoLG</span>
         <span class="chip">🔓 MinSudo</span>
         <span class="chip">🚀 ViVeTool</span>
-        <span class="chip">🪟 GlazeWM</span>
-        <span class="chip">📊 YASB</span>
-        <span class="chip">🐍 Python</span>
-        <span class="chip chip-accent">⚖️ GPL-3.0</span>
+                        <span class="chip">🐍 Python</span>
+        <span class="chip chip-accent">⚖️ CC BY-NC-SA 4.0</span>
       </div>
     </div>
   </section>
@@ -395,20 +403,19 @@
         </div>
 
         <div class="card-feature">
-          <div class="card-icon tonal-blue">🪟</div>
-          <h3>GlazeWM + YASB — тайловый менеджер и статус-бар</h3>
+          <div class="card-icon tonal-blue">🩸</div>
+          <h3>Встроенные фоны рабочего стола</h3>
           <p>
-            Полноценный визуальный редактор конфигураций GlazeWM
-            (<code>~/.glzr/glazewm/config.yaml</code>) и YASB
-            (<code>~/.config/yasb/config.yaml</code> + <code>styles.css</code>).
-            Резервное копирование, восстановление, перезагрузка через IPC, парсер
-            YAML-массивов, drag-and-drop виджетов.
+            Четыре готических фона в стиле приложения — <code>assets/backgrounds/1.png</code>
+            … <code>4.png</code>, выбираются прямо в настройках. По умолчанию —
+            «Фон 1». Кастомные обои добавляются и удаляются как раньше и имеют
+            приоритет над встроенными.
           </p>
           <div class="kv-list mt-md">
-            <div class="kv"><span class="k">IPC channels</span><span class="v">+14 new</span></div>
-            <div class="kv"><span class="k">Backups</span><span class="v">user_data/</span></div>
-            <div class="kv"><span class="k">Widgets</span><span class="v">left/center/right</span></div>
-            <div class="kv"><span class="k">Reload</span><span class="v">IPC + taskkill</span></div>
+            <div class="kv"><span class="k">Bundled</span><span class="v">4 фона</span></div>
+            <div class="kv"><span class="k">Default</span><span class="v">Фон 1</span></div>
+            <div class="kv"><span class="k">Custom</span><span class="v">файлы / ссылка</span></div>
+            <div class="kv"><span class="k">Priority</span><span class="v">custom &gt; bundled</span></div>
           </div>
         </div>
 
@@ -465,7 +472,7 @@
         <div class="callout-body">
           <div class="callout-title">Theme System</div>
           <p>
-            100+ тем в 12 группах: Material 3, светлые, тёмные ttkbootstrap, игровые
+            126 тем в 15 группах: Material 3, светлые, тёмные ttkbootstrap, игровые
             (Vampire: The Masquerade, CS 1.6, CS 2, Diablo, Cyberpunk 2077 ×5),
             Catppuccin ×4, Dark Reader ×22, Curated 2.0 ×17, зимние (winter_sorceress,
             ice_witch, neon_dreams, gothic_castle, astral_moon, silent_hollow).
@@ -480,7 +487,7 @@
     <div class="container">
       <div class="section-head">
         <span class="section-eyebrow">📥 Get It</span>
-        <h2 class="section-title">Скачать v1.3.0</h2>
+        <h2 class="section-title">Скачать v1.3.1</h2>
         <p class="section-subtitle">
           Два варианта установки: NSIS Setup для обычных пользователей и Portable
           RAR для переноса на флешке. Оба сборника содержат все 1200+ твиков.
@@ -491,12 +498,12 @@
         <div class="download-card featured">
           <div class="download-icon">📦</div>
           <h4>NSIS Setup</h4>
-          <div class="download-meta">Anton.Vampire.Setup.1.3.0.exe · ~85 MB</div>
+          <div class="download-meta">Anton.Vampire.Setup.1.3.1.exe · ~85 MB</div>
           <p class="text-muted mb-md" style="font-size: 0.875rem;">
             Установщик с NSIS, создаёт ярлыки, регистрирует в «Программах и компонентах».
             Требует админ-прав.
           </p>
-          <a href="https://github.com/ZikaSVG/Anton-Vampire/releases/tag/v1.3.0" target="_blank" rel="noopener" class="btn btn-filled">
+          <a href="https://github.com/ZikaSVG/Anton-Vampire/releases/tag/v1.3.1" target="_blank" rel="noopener" class="btn btn-filled">
             ⬇ Скачать Setup
           </a>
         </div>
@@ -504,12 +511,12 @@
         <div class="download-card">
           <div class="download-icon">🗜</div>
           <h4>Portable RAR</h4>
-          <div class="download-meta">Anton.Vampire.Portable.1.3.0.rar · ~78 MB</div>
+          <div class="download-meta">Anton.Vampire.Portable.1.3.1.rar · ~78 MB</div>
           <p class="text-muted mb-md" style="font-size: 0.875rem;">
             Полностью портативная версия. Все данные в <code>user_data/</code>
             рядом с <code>.exe</code>. Без установки.
           </p>
-          <a href="https://github.com/ZikaSVG/Anton-Vampire/releases/tag/v1.3.0" target="_blank" rel="noopener" class="btn btn-outlined">
+          <a href="https://github.com/ZikaSVG/Anton-Vampire/releases/tag/v1.3.1" target="_blank" rel="noopener" class="btn btn-outlined">
             ⬇ Скачать Portable
           </a>
         </div>
@@ -534,11 +541,11 @@
           <button class="copy-btn" data-copy-target="dl-cmd">📋 Copy</button>
         </div>
         <pre id="dl-cmd"><span class="c">:: Установка через командную строку (требует admin)</span>
-curl -L -o Anton.Vampire.Setup.1.3.0.exe https://github.com/ZikaSVG/Anton-Vampire/releases/download/v1.3.0/Anton.Vampire.Setup.1.3.0.exe
-Anton.Vampire.Setup.1.3.0.exe /S
+curl -L -o Anton.Vampire.Setup.1.3.1.exe https://github.com/ZikaSVG/Anton-Vampire/releases/download/v1.3.1/Anton.Vampire.Setup.1.3.1.exe
+Anton.Vampire.Setup.1.3.1.exe /S
 
 <span class="c">:: Или portable — распаковать и запустить</span>
-curl -L -o av.rar https://github.com/ZikaSVG/Anton-Vampire/releases/download/v1.3.0/Anton.Vampire.Portable.1.3.0.rar
+curl -L -o av.rar https://github.com/ZikaSVG/Anton-Vampire/releases/download/v1.3.1/Anton.Vampire.Portable.1.3.1.rar
 7z x av.rar -o"%USERPROFILE%\AntonVampire"
 cd /d "%USERPROFILE%\AntonVampire"
 Anton.Vampire.exe --admin</pre>
@@ -606,12 +613,12 @@ Anton.Vampire.exe --admin</pre>
         <span>ANTON VAMPIRE</span>
       </div>
       <p class="footer-desc">
-        Готический Windows-оптимизатор на Electron 44. 1200+ твиков, 100+ тем,
-        VampireOS, ViVeTool 25H2/26H2, GlazeWM+YASB редактор. Open Source под GPL-3.0.
+        Готический Windows-оптимизатор на Electron 44. 1200+ твиков, 126 тем,
+        VampireOS, ViVeTool 25H2/26H2, встроенные фоны. Open Source под CC BY-NC-SA 4.0.
       </p>
       <div class="chips">
-        <span class="chip">v1.3.0</span>
-        <span class="chip chip-accent">GPL-3.0</span>
+        <span class="chip">v1.3.1</span>
+        <span class="chip chip-accent">CC BY-NC-SA 4.0</span>
         <span class="chip">Electron 44</span>
       </div>
     </div>
@@ -642,13 +649,13 @@ Anton.Vampire.exe --admin</pre>
         <li><a href="https://www.tinkoff.ru/cf/2VBH9zSztcW" target="_blank" rel="noopener">Tinkoff</a></li>
         <li><a href="https://github.com/ZikaSVG/Anton-Vampire" target="_blank" rel="noopener">Star on GitHub ⭐</a></li>
         <li><a href="https://github.com/ZikaSVG/Anton-Vampire/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md</a></li>
-        <li><a href="https://github.com/ZikaSVG/Anton-Vampire/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE (GPL-3.0)</a></li>
+        <li><a href="https://github.com/ZikaSVG/Anton-Vampire/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE (CC BY-NC-SA 4.0)</a></li>
       </ul>
     </div>
   </div>
 
   <div class="footer-bottom">
-    <span>© 2026 ZikaSVG · v1.3.0 · <span class="footer-license">⚖️ GPL-3.0</span></span>
+    <span>© 2026 ZikaSVG · v1.3.1 · <span class="footer-license">⚖️ CC BY-NC-SA 4.0</span></span>
     <span>Material You · Gothic Vampire Edition · Built with 🩸</span>
   </div>
 </footer>
